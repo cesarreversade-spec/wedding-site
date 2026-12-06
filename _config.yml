@@ -1,0 +1,12 @@
+# Reglages de publication GitHub Pages.
+# GitHub lit ce fichier avant de mettre le site en ligne.
+#
+# "exclude" : fichiers et dossiers qui restent dans le projet,
+# mais qui ne sont PAS publies sur le site. Personne ne peut
+# donc les ouvrir en tapant leur adresse apres le lien du site.
+#
+# A completer si on ajoute un jour des notes ou des fichiers de travail.
+exclude:
+  - CLAUDE.md                # notes du projet, privees
+  - google-sheet-script.gs   # source du script Google, inutile aux invites
+  - docs/                    # captures d'ecran de travail
