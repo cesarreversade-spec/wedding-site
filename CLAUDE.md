@@ -13,7 +13,11 @@ Site web statique (HTML / CSS / JavaScript) pour le mariage de **Cesar Reversade
 
 - Page unique avec defilement et barre de navigation fixe.
 - Contenu **entierement en anglais**. Les echanges avec Cesar se font **en francais**.
-- Hebergement prevu : GitHub Pages ou Netlify (gratuit ; budget possible si besoin).
+- Hebergement actuel : GitHub Pages (`cesarreversade-spec.github.io/wedding-site`), **lien non partage**.
+  Mise en ligne finale prevue **une fois le site termine a 100 %**, avec un **nom de domaine achete**
+  (sans accent, du type `cesarandbrooke.com`), probablement chez **Cloudflare** : domaine +
+  Cloudflare Pages gratuit, qui accepte un depot prive. Decision du 2026-12-06.
+  **Attention : un domaine ne rend PAS le depot prive.** Ce sont deux reglages independants.
 - Chaque invite recoit un lien personnel vers le site.
 
 ---
@@ -567,6 +571,11 @@ est prevu pour cela.
 - Contenu reel de Schedule : l'horaire detaille reste a fournir
 
 ### A faire
+- **Passer le depot GitHub en prive** (Settings > Danger Zone > Change visibility). Conseille
+  le 2026-12-06, pas encore fait. Tant qu'il est public, `CLAUDE.md` et son historique sont
+  lisibles sur github.com. Effet : le lien GitHub Pages cesse de marcher (sans gravite, non partage).
+- **A la mise en ligne sur Cloudflare Pages** : `_config.yml` ne sert qu'a GitHub Pages.
+  Il faudra exclure a nouveau `CLAUDE.md`, `google-sheet-script.gs` et `docs/` du site publie.
 - **Trois images ne sont plus utilisees par le site** depuis la suppression de Schedule :
   `images/couple/brooke-perform.jpg` (bloc *The stage*), `images/site/dessin-ferme-historique.webp`
   et `images/venue/vue-aerienne-generale.webp` (bande *Then / Today*). Elles sont **conservees
@@ -677,6 +686,8 @@ est prevu pour cela.
 | 2026-12-06 | **Numero de version sur les fichiers** (`styles.css?v=8`) | Le navigateur servait son ancienne copie et le site paraissait casse. **A incrementer a chaque modification importante.** |
 | 2026-12-06 | **`styles.css` contenait DEUX FOIS tout le bloc RSVP** (57 -> 45 Ko) | Un remplacement avait duplique au lieu de remplacer, et l'ancienne copie, plus bas, gagnait. Expliquait plusieurs corrections qui « ne prenaient pas ». **A verifier au moindre symptome de ce genre.** |
 | 2026-12-06 | **Tournette : depart au parking du Chalet de l'Aulp** (texte + lien Maps), plus aux Pres Ronds. Duree et mention « route fermee » retirees. Texte refait : « The summit hike · 2351 m · about 930 m elevation gain » + une phrase | Correction de Cesar (prononce « Olpe ») ; « The big one » juge mauvais. **Les 930 m sont CALCULES** (2351 - environ 1420 m pour l'Aulp), pas lus sur une source : a verifier avant mise en ligne. |
+| 2026-12-06 | **`_config.yml` cree : `CLAUDE.md`, `google-sheet-script.gs` et `docs/` ne sont plus publies sur le site** (verifie : 404 en ligne) | Le site est en ligne sur `cesarreversade-spec.github.io/wedding-site` et GitHub Pages publiait TOUT le dossier : ces notes etaient lisibles par n'importe quel invite. **Le depot GitHub reste public** : ces fichiers et leur historique y sont encore lisibles. Etape 2 (depot prive) en attente de la decision de Cesar. |
+| 2026-12-06 | **Mise en ligne finale reportee a la fin du site, avec un nom de domaine** (Cloudflare envisage) | Choix de Cesar : faire plus professionnel qu'une adresse GitHub. Cloudflare Pages heberge gratuitement depuis un depot prive, ce qui regle aussi la question des notes publiques. |
 | 2026-12-06 | **Tableau RSVP replie en TROIS RANGEES sur telephone**, et non en blocs empiles | Demande de Cesar : « garder, meme si c'est plus petit, le format tableau ». Un bloc est passe de 340 a 140 px de haut. Verifie par Claude dans le navigateur. |
 | 2026-12-06 | **Marqueurs de la carte reduits sur telephone** : 18 px au lieu de 34 (24 px pour le mariage) | Cesar : « les icones sont beaucoup trop gros, ca prend presque tout l'espace de la map ». Une zone tactile transparente de 34 px (`.pin::after`) garde les marqueurs touchables au doigt malgre leur petite taille. |
 | 2026-12-06 | **Une regle mobile en double ecrasait la nouvelle taille** | `.pin { width: 1.8rem }` figurait plus bas dans le MEME media query et gagnait. Diagnostique en lisant la taille calculee dans le navigateur (`getComputedStyle`), pas en relisant le CSS. **Methode a reutiliser** : quand une correction CSS « ne prend pas », mesurer dans le navigateur avant de rechercher la cause. |
