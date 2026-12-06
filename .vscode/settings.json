@@ -1,0 +1,22 @@
+{
+  // Reglages Git pour ce projet.
+  // But : qu'un clic sur "Valider et synchroniser" envoie tout sur GitHub,
+  // sans etape supplementaire.
+
+  // Permet de valider sans avoir a cocher les fichiers un par un.
+  "git.enableSmartCommit": true,
+
+  // Apres chaque validation, envoie automatiquement sur GitHub.
+  // C'est CE reglage qui transforme le bouton en "Valider et synchroniser".
+  "git.postCommitCommand": "sync",
+
+  // Va chercher regulierement les changements faits ailleurs (par Claude),
+  // pour que VS Code affiche une pastille quand il y a du nouveau a recuperer.
+  "git.autofetch": true,
+
+  // Ne demande pas de confirmation a chaque synchronisation.
+  "git.confirmSync": false,
+
+  // Affiche un message clair plutot qu'une erreur si rien n'est a valider.
+  "git.suggestSmartCommit": false
+}
