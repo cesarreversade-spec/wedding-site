@@ -386,16 +386,48 @@ tirets comme separateurs.
 GitHub Pages et Netlify tournent sous Linux, qui est **sensible a la casse**. Windows ne l'est pas.
 C'est la cause classique du "ca marche chez moi, c'est casse en ligne".
 
-### 8.3 Point de vigilance
+### 8.3 Emplacement du projet — DEPLACE le 2026-12-06
 
-Le dossier du projet se trouve actuellement dans **OneDrive** :
-`C:\Users\cesar\OneDrive\Desktop\FAMILLE\WEDDING\wedding-site\`
+Chemin actuel : **`C:\Users\cesar\Projets\wedding-site`**
 
-La synchronisation OneDrive entre en conflit avec Git. **Deplacement recommande** vers
-`C:\Users\cesar\Projets\wedding-site` avant la mise en place du depot Git.
-A faire, non fait a ce jour.
+Le projet etait dans `OneDrive\Desktop\FAMILLE\WEDDING\`. OneDrive verrouillait les
+fichiers pendant que Git ecrivait dedans : chaque commande laissait un `.lock` qui faisait
+echouer la suivante. Deplace hors de OneDrive le 2026-12-06, verifie : depot intact,
+23 Mo, aucune image restee en ligne, `git push` fonctionne depuis VS Code.
 
-### 8.4 Inventaire de `images/couple/` — verifie le 2026-09-17, complete le 2026-09-18
+**Le projet n'est plus sauvegarde par OneDrive.** La sauvegarde, c'est GitHub :
+`github.com/cesarreversade-spec/wedding-site`. Site en ligne :
+`https://cesarreversade-spec.github.io/wedding-site/`
+
+### 8.4 Qui pousse sur GitHub — IMPORTANT
+
+**La connexion entre une conversation Claude et l'ordinateur de Cesar autorise la lecture
+depuis GitHub, mais BLOQUE `git push`** (« only git clone, git fetch and plain downloads
+from GitHub work here »). Verifie le 2026-12-06, avant et apres le deplacement du dossier :
+ce n'est pas lie a OneDrive, c'est une limite de l'outil.
+
+Trois façons de mettre en ligne, de la plus rapide a la plus lente :
+
+1. **Claude Code dans VS Code** — travaille dans le dossier et le terminal, pousse
+   directement. La plus rapide pour le code.
+2. **Cesar valide dans VS Code** — Claude modifie les fichiers, Cesar clique sur Valider
+   (`Ctrl+Shift+G`). Deux secondes pour lui, supprime l'etape lente.
+3. **Claude recopie dans un espace distant et pousse de la** — fonctionne, mais ajoute
+   une etape a chaque mise en ligne. C'est le detour a eviter.
+
+Identite Git configuree sur la machine de Cesar le 2026-12-06 :
+`Cesar Reversade` / `cesarreversade-spec@users.noreply.github.com` (adresse masquee GitHub,
+pour que l'email reel n'apparaisse pas dans l'historique public).
+
+`.vscode/settings.json` regle `git.postCommitCommand: "sync"` : le bouton Valider envoie
+directement sur GitHub, sans seconde action.
+
+**Repartition des roles entre les deux Claude :** VS Code pour ecrire le code ; la
+conversation navigateur pour les arbitrages de style et pour VERIFIER LE RENDU — elle seule
+a un navigateur et peut regarder le site en 375 px. Regle a tenir : **synchroniser avant de
+changer de cote.**
+
+### 8.5 Inventaire de `images/couple/` — verifie le 2026-09-17, complete le 2026-09-18
 
 Neuf fichiers, **sept scenes differentes**. `b-c6` et `b-c8` ont ete supprimes : doublons
 confirmes par comparaison pixel par pixel (ecart 0,53 et 1,31 sur une echelle de 0 a 255).
@@ -521,6 +553,13 @@ est prevu pour cela.
 - **Page RSVP complete** : formulaire en tableau, reliee au Google Sheet. Testee par Claude
   dans le navigateur en 375 px et en 1280 px le 2026-12-06.
 
+- **Projet deplace hors de OneDrive** (2026-12-06) vers `C:\Users\cesar\Projets\wedding-site`.
+  Verifie : depot intact, git fonctionne, push depuis VS Code teste avec succes.
+- **Mise en ligne sur GitHub Pages** : `https://cesarreversade-spec.github.io/wedding-site/`
+- **Marqueurs de la carte reduits sur telephone** (2026-12-06) : 34 px -> 18 px
+  (24 px pour le mariage), zone tactile de 34 px conservee via `.pin::after`.
+- **Controle mobile complet en 375 px** (2026-12-06) : hero, Quiz, Explore, Info, RSVP.
+
 ### En cours
 - Choix de la photo d'ouverture et reglage du cadrage. `b-c7` en place ; `b-c4` recommandee
   (visages lisibles, lumiere de fin de journee, seule photo sans pouce leve)
@@ -541,8 +580,7 @@ est prevu pour cela.
   elle ferait gagner encore 25 a 35 %, mais change l'extension des fichiers et impose de
   modifier `index.html`. A traiter comme une etape a part, pas en meme temps que l'allegement.
 - Decider s'il faut garder les deux cadrages `b-c2` / `b-c7`, et les deux rendus
-  `b-c5` / `cesar1` (voir section 8.4). Ce ne sont pas des doublons.
-- Deplacer le projet hors de OneDrive
+  `b-c5` / `cesar1` (voir section 8.5). Ce ne sont pas des doublons.
 - Our Story : questions 2 a 5 (silhouettes, Who said it?, carte de la rencontre, ticket a gratter)
   puis score final « You know us x/5 ». Q&A encore a l'etat de bloc vide
 - **Le bouton RSVP de l'ouverture pointe vers `#rsvp`, une ancre qui n'existe pas.**
@@ -638,7 +676,14 @@ est prevu pour cela.
 | 2026-12-06 | **Accept / Decline en vert et rouge, avec coche et croix** | Demande de Cesar. **Seules couleurs hors palette de tout le site**, assumees : accepter et refuser se lisent universellement par la couleur, et une erreur de bouton serait un vrai probleme. |
 | 2026-12-06 | **Numero de version sur les fichiers** (`styles.css?v=8`) | Le navigateur servait son ancienne copie et le site paraissait casse. **A incrementer a chaque modification importante.** |
 | 2026-12-06 | **`styles.css` contenait DEUX FOIS tout le bloc RSVP** (57 -> 45 Ko) | Un remplacement avait duplique au lieu de remplacer, et l'ancienne copie, plus bas, gagnait. Expliquait plusieurs corrections qui « ne prenaient pas ». **A verifier au moindre symptome de ce genre.** |
+| 2026-12-06 | **Tournette : depart au parking du Chalet de l'Aulp** (texte + lien Maps), plus aux Pres Ronds. Duree et mention « route fermee » retirees. Texte refait : « The summit hike · 2351 m · about 930 m elevation gain » + une phrase | Correction de Cesar (prononce « Olpe ») ; « The big one » juge mauvais. **Les 930 m sont CALCULES** (2351 - environ 1420 m pour l'Aulp), pas lus sur une source : a verifier avant mise en ligne. |
 | 2026-12-06 | **Tableau RSVP replie en TROIS RANGEES sur telephone**, et non en blocs empiles | Demande de Cesar : « garder, meme si c'est plus petit, le format tableau ». Un bloc est passe de 340 a 140 px de haut. Verifie par Claude dans le navigateur. |
+| 2026-12-06 | **Marqueurs de la carte reduits sur telephone** : 18 px au lieu de 34 (24 px pour le mariage) | Cesar : « les icones sont beaucoup trop gros, ca prend presque tout l'espace de la map ». Une zone tactile transparente de 34 px (`.pin::after`) garde les marqueurs touchables au doigt malgre leur petite taille. |
+| 2026-12-06 | **Une regle mobile en double ecrasait la nouvelle taille** | `.pin { width: 1.8rem }` figurait plus bas dans le MEME media query et gagnait. Diagnostique en lisant la taille calculee dans le navigateur (`getComputedStyle`), pas en relisant le CSS. **Methode a reutiliser** : quand une correction CSS « ne prend pas », mesurer dans le navigateur avant de rechercher la cause. |
+| 2026-12-06 | **Projet deplace hors de OneDrive** vers `C:\Users\cesar\Projets\wedding-site` | En suspens depuis septembre. OneDrive verrouillait les fichiers pendant que Git ecrivait : chaque commande laissait un `.lock` bloquant la suivante. Cesar : « tu n'arrives meme pas a te connecter a GitHub ». |
+| 2026-12-06 | **Le push depuis la connexion Claude-ordinateur est BLOQUE par l'outil**, pas par un reglage GitHub | Teste avant ET apres le deplacement : `git clone` et `git fetch` passent, `git push` renvoie 403. Rien a changer sur GitHub. Voir section 8.4 pour les trois façons de mettre en ligne. |
+| 2026-12-06 | **Identite Git posee sur la machine de Cesar** et `.vscode/settings.json` cree (`postCommitCommand: sync`) | Le bouton Valider de VS Code tournait indefiniment sans message d'erreur : il manquait `user.name` et `user.email`. Avec le reglage de synchro, un clic sur Valider envoie desormais directement sur GitHub. |
+| 2026-12-06 | **Cesar bascule l'ecriture du code vers Claude Code dans VS Code** | Beaucoup plus rapide : pas d'aller-retour, et VS Code pousse directement. La conversation navigateur garde les arbitrages de style et la VERIFICATION DU RENDU, qu'elle seule peut faire (navigateur en 375 px). |
 
 ---
 
