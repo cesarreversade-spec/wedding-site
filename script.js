@@ -145,3 +145,48 @@ function initQuiz(quiz) {
     video.play();
   });
 }
+
+
+/* ============================================================
+   LA CARTE DE LA REGION
+   Un marqueur ouvre sa bulle et ferme les autres. La bulle se ferme
+   aussi au clic ailleurs et a la touche Echap. Rien de plus : pas de
+   bibliotheque, pas de requete reseau, la carte est une simple image.
+   ============================================================ */
+(function () {
+  const atlas = document.querySelector('.atlas');
+  if (!atlas) return;
+
+  const pins = atlas.querySelectorAll('.pin');
+
+  function fermerTout() {
+    atlas.querySelectorAll('.tip').forEach(t => { t.hidden = true; });
+    pins.forEach(p => p.setAttribute('aria-expanded', 'false'));
+  }
+
+  pins.forEach(pin => {
+    pin.setAttribute('aria-expanded', 'false');
+    const bulle = atlas.querySelector('#tip-' + pin.dataset.pin);
+    if (!bulle) return;
+    pin.setAttribute('aria-controls', bulle.id);
+
+    pin.addEventListener('click', e => {
+      e.stopPropagation();
+      const ouverte = pin.getAttribute('aria-expanded') === 'true';
+      fermerTout();
+      if (!ouverte) {
+        bulle.hidden = false;
+        pin.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // Un clic dans la bulle ne doit pas la refermer : on veut pouvoir
+  // cliquer le lien vers Maps.
+  atlas.querySelectorAll('.tip').forEach(t => {
+    t.addEventListener('click', e => e.stopPropagation());
+  });
+
+  document.addEventListener('click', fermerTout);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerTout(); });
+})();

@@ -85,11 +85,31 @@ Pas de police script ou manuscrite. Les touches "ecrites a la main" se font avec
 
 Ordre des sections, valide :
 
-1. **Wedding** — accueil. Prenoms, date, lieu, infos essentielles. Court et fort.
-2. **Schedule** — deroule de la journee, horaires, repas, artistes.
+1. **Wedding** — accueil. Prenoms, date, **heure**, lieu. Court et fort.
+2. ~~**Schedule**~~ — **SUPPRIMEE le 2026-12-06.** Voir le journal. Son contenu utile
+   (le traiteur, le groupe) est passe dans **Info** ; l'horaire est passe dans le hero ;
+   la bande *Then / Today* et le bloc *The stage* ont ete supprimes sans remplacement.
 3. **Quiz** (anciennement Our Story, renomme le 2026-10-03, ancre `#quiz`) — cinq questions interactives sur l'histoire du couple. **Le dessin au crayon n'y sert plus de fond** : voir 5.2.
-4. **Travel** — deux sous-blocs : *Getting here* et *Where to stay*. Image d'ouverture : la vue du domaine.
-5. **Q&A** — dress code, menu, questions diverses.
+4. **Explore** (ex Travel, renomme le 2026-12-06, ancre `#explore`, sur-titre « Places we like »)
+   — une seule chose : la **carte illustree de la region** et sa legende. Le bandeau photo,
+   la vignette de carte et le tableau des distances ont ete retires ; ces informations
+   sont passees dans Info, ligne *The journey*.
+5. **Info** (anciennement Q&A, renomme le 2026-12-06, ancre `#info` ; affiche INFO dans le menu, qui passe tout en majuscules) — **liste d'informations pratiques, une par ligne**, a completer au fur et a mesure.
+   Forme : vignette **carree** a gauche, titre + texte + lien a droite, filet sage entre les lignes.
+   **Pleine largeur de la colonne (1080 px)**, et non 640 px comme les autres sections.
+   Ajouter une information = copier un `<li class="infoitem">`, rien d'autre a redessiner.
+   Ordre valide le 2026-12-06, du plus utile au plus agreable :
+   1. *The journey to La Ferme de Gy* (acces, parking ; 4 reperes a pictogrammes)
+   2. *What to wear* (pas de dress code)
+   3. *The band* (The Honeyrunners + lien Spotify)
+   4. *The little ones* (enfants bienvenus)
+   5. *The table* (traiteur local et bio, **sans nom ni lien** : voir le journal)
+   Ancienne redaction :
+   *The little ones* (enfants bienvenus, ages a donner au RSVP, babysitters au-dessus de 3 ans,
+   salle calme avec films), illustree par `little-ones.svg`.
+   La classe `.infoitem__figure--empty` reste disponible pour une information sans image :
+   un aplat creme borde de sage, qui tient l'alignement sans ressembler a une erreur.
+   A venir : dress code, hebergement, questions diverses.
 
 Regles de navigation :
 
@@ -212,28 +232,61 @@ Our Story. Rappel : elle ne fait que 400 px de large, donc jamais au-dela de cet
 
 ---
 
-## 6. Formulaire RSVP — specification
+## 6. Le RSVP — tel qu'il est construit
 
-- **Un lien par invitation (par foyer)**, pas par invite : `.../rsvp?c=k4p9`
-- Le code sert a **identifier** le foyer : pre-remplir les prenoms, savoir qui n'a pas repondu.
-  Il ne **plafonne pas** le nombre de convives.
-- Nombre de convives **libre** : boutons "add an adult" et "add a child", sans limite.
-  Cesar veut etre genereux, mais connaitre le nombre reel.
-- Adultes et enfants separes (menu enfant, chaise haute, tarif). Champ age pour les enfants.
+**Page separee : `rsvp.html` + `rsvp.js`.** Le bouton de l'accueil y mene.
+Le formulaire etait trop long pour tenir en bas de la page d'accueil.
 
-Champs **par personne** :
-- Attending / not attending
-- Preferences alimentaires : vegetarian, vegan — **distinctes** des allergies
-- Allergies et intolerances : gluten, dairy, nuts
-- Champ libre
+### 6.1 Ce que le formulaire demande
 
-Champs **par foyer** : email, telephone, message libre.
+- **Qui repond** : prenom et nom **obligatoires**, email et telephone **facultatifs**
+  (choix de Cesar, 2026-12-06 : chaque champ obligatoire en plus est un abandon en plus).
+- **La reponse** : deux gros boutons, **Accept** (vert, coche) et **Decline** (rouge, croix).
+  Un refus arrete le formulaire : on ne demande pas les allergies d'un absent.
+- **Le tableau des convives** : une ligne par personne. Votre ligne en tete, sur fond linen,
+  ou votre nom se recopie a mesure que vous le tapez plus haut. Puis un bouton unique
+  **Add a person**. Chaque ligne : prenom, nom, case **Child** (qui ouvre la colonne Age),
+  cases **Veg** et **Vegan**, champ **Allergies**, et une croix pour retirer la ligne.
+- **Pas de message libre**, pas d'adresse, pas de code d'invitation.
 
-Destination des reponses : **Google Sheet**.
+### 6.2 Ce qui a ete ECARTE, et pourquoi
 
-**Limite de securite a respecter :** sur un site statique, la liste des codes est lisible dans
-le code source. N'y mettre que des **prenoms et des nombres**. Jamais d'adresse, jamais de
-numero de telephone.
+- **Lien personnel par foyer** (`?c=k4p9`) : ecarte par Cesar. Il preferait la simplicite
+  et se chargera lui-meme du rapprochement avec sa liste d'invitations.
+- **Liste deroulante des foyers invites** : proposee, puis ecartee par Cesar —
+  « les gens vont litteralement voir les invites, ce n'est pas elegant,
+  c'est mieux de garder un effet surprise ». L'argument est l'elegance, pas la confidentialite.
+- **Code opaque dans le lien**, avec la correspondance dans le tableur : propose en secours,
+  non retenu. **A ressortir si le rapprochement manuel devient penible.**
+- Risque assume : trois semaines avant le mariage, savoir QUI n'a pas repondu demandera
+  de croiser a la main. Cesar en a ete averti et l'accepte. Parade prevue : relance
+  groupee par WhatsApp avec le lien standard.
+
+### 6.3 Ou vont les reponses
+
+**Google Sheet**, sur le compte de Cesar, partage ensuite avec Brooke et la wedding planner.
+Le site envoie les reponses a un **Google Apps Script** publie en application web.
+
+- Script source : **`google-sheet-script.gs`**, a la racine du projet. Ce fichier est la
+  reference : toute modification doit y etre faite PUIS recollee dans l'editeur Apps Script.
+- Adresse du script : renseignee dans `ENDPOINT`, en tete de `rsvp.js`.
+- **Une ligne par personne**, pas par foyer. Colonnes : Sent at, Household, Household key,
+  First name, Last name, Type, Age, Attending, Vegetarian, Vegan, Allergies, Email, Phone.
+- `Household key` est le nom du repondant en minuscules sans accents : c'est la colonne
+  de tri de Cesar.
+- Le script repere les colonnes **par leur en-tete**, pas par leur position : Cesar peut
+  les reordonner et en ajouter a cote. **Ne pas changer le TEXTE des en-tetes**,
+  ni le nom de l'onglet `Responses`.
+- Il ecrit **apres la derniere ligne occupee** et ne relit jamais : Cesar peut corriger,
+  completer, trier et supprimer sans rien casser.
+- La colonne **Phone est forcee en format texte** : sinon Google Sheets lit « 0620… »
+  comme un nombre et jette le zero.
+
+### 6.4 Limite connue
+
+L'envoi se fait en `mode: "no-cors"` : Apps Script ne renvoie pas les en-tetes qui
+permettraient de lire sa reponse. **Le site affiche donc sa confirmation meme si Google
+a echoue.** Le seul juge est le tableur. A verifier apres chaque modification du script.
 
 ---
 
@@ -291,15 +344,23 @@ Ne pas recuperer de photos trouvees en ligne : droits des photographes et du dom
 ```
 wedding-site/
   index.html
-  styles.css
-  script.js
+  rsvp.html               <- la page du formulaire
+  styles.css              <- partage par les deux pages
+  script.js               <- accueil : quiz, carte, barre de navigation
+  rsvp.js                 <- formulaire : ENDPOINT du Google Script en tete
+  google-sheet-script.gs  <- source du script Apps Script. Modifier ICI, puis recoller
   CLAUDE.md
   images/
     couple/     b-c1.jpg a b-c5.jpg, b-c7.jpg, brooke1.jpg, cesar1.jpg,
                 brooke-perform.jpg  (voir 8.4)
     venue/      vue-generale.webp, vue-aerienne-generale.webp, vue-facade.webp,
-                porte-ferme.webp, carte-giez.webp, honeyrunners.jpg,
-                buffet-traiteur.jpg  (CACHE DE POSITION, voir section 10)
+                porte-ferme.webp, carte-giez.webp
+    info/       UNE IMAGE PAR LIGNE de la section Info.
+                journey.webp (vue du domaine), dress-code.svg (dessin maison) Le nom du fichier = la ligne.
+                band.jpg (ex honeyrunners.jpg)
+                table.jpg (ex buffet-traiteur.jpg — CACHE DE POSITION, voir section 10)
+                little-ones.svg (dessin vectoriel fait maison)
+                Remplacer une image : deposer la sienne SOUS LE MEME NOM, rien a coder.
     story/      lift-to-water.mov
     site/       dessin-ferme-historique.webp, logo.png
   docs/
@@ -419,9 +480,12 @@ est prevu pour cela.
   EN PLACE (memes noms, aucune copie). Dossier `images/` : 36,4 Mo -> 5,9 Mo.
   Rotation EXIF appliquee physiquement : les fichiers etaient stockes couches, ce qui aurait
   affiche les photos de travers en ligne. Bug desarme.
-- **Section Schedule construite** (contenu provisoire) : horaire 15:00-02:00 en 24 h et AM/PM,
-  bloc traiteur, bloc performances, bloc mis en avant sur The Honeyrunners avec leur photo.
-  Dessin du domaine en filigrane de fond.
+- ~~Section Schedule construite~~ — **SUPPRIMEE le 2026-12-06**, avec tout son CSS
+  (`.daystamp`, `.timing`, `.era*`, `.moments`, `.moment*`). `styles.css` : 29,8 -> 25,3 Ko.
+- **Section Info construite** (2026-12-06) : liste `.infolist` / `.infoitem`, deux entrees
+  (The band, The table). Colonne de 640 px, vignettes carrees, filets sage.
+- **Heure ajoutee dans le hero** (2026-12-06) : `3:00 PM - 2:00 AM` en italique Cormorant,
+  sous la date, tiret separateur en sage.
 - **Section Travel construite** : bandeau `vue-generale`, vignette de carte cliquable,
   parking, distances.
 - **Vignette de carte `images/venue/carte-giez.webp`** fabriquee a partir de tuiles
@@ -450,6 +514,13 @@ est prevu pour cela.
   1600 x 900, filets chalk 6 px, 372 Ko. Bulle HTML « 8 months pregnant 😬 » en bas a droite de la
   3e photo + fleche SVG pine (viewBox 1600 x 900, coordonnees = pixels de l'image) jusqu'au ventre.
 
+- **Carte illustree de la region** construite sur les donnees OpenStreetMap reelles
+  (`images/venue/carte-region.svg`, 250 Ko), avec 9 marqueurs cliquables, 2 traces de
+  randonnee et une legende a 6 familles de lieux.
+- **Section Info** : 5 informations, chacune avec son image.
+- **Page RSVP complete** : formulaire en tableau, reliee au Google Sheet. Testee par Claude
+  dans le navigateur en 375 px et en 1280 px le 2026-12-06.
+
 ### En cours
 - Choix de la photo d'ouverture et reglage du cadrage. `b-c7` en place ; `b-c4` recommandee
   (visages lisibles, lumiere de fin de journee, seule photo sans pouce leve)
@@ -457,7 +528,11 @@ est prevu pour cela.
 - Contenu reel de Schedule : l'horaire detaille reste a fournir
 
 ### A faire
-- **PRIORITAIRE — `images/venue/buffet-traiteur.jpg` est un CACHE DE POSITION**, un rectangle
+- **Trois images ne sont plus utilisees par le site** depuis la suppression de Schedule :
+  `images/couple/brooke-perform.jpg` (bloc *The stage*), `images/site/dessin-ferme-historique.webp`
+  et `images/venue/vue-aerienne-generale.webp` (bande *Then / Today*). Elles sont **conservees
+  sur le disque**, non supprimees : a decider plus tard, elles peuvent resservir ailleurs.
+- **PRIORITAIRE — `images/info/table.jpg` (ex `images/venue/buffet-traiteur.jpg`) est un CACHE DE POSITION**, un rectangle
   linen barre d'une croix sage portant le mot « PLACEHOLDER ». Fabrique le 2026-09-18 parce
   qu'aucun outil de generation d'image n'etait disponible. **Ne surtout pas mettre en ligne en
   l'etat.** Deposer la vraie image **sous ce meme nom de fichier** : aucune ligne de HTML ni de
@@ -530,6 +605,40 @@ est prevu pour cela.
 | 2026-10-03 | **« Question 1 / 5 » devient « Quiz 1 / 5 »**, en etiquette posee dans le coin haut gauche de la video / photo | Demande de Cesar. Pastille pine semi-opaque + flou, texte creme : lisible sur fond clair comme sombre. Orthographe anglaise « Quiz » (Cesar avait ecrit « Quizz »). |
 | 2026-10-03 | **Question 3 : quatre reponses** (une ligne de 4 sur ordinateur, 2 x 2 sur telephone) et montage 2 x 2 des photos de vaches | Cesar n'avait donne que la bonne reponse. Quatre choix rendent la devinette moins evidente qu'un pile ou face ; une seule ligne sur ordinateur garde deux questions par ecran. Grille 2 x 2 plutot que 4 bandes verticales : en bandes de 4/9, les vaches etaient coupees. |
 | 2026-10-03 | **Annotation de la question 4 : bulle en HTML, fleche en SVG** | Un premier essai tout en SVG rendait le texte illisible sur telephone (il retrecit avec la photo). La bulle HTML garde une taille de texte lisible ; la fleche SVG suit l'image. Fleche pine, pas creme : elle passe sur un sol clair. Bulle posee sur le sol, sous Brooke, pour ne couvrir personne. |
+| 2026-12-06 | **Q&A renommee Info** (menu, titre, ancre `#qa` -> `#info`). Un essai intermediaire « FAQ » a ete abandonne aussitot | Demande de Cesar. Le menu met deja tous les liens en majuscules : « INFO » s'affiche comme les autres. |
+| 2026-12-06 | **Section Schedule supprimee entierement** (HTML + CSS) | Demande de Cesar : « la categorie schedule qui en fait ne sert a rien ». L'horaire tenait en deux heures, qui sont remontees dans le hero. |
+| 2026-12-06 | **Bande « Then / Today » supprimee** | Demande de Cesar : « elles ne servent a rien ». Annule tout le travail des 2026-09-17 et 2026-09-18 sur son cadrage. Les deux images restent sur le disque. |
+| 2026-12-06 | **Bloc « The stage » supprime** (Brooke et sa famille) | Demande explicite de Cesar. `brooke-perform.jpg` n'est plus utilisee. |
+| 2026-12-06 | **Heure du mariage ajoutee sous la date, dans le hero**, en italique Cormorant | Demande de Cesar (« un format sympa, peut-etre en italique »). L'horaire detaille ayant disparu avec Schedule, l'heure n'etait plus indiquee nulle part. L'italique est la touche manuscrite prevue par la regle 4.2. |
+| 2026-12-06 | **Info devient une LISTE**, une information par ligne, et non une grille de cartes | Demande de Cesar : « une ligne par information avec peut-etre un icone photo et un lien ». La liste absorbe les ajouts futurs sans redessiner la section, ce qu'une grille ne fait pas. |
+| 2026-12-06 | **Vignettes de la liste en carre**, pas au format natif des photos | Les deux photos disponibles sont en `4/3` mais les suivantes ne le seront pas. Le carre impose une forme unique quelle que soit la source (regle 5.2) et tient le regard sur une colonne d'images alignees. |
+| 2026-12-06 | **Liste Info elargie a toute la colonne (1080 px)** et `max-width` du texte supprime | Demande de Cesar : « que le texte prenne presque toute la largeur de la page [...] pour que ca fasse seulement 1 ou 2 lignes ». A 640 px avec une vignette, chaque information s'empilait sur quatre lignes etroites. **Entorse assumee** a la colonne de 640 px utilisee partout ailleurs. |
+| 2026-12-06 | **Carte de la region construite sur les VRAIES donnees OpenStreetMap**, plus dessinee de memoire | Trois dessins a main levee ont ete rejetes par Cesar : « tu as vraiment fait un dessin a main levee, alors que je voulais que les formes et les routes restent exactement les memes ». Le reseau de la session refuse OSM (overpass-api.de bloque depuis le cloud ET depuis la machine) : Cesar a exporte lui-meme un GeoJSON depuis **overpass-turbo.eu** (8,2 Mo). Fichier source a reconserver pour toute refonte. |
+| 2026-12-06 | **Capture d'ecran Google Maps ECARTEE** comme base de la carte | Les cartes Google sont protegees : en tirer une illustration publiee est interdit par leurs conditions. OpenStreetMap est libre (ODbL), a condition d'afficher « Map data (c) OpenStreetMap contributors ». La mention est en pied de carte. |
+| 2026-12-06 | **Cadrage de la carte : lon 5.939-6.597, lat 45.720-45.940**, SVG 1600 x 768 | Lu dans l'URL de la capture de Cesar (`#map=12/45.8300/6.2677`). Projection Mercator locale, d'ou la hauteur 768 et non 800 : sinon les formes sont etirees. |
+| 2026-12-06 | **36 communes retirees** de la carte, sur demande de Cesar. **La Clusaz** reintegree, **Semnoz** ajoute sur le Cret de Chatillon (1702 m), **La Giettaz** retiree | La Clusaz etait bien dans les donnees : l'algorithme anti-chevauchement l'avait sacrifiee. Elle est desormais dans la liste PRIORITAIRES du generateur. Semnoz n'est pas une commune, d'ou le rattachement a son sommet. |
+| 2026-12-06 | **Tous les plans d'eau affiches**, seuil abaisse a 2,5 px2 | Demande de Cesar (« rajouter tous les autres lacs... je veux aussi dire plan d'eau »). 97 surfaces : lac des Confins, lac du Mont Charvin, plans d'eau de Marlens et de Flumet, plus les rivieres (le Fier, l'Arly). Les petits portent un trait plus epais, sinon invisibles. |
+| 2026-12-06 | **Marqueurs en HTML, traces en SVG superpose**, et non tout dans l'image | Le SVG superpose partage le `viewBox` du fond : l'alignement est automatique a toute largeur d'ecran, sans une ligne de JavaScript. Les marqueurs restent des `<button>`, donc cliquables au doigt et accessibles au clavier. |
+| 2026-12-06 | **Traces de randonnee indicatifs, jamais des itineraires** | Annonce a Cesar : les traces ne suivent aucun sentier reel, faute de traces GPS. Chaque bulle ouvre Maps sur le PARKING DE DEPART. Prevoir une mention du type « Download the route on Visorando before you go » avant mise en ligne. |
+| 2026-12-06 | **Photo de la Ferme de Gy retiree de Travel** | Demande de Cesar : « ca ne fait pas de sens ». La carte prend sa place. |
+| 2026-12-06 | **Troisieme information : *The little ones*** (enfants et bebes) | Demande de Cesar. Renvoie au RSVP pour le nombre et les ages, ce qui lie les deux sections. |
+| 2026-12-06 | **Cadre vide plutot qu'un cache de position** pour l'information sans photo | Un aplat creme borde de sage, sans croix ni mention : il tient l'alignement de la colonne sans ressembler a une erreur, contrairement au cache du traiteur fabrique en septembre. Classe `.infoitem__figure--empty`, reutilisable pour les informations a venir. |
+| 2026-12-06 | **Dossier `images/info/` cree**, une image par ligne : `band.jpg`, `table.jpg`, `little-ones.svg`. Deplacees depuis `venue/` et `site/` | Demande de Cesar : savoir ou deposer une photo de remplacement. Un dossier PAR information aurait fait un dossier par fichier : c'est le NOM du fichier qui porte la ligne, pas le dossier. Remplacer une image = deposer la sienne sous le meme nom, aucune ligne de code a toucher. |
+| 2026-12-06 | **Illustration `little-ones.svg` dessinee a la main en SVG**, pas generee par IA | Le connecteur de generation d'images demandait une reconnexion. Mais le SVG est meilleur ici : 3 Ko, net a toutes les resolutions, couleurs EXACTES de la palette, modifiable au texte. Trois ballons sur une prairie, **sans cosmos** (le rose reste reserve a ce qui se clique) et sans personnage : une photo d'enfant inventee aurait jure avec les vraies photos du site. |
+| 2026-12-06 | Le traiteur garde son **cache de position** dans la nouvelle liste | Aucune vraie photo fournie a ce jour. Le nom de fichier est inchange : deposer la vraie image suffira. |
+| 2026-12-06 | **Travel renommee Explore**, sur-titre « Places we like », ancre `#explore` | La section ne contient plus que la carte : « Getting here » annoncait un contenu parti dans Info. |
+| 2026-12-06 | **Distances et parking deplaces dans Info**, ligne *The journey to La Ferme de Gy* | Demande de Cesar. Le nom du lieu figure dans le titre ET dans le lien : « the farm » en anglais veut dire « une ferme », pas « LA ferme ». |
+| 2026-12-06 | **Nom et lien du traiteur retires** | Demande de Cesar : « simplement dire qu'un traiteur local et bio ». Regle au passage le point en suspens depuis septembre : on ne promet plus rien au nom d'un tiers. |
+| 2026-12-06 | **Ligne *What to wear*** : pas de dress code, illustree par un dessin SVG maison (robe longue contre short et tongs) | Aucune photo de mariage prise en ligne : elles appartiennent a leurs photographes. L'illustration est faite main, dans la palette. |
+| 2026-12-06 | **Quiz sur deux colonnes au-dela de 861 px**, la video d'ouverture gardant sa ligne entiere | Demande de Cesar (defilement trop long). La video est VERTICALE et les cartes HORIZONTALES : cote a cote, la ligne prend la hauteur de la plus haute et laisse un trou. D'ou l'exception pour la premiere question. |
+| 2026-12-06 | **Viewpoint : sable (#CBB89A) -> brun de roche (#B0795E)**, pictogramme en creme | Le sable se noyait dans le creme du fond. Ce brun est le seul fond assez fonce pour que le pine n'y soit plus lisible. |
+| 2026-12-06 | **Date et heure du hero sur UNE ligne**, sans heure de fin | Demande de Cesar. Deux lignes repoussaient le bouton RSVP sous le bas de l'ecran. |
+| 2026-12-06 | **Bouton RSVP vers `rsvp.html`**, agrandi, avec fleche et rappel de la date limite (**30 avril 2027**, validee) | Il pointait vers `#rsvp`, une ancre inexistante : le clic ne faisait rien depuis septembre. |
+| 2026-12-06 | **Champs de formulaire en rectangles BLANCS**, et non en trait souligne | Demande de Cesar : sur un fond creme, un champ sans contour ne se lit pas comme un champ. |
+| 2026-12-06 | **Accept / Decline en vert et rouge, avec coche et croix** | Demande de Cesar. **Seules couleurs hors palette de tout le site**, assumees : accepter et refuser se lisent universellement par la couleur, et une erreur de bouton serait un vrai probleme. |
+| 2026-12-06 | **Numero de version sur les fichiers** (`styles.css?v=8`) | Le navigateur servait son ancienne copie et le site paraissait casse. **A incrementer a chaque modification importante.** |
+| 2026-12-06 | **`styles.css` contenait DEUX FOIS tout le bloc RSVP** (57 -> 45 Ko) | Un remplacement avait duplique au lieu de remplacer, et l'ancienne copie, plus bas, gagnait. Expliquait plusieurs corrections qui « ne prenaient pas ». **A verifier au moindre symptome de ce genre.** |
+| 2026-12-06 | **Tableau RSVP replie en TROIS RANGEES sur telephone**, et non en blocs empiles | Demande de Cesar : « garder, meme si c'est plus petit, le format tableau ». Un bloc est passe de 340 a 140 px de haut. Verifie par Claude dans le navigateur. |
 
 ---
 

@@ -120,7 +120,7 @@ img { display: block; }
   align-items: center;
   justify-content: center;
   background: var(--chalk);
-  padding: calc(var(--nav-height) + 2rem) 2rem 3rem;
+  padding: calc(var(--nav-height) + 1.4rem) 2rem 2.2rem;
 
   /* Declare ce panneau comme "conteneur de reference" : les tailles en `cqi`
      ci-dessous se calculent sur SA largeur, pas sur celle de la fenetre.
@@ -149,7 +149,7 @@ img { display: block; }
   font-family: var(--font-display);
   font-weight: 300;
   line-height: 1.08;
-  margin-top: 1.4rem;
+  margin-top: 1rem;
 
   /* Les deux prenoms tiennent sur une seule ligne, quelle que soit la largeur. */
   white-space: nowrap;
@@ -158,8 +158,8 @@ img { display: block; }
      Seconde ligne : la vraie regle, calee sur la largeur du panneau.
      12.5cqi laisse une marge de securite de chaque cote, y compris sur un
      telephone etroit de 320 px. */
-  font-size: clamp(2rem, 5.2vw, 4.4rem);
-  font-size: clamp(2rem, 12.5cqi, 4.4rem);
+  font-size: clamp(1.9rem, 5.2vw, 4.1rem);
+  font-size: clamp(1.9rem, 12cqi, 4.1rem);
 }
 
 /* L'esperluette. Le caractere est le bon (`&amp;` en HTML produit bien "&").
@@ -178,7 +178,7 @@ img { display: block; }
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin: 1.6rem 0;
+  margin: 1.1rem 0;      /* resserre : le bouton RSVP doit rester visible */
 }
 
 .hero__rule span {
@@ -195,10 +195,18 @@ img { display: block; }
   background: var(--cosmos);
 }
 
+/* Une seule ligne, un seul traitement : petites capitales espacees, avec un
+   point mediane en sage pour separer le jour de l'heure. */
 .hero__date {
   font-size: 0.85rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
+}
+
+.hero__dot {
+  color: var(--sage);
+  margin: 0 0.5em;
+  letter-spacing: 0;
 }
 
 .hero__place {
@@ -294,180 +302,6 @@ img { display: block; }
   background: var(--cosmos);
 }
 
-/* --- L'horaire ---
-   Deux heures reliees par un filet qui traverse la page : la duree se lit
-   dans la distance entre les deux, pas dans la taille des chiffres. */
-
-/* Le rappel du jour et du lieu, pose au-dessus de l'horaire. Meme traitement que
-   les legendes de la bande Then / Today : petites capitales espacees en sage.
-   Il annonce l'horaire sans jamais lui disputer la vedette. */
-.daystamp {
-  max-width: 640px;            /* meme largeur que l'horaire, pour l'alignement */
-  margin: 0 auto 1.2rem;
-  text-align: center;
-  font-size: 0.64rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--sage);
-}
-
-/* Le point separateur est un peu plus pale que le texte : il separe sans compter
-   comme un troisieme mot. Ses marges compensent l'interlettrage. */
-.daystamp__dot {
-  margin-inline: 0.35em;
-  opacity: 0.6;
-}
-
-.timing {
-  display: flex;
-  align-items: center;
-  gap: clamp(0.9rem, 2.5vw, 1.8rem);
-  max-width: 640px;
-  margin: 0 auto clamp(3rem, 6vw, 4.5rem);
-}
-
-.timing__hour {
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(1.6rem, 5vw, 2.6rem);
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.timing__line {
-  flex: 1;                     /* occupe tout l'espace entre les deux heures */
-  height: 1px;
-  background: var(--sage);
-  opacity: 0.5;
-}
-
-
-/* --- Le domaine, hier et aujourd'hui ---
-   Une seule bande continue, coupee en deux moities jointives et de meme
-   format. C'est un objet unique : deux vignettes separees donnaient une
-   impression de collage. Format large et bas, pour ne pas ecraser le texte. */
-
-/* Bridee a 640 px, soit EXACTEMENT la largeur de l'horaire juste au-dessus.
-   A 1080 px elle ecrasait le reste de la section. Le rappel du jour, l'horaire et
-   cette bande partagent desormais une meme colonne centrale : c'est cet alignement
-   commun qui donne son calme au haut de la section. Ne pas l'elargir sans elargir
-   `.timing` d'autant. */
-.era {
-  max-width: 640px;
-  margin: 0 auto clamp(3.5rem, 7vw, 5rem);
-}
-
-.era__frames {
-  display: grid;
-  grid-template-columns: 1fr 1fr;   /* jointives, sans espace entre elles */
-}
-
-/* Meme largeur et meme `aspect-ratio` pour les deux : leurs hauteurs sont donc
-   rigoureusement identiques. `align-self: start` empeche la grille de les
-   etirer, ce qui fausserait cette egalite.
-
-   LE FORMAT DU CADRE EST CELUI DU DESSIN, 1337 x 802 pixels. Ce n'est pas un
-   chiffre decoratif. Le dessin est affiche en `contain`, donc en entier : si le
-   cadre a un autre format que lui, il reste du vide en haut et en bas de sa
-   moitie, alors que la photo voisine, elle, remplit la sienne. Les deux lignes
-   du haut et du bas cessent d'etre alignees, et cela se voit beaucoup.
-   Avec ce format, `contain` remplit exactement le cadre : alignement parfait,
-   et pas un trait de crayon perdu. Ne changer ce ratio que si le fichier du
-   dessin change lui-meme. */
-.era__img {
-  width: 100%;
-  height: auto;
-  align-self: start;
-  aspect-ratio: 1337 / 802;
-  object-fit: cover;
-}
-
-/* Le dessin est montre EN ENTIER (`contain`), jamais rogne : c'est un trait fin,
-   il devient illisible des qu'on le coupe. Il occupe donc un peu moins que son
-   cadre, dans la meme hauteur que la photo voisine.
-   `multiply` : son fond de scan est un blanc froid (#F5F5F5) qui formerait un
-   rectangle blanchatre sur le creme. Multiplie par le fond, ce blanc disparait
-   et seul le crayon subsiste. NE PAS RETIRER cette ligne.
-   Effet recherche : le passe reste pale, le present colore. */
-.era__img--drawn {
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}
-
-.era__captions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;   /* chaque legende sous sa moitie */
-  margin-top: 0.85rem;
-}
-
-.era__label {
-  text-align: center;
-  font-size: 0.64rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--sage);
-}
-
-
-/* --- Les trois temps de la soiree ---
-   Aucun encadre, aucun fond : un numero en chiffres clairs, un titre, un texte.
-   Le rythme vient de la repetition d'une meme forme, pas d'une decoration. */
-
-/* Trois colonnes egales, une par temps de la soiree. `1fr` repete garantit des
-   largeurs rigoureusement identiques, et `start` empeche la grille d'etirer les
-   colonnes courtes a la hauteur de la plus longue. */
-.moments {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(1.6rem, 3.5vw, 2.8rem);
-  align-items: start;
-}
-
-.moment { min-width: 0; }
-
-/* La vignette de chaque temps. Elle occupe toute la largeur de sa colonne : les
-   colonnes etant egales par construction, les trois vignettes le sont aussi, sans
-   avoir a fixer de largeur. Posee AVANT le numero, elle fait demarrer les trois
-   colonnes a la meme hauteur : les chiffres 01, 02 et 03 restent alignes. */
-.moment__figure {
-  margin-bottom: 1.4rem;
-}
-
-.moment__figure img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;         /* ratio natif de la photo du groupe (909 x 681) */
-  object-fit: cover;
-}
-
-.moment__num {
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: 1.6rem;
-  line-height: 1;
-  color: var(--sage);
-  margin-bottom: 0.9rem;
-}
-
-.moment__title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.4rem, 2.8vw, 1.75rem);
-  line-height: 1.2;
-  margin-bottom: 0.6rem;
-}
-
-.moment__text {
-  color: rgba(47, 62, 51, 0.86);
-  max-width: 44ch;             /* longueur de ligne confortable a la lecture */
-}
-
-
-/* Le bandeau `--linen` du groupe a ete SUPPRIME le 2026-09-18. Il servait a
-   detacher le troisieme temps quand il etait le seul a porter une image. Depuis
-   que les trois temps partagent la meme vignette, ce bandeau ne les distinguait
-   plus : il separait le groupe de ses deux freres. Voir CLAUDE.md, section 5.2. */
-
 .card__title {
   font-family: var(--font-display);
   font-weight: 400;
@@ -503,27 +337,13 @@ img { display: block; }
 /* En CSS Grid, une colonne refuse par defaut de devenir plus etroite que son
    contenu le plus large, ce qui peut faire deborder toute la grille.
    `min-width: 0` lui rend le droit de retrecir. */
-.travel__col { min-width: 0; }
 
 
 /* --- Travel --- */
 
 /* La seule image que l'on montre en grand : c'est elle qui doit faire
    comprendre le lieu d'un coup d'oeil. */
-.travel__banner img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;        /* ratio natif de la photo : aucun recadrage */
-  object-fit: cover;
-}
 
-.travel__grid {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: clamp(2rem, 4vw, 3.5rem);
-  align-items: start;
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
-}
 
 /* La carte : vignette OpenStreetMap hebergee par nos soins, cliquable. */
 .map {
@@ -987,6 +807,317 @@ img { display: block; }
 
 
 /* =========================================================
+   6 bis. SECTION INFO
+   ========================================================= */
+
+/* Une ligne par information : vignette carree a gauche, texte et lien a droite.
+   La forme est volontairement repetitive, pour qu'on puisse ajouter une info
+   sans rien redessiner. Colonne de 640 px, la meme que partout ailleurs. */
+/* Pleine largeur de la colonne (1080 px via `.section__inner`), et non 640 px
+   comme les autres sections : le texte d'une information doit tenir sur une ou
+   deux lignes a cote de sa vignette, pas s'empiler en paragraphe etroit. */
+.infolist {
+  list-style: none;
+  margin: 2.4rem 0 0;
+  padding: 0;
+}
+
+.infoitem {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1.6rem;
+  align-items: start;
+  padding: 1.9rem 0;
+  border-top: 1px solid rgba(142, 156, 124, 0.4);
+}
+
+/* Le dernier filet ferme la liste : sans lui, elle s'arrete dans le vide. */
+.infoitem:last-child {
+  border-bottom: 1px solid rgba(142, 156, 124, 0.4);
+}
+
+/* Toutes les vignettes partagent le meme carre. C'est cette repetition qui
+   tient la section (regle 5.2 : une seule forme d'image par section). */
+.infoitem__figure {
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--chalk);
+}
+
+/* Cadre en attente de photo. Un simple aplat creme, sans croix ni mention :
+   il tient la colonne alignee sans attirer l'oeil ni ressembler a une erreur. */
+.infoitem__figure--empty {
+  background: rgba(247, 242, 230, 0.6);
+  border: 1px solid rgba(142, 156, 124, 0.3);
+}
+
+.infoitem__figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.infoitem__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+/* Pas de `max-width` ici, contrairement aux autres textes du site : c'est
+   justement la largeur disponible qui garde ces lignes courtes en nombre. */
+.infoitem__text {
+  color: rgba(47, 62, 51, 0.86);
+}
+
+
+/* Les quatre reperes pratiques de la ligne « The journey ». Un pictogramme
+   par mode de transport : on repere l'information d'un coup d'oeil, sans lire.
+   Ce sont des reperes, pas des liens : ils restent en sage, pas en cosmos. */
+.journey {
+  list-style: none;
+  padding: 0;
+  margin: 0.2rem 0 0;
+  display: grid;
+  gap: 0.42rem;
+}
+
+.journey__item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.84rem;
+  color: rgba(47, 62, 51, 0.86);
+}
+
+.journey__icon {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--sage);
+}
+
+
+/* =========================================================
+   6 ter. LA CARTE DE LA REGION
+   ========================================================= */
+
+/* Le fond et les calques poses dessus partagent le meme rapport de forme
+   (1600 x 768). C'est ce qui garantit que chaque marqueur reste sur son
+   lieu, du telephone au grand ecran, sans un seul calcul en JavaScript. */
+/* La carte et sa legende, cote a cote. La carte garde son rapport de forme,
+   donc les marqueurs restent sur leurs lieux quelle que soit la largeur. */
+.atlas-wrap {
+  margin: 2.2rem 0 1rem;
+}
+
+.atlas {
+  position: relative;
+  margin: 0;
+  line-height: 0;
+}
+
+/* Par defaut la legende se range SOUS la carte, en une ligne : la carte garde
+   ainsi toute la largeur disponible, elle n'avait deja pas un pixel de trop. */
+.legend {
+  list-style: none;
+  padding: 0.9rem 0 0;
+  margin: 0.9rem 0 0;
+  line-height: 1.3;
+  border-top: 1px solid rgba(142, 156, 124, 0.45);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.5rem;
+}
+
+.legend__item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  color: var(--pine);
+}
+
+/* Meme pastille que sur la carte, en plus petit et sans l'ombre. */
+.legend__dot {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--chalk);
+  display: grid;
+  place-items: center;
+  color: var(--pine);
+}
+
+.legend__dot svg { width: 62%; height: 62%; }
+
+.legend__dot--wedding    { background: var(--fam-wedding); }
+.legend__dot--restaurant { background: var(--fam-restaurant); }
+.legend__dot--beach      { background: var(--fam-beach); }
+.legend__dot--hike       { background: var(--fam-hike); }
+.legend__dot--view       { background: var(--fam-view); color: var(--chalk); }
+.legend__dot--city       { background: var(--fam-city); }
+
+.atlas__map {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid rgba(142, 156, 124, 0.45);
+}
+
+/* Les traces de randonnee. Meme viewBox que le fond, donc meme repere. */
+.atlas__routes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.route {
+  fill: none;
+  stroke: var(--cosmos);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 7 6;
+  opacity: 0.85;
+}
+
+/* Les marqueurs : de vrais boutons, donc accessibles au clavier et lisibles
+   par un lecteur d'ecran. Poses en pourcentage, centres sur leur point. */
+/* Une couleur par famille de lieu. Le fond porte la couleur, le pictogramme
+   reste en pine : exactement la regle des boutons (section 4.1 de CLAUDE.md),
+   le creme n'ayant pas un contraste suffisant sur des teintes aussi claires.
+   La forme, elle, ne change jamais : c'est elle qui dit « ceci se clique ». */
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 1.5px solid var(--chalk);
+  border-radius: 50%;
+  background: var(--pin-colour, var(--cosmos));
+  color: var(--pine);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1px 5px rgba(47, 62, 51, 0.18);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.pin svg { width: 62%; height: 62%; }
+
+.pin:hover,
+.pin:focus-visible {
+  transform: translate(-50%, -50%) scale(1.14);
+  box-shadow: 0 2px 9px rgba(47, 62, 51, 0.26);
+}
+
+/* Ouverte, la pastille s'entoure de pine : on voit d'un coup d'oeil
+   laquelle des sept est ouverte, sans toucher a sa couleur de famille. */
+.pin[aria-expanded="true"] {
+  border-color: var(--pine);
+  border-width: 2px;
+}
+
+/* Une seule source pour chaque couleur de famille : le marqueur sur la carte
+   et sa pastille dans la legende y puisent tous les deux. Changer une teinte
+   ici la change aux deux endroits, sans risque de les voir diverger. */
+:root {
+  --fam-wedding:    #D0708A;   /* cosmos : le mariage */
+  --fam-restaurant: #E3A765;   /* ocre : manger */
+  --fam-beach:      #8CBDC2;   /* bleu du lac : se baigner */
+  --fam-hike:       #A4BB85;   /* vert d'alpage : marcher */
+  --fam-view:       #B0795E;   /* brun de roche : regarder.
+                                  Le sable d'avant se noyait dans le creme du fond. */
+  --fam-city:       #B9C6D6;   /* gris-bleu : la ville */
+}
+
+.pin--wedding    { --pin-colour: var(--fam-wedding); }
+.pin--restaurant { --pin-colour: var(--fam-restaurant); }
+.pin--beach      { --pin-colour: var(--fam-beach); }
+.pin--hike       { --pin-colour: var(--fam-hike); }
+.pin--view       { --pin-colour: var(--fam-view); color: var(--chalk); }
+.pin--city       { --pin-colour: var(--fam-city); }
+
+/* Le mariage se distingue des autres : c'est le seul lieu obligatoire. */
+.pin--wedding {
+  width: 2.7rem;
+  height: 2.7rem;
+  border-width: 2px;
+}
+
+/* La bulle, posee au-dessus du marqueur. */
+.tip {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, calc(-100% - 1.7rem));
+  width: min(17rem, 68vw);
+  padding: 0.85rem 1rem 0.95rem;
+  background: var(--chalk);
+  border: 1px solid rgba(142, 156, 124, 0.6);
+  box-shadow: 0 4px 16px rgba(47, 62, 51, 0.16);
+  line-height: 1.45;
+  text-align: left;
+}
+
+/* La petite pointe qui raccroche la bulle a son marqueur. */
+.tip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  background: var(--chalk);
+  border-right: 1px solid rgba(142, 156, 124, 0.6);
+  border-bottom: 1px solid rgba(142, 156, 124, 0.6);
+  transform: rotate(45deg);
+}
+
+.tip__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.15rem;
+  margin-bottom: 0.3rem;
+}
+
+.tip__text {
+  font-size: 0.83rem;
+  color: rgba(47, 62, 51, 0.86);
+  margin-bottom: 0.55rem;
+}
+
+.tip__link {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pine);
+  text-decoration: underline;
+  text-decoration-color: var(--cosmos);
+  text-underline-offset: 4px;
+}
+
+.atlas__credit {
+  line-height: 1.4;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-top: 0.5rem;
+  text-align: right;
+}
+
+
+/* =========================================================
    7. SECTIONS PROVISOIRES
    ========================================================= */
 
@@ -1019,38 +1150,33 @@ img { display: block; }
 
   .hero {
     grid-template-columns: 1fr;
-    grid-template-rows: 52svh auto;
+    grid-template-rows: 42svh auto;
   }
 
   .hero__panel {
-    padding: 2.75rem 1.5rem 3.5rem;
+    padding: 2rem 1.5rem 2.4rem;
   }
 
   .hero__photo img {
     object-position: center 28%;
   }
 
-  .moments,
-  .travel__grid {
+  /* La legende passe sous la carte : a cote, elle lui volerait la moitie
+     de la largeur, et les marqueurs deviendraient trop serres pour le doigt. */
+  .atlas-wrap {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
 
-  /* La bande hier / aujourd'hui garde ses deux moities : c'est leur
-     rapprochement qui fait sens, les empiler le detruirait.
+  /* Deux colonnes regulieres : une ligne qui se coupe au hasard est penible
+     a lire, une grille se parcourt du regard sans effort. */
+  .legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem 1rem;
+  }
 
-     Elle garde aussi le format du dessin, SANS exception mobile. Un cadre 4/3 a
-     ete essaye ici pour gagner de la hauteur : il n'en donnait qu'a la photo. Le
-     dessin, affiche en entier, gardait la meme taille et se retrouvait entoure de
-     20 % de vide en haut et en bas. Le decalage entre les deux moities sautait
-     aux yeux. Le vide est parti avec l'exception. */
 
-  /* Les trois temps s'empilent, mais leurs vignettes restent bridees : sans cette
-     ligne, la grille passee en une colonne les rendrait pleine largeur, exactement
-     l'effet que l'on fuit. 230 px reste assez large pour que les trois musiciens
-     de la photo du groupe restent identifiables. */
-  .moment__figure { max-width: 230px; }
-
-  .moment__text,
   .card__text { max-width: none; }
 
 }
@@ -1063,6 +1189,24 @@ img { display: block; }
     font-size: 0.66rem;
     letter-spacing: 0.06em;
   }
+
+  /* Sur telephone les marqueurs se touchent au doigt : on les garde grands,
+     et la bulle s'elargit pour rester lisible. */
+  .pin { width: 1.8rem; height: 1.8rem; }
+  .pin--wedding { width: 2.3rem; height: 2.3rem; }
+  .tip { width: min(15rem, 76vw); padding: 0.7rem 0.85rem 0.8rem; }
+  .tip__title { font-size: 1.05rem; }
+
+  .hero__time { font-size: 1.05rem; }
+
+  /* Vignette reduite : a 7 rem elle mangeait la moitie d'un ecran de telephone. */
+  .infoitem {
+    grid-template-columns: 5rem 1fr;
+    gap: 1.1rem;
+    padding: 1.5rem 0;
+  }
+
+  .infoitem__title { font-size: 1.25rem; }
 
   .hero__rule span { width: 40px; }
 
@@ -1082,5 +1226,469 @@ img { display: block; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+}
+
+
+/* =========================================================
+   10. GRAND ECRAN : la legende remonte a cote de la carte
+   ========================================================= */
+
+/* Elle deborde dans la marge droite de la page (margin-right negatif) :
+   c'est ce qui permet a la carte de garder exactement la largeur qu'elle
+   avait avant qu'on ajoute la legende. Le seuil de 1360 px garantit que
+   le debordement a bien la place de tenir a l'ecran. */
+@media (min-width: 1360px) {
+
+  .atlas-wrap {
+    display: grid;
+    grid-template-columns: 1fr 10rem;
+    gap: 1.5rem;
+    align-items: start;
+    margin-right: -11.5rem;
+  }
+
+  .legend {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid rgba(142, 156, 124, 0.45);
+  }
+
+  .legend__item {
+    padding: 0.62rem 0;
+    border-bottom: 1px solid rgba(142, 156, 124, 0.3);
+  }
+
+}
+
+
+/* =========================================================
+   11. LE QUIZ EN DEUX COLONNES
+   ========================================================= */
+
+/* Avec cinq questions empilees, le defilement n'en finissait pas, et chaque
+   question ajoutee l'allongeait encore. Deux par ligne reduit la hauteur de
+   moitie et laisse la place d'en ajouter.
+
+   MAIS les questions n'ont pas la meme forme : la premiere est une video
+   VERTICALE (9/16), les autres des cartes HORIZONTALES (16/9). Cote a cote,
+   la ligne prend la hauteur de la plus haute et laisse un trou sous l'autre.
+   D'ou la regle : la video garde sa ligne a elle, en ouverture, et seules
+   les cartes se mettent par deux. La serie reste homogene (regle 5.2). */
+@media (min-width: 861px) {
+
+  .quizzes {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1.8rem, 3vw, 2.6rem);
+    align-items: start;
+  }
+
+  /* La video d'ouverture occupe la ligne entiere et reste centree. */
+  .quiz:not(.quiz--card) {
+    grid-column: 1 / -1;
+  }
+
+  /* Les cartes prennent toute leur colonne : le plafond de 560 px etait fait
+     pour une question seule au milieu de la page, il n'a plus lieu d'etre. */
+  .quiz--card {
+    max-width: none;
+    margin: 0;
+  }
+
+  /* Le texte des reponses se resserre un peu : la colonne fait moitie moins
+     large qu'avant, et quatre choix sur une ligne n'y tiendraient plus. */
+  .quiz--card .quiz__answer { font-size: 0.78rem; }
+  .quiz--card .quiz__choices--four { grid-template-columns: 1fr 1fr; }
+
+}
+
+/* Sur telephone, tout reste empile : deux colonnes y seraient illisibles.
+   On resserre simplement l'espace entre les questions, pour la meme raison
+   qui a motive les deux colonnes sur grand ecran. */
+@media (max-width: 860px) {
+
+  .quizzes { gap: 1.9rem; }
+
+  /* La pastille « Quiz 2 / 5 » sert de reperage dans le defilement :
+     on la garde bien visible, c'est elle qui dit ou on en est. */
+  .quiz__tag { font-size: 0.6rem; }
+
+}
+
+
+/* =========================================================
+   12. LE BOUTON RSVP DE L'ACCUEIL
+   ========================================================= */
+
+/* Il doit se voir de loin : c'est la seule action attendue de l'invite sur
+   toute la page. Plus grand que le bouton ordinaire, une fleche qui annonce
+   qu'on change de page, et une ligne de rappel dessous. */
+.button--rsvp {
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  padding: 0.95rem 2.3rem;
+  box-shadow: 0 2px 10px rgba(208, 112, 138, 0.35);
+}
+
+.button--rsvp .button__arrow {
+  display: inline-block;
+  margin-left: 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+.button--rsvp:hover .button__arrow { transform: translateX(4px); }
+
+.hero__deadline {
+  margin-top: 0.55rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+
+/* =========================================================
+   13. LA PAGE RSVP
+   ========================================================= */
+
+/* Formulaire dense, pense comme un tableau : l'invite doit embrasser
+   l'ensemble du regard, pas defiler pendant une minute. Les espaces sont
+   donc serres PARTOUT sauf autour du texte lui-meme, qui garde sa taille. */
+
+.page-rsvp { background: var(--chalk); }
+
+.rsvp { padding-block: clamp(5rem, 8vw, 6.5rem) clamp(3rem, 6vw, 4.5rem); }
+
+/* Plus large que les 640 px du site : le tableau a huit colonnes. */
+.rsvp__inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+.rsvp__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  line-height: 1;
+  margin: 0.2rem 0 0;
+}
+
+.rsvp__intro {
+  margin: 1.1rem 0 1.8rem;
+  font-size: 0.92rem;
+  color: rgba(47, 62, 51, 0.86);
+}
+
+.form__set {
+  border-top: 1px solid rgba(142, 156, 124, 0.4);
+  padding-top: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.form__legend {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.15rem;
+  margin: 0 0 0.7rem;
+}
+
+.form__note {
+  font-size: 0.76rem;
+  color: rgba(47, 62, 51, 0.7);
+  margin: -0.3rem 0 0.8rem;
+}
+
+/* --- Les quatre champs d'identite, sur une seule ligne --- */
+
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7rem;
+}
+
+.field__label {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 0.2rem;
+}
+
+.field__label i { color: var(--cosmos); font-style: normal; }
+
+/* De vrais rectangles blancs, et non un simple trait souligne : sur un fond
+   creme, un champ qui n'a pas de contour ne se lit pas comme un champ, et
+   l'invite ne sait pas ou cliquer. Le blanc tranche sur toute la page. */
+.field__input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--pine);
+  background: #FFFFFF;
+  border: 1px solid rgba(142, 156, 124, 0.55);
+  border-radius: 2px;
+  padding: 0.46rem 0.6rem;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.field__input::placeholder { color: rgba(47, 62, 51, 0.32); }
+
+.field__input:focus {
+  outline: none;
+  border-color: var(--cosmos);
+  box-shadow: 0 0 0 2px rgba(208, 112, 138, 0.18);
+}
+
+.field__input:disabled {
+  background: rgba(255, 255, 255, 0.45);
+  border-style: dashed;
+  opacity: 0.55;
+}
+
+/* --- Les deux reponses --- */
+
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+
+.choice__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: inherit;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: var(--pine);
+  background: transparent;
+  border: 1px solid rgba(142, 156, 124, 0.7);
+  padding: 0.7rem 0.6rem;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.choice__btn svg { width: 1.05rem; height: 1.05rem; flex: none; }
+
+.choice__btn:hover { border-color: currentColor; }
+
+/* Vert et rouge : ce sont les deux seules couleurs hors palette du site, et
+   elles se justifient ici. Accepter et refuser sont universellement lus par
+   la couleur, et un invite qui se trompe de bouton est un probleme reel.
+   Teintes assourdies, pour ne pas jurer avec le creme. */
+.choice__btn--yes { --ton: #5E7F4F; }
+.choice__btn--no  { --ton: #B35A4E; }
+
+.choice__btn--yes,
+.choice__btn--no { color: var(--ton); border-color: color-mix(in srgb, var(--ton) 45%, transparent); }
+
+/* Choisi, le bouton s'emplit de sa couleur : on voit sa reponse d'un coup
+   d'oeil, meme apres avoir defile plus bas. */
+.choice__btn[aria-checked="true"] {
+  background: var(--ton);
+  border-color: var(--ton);
+  color: var(--chalk);
+  font-weight: 400;
+}
+
+/* --- Le tableau des convives --- */
+
+/* Une grille, et non un <table> : les memes colonnes se replient en blocs
+   sur telephone, ce qu'un tableau HTML ne sait pas faire proprement. */
+.tbl { --cols: 1.25fr 1.25fr 48px 52px 42px 52px 1.5fr 26px; }
+
+.tbl__head,
+.tbl__row {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.tbl__head {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage);
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid rgba(142, 156, 124, 0.4);
+}
+
+.tbl__row {
+  padding: 0.34rem 0;
+  border-bottom: 1px solid rgba(142, 156, 124, 0.22);
+}
+
+.tbl__c { text-align: center; }
+
+.tbl__row input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--cosmos);
+  cursor: pointer;
+}
+
+.tbl__age { text-align: center; }
+
+.tbl__dash { color: rgba(142, 156, 124, 0.5); }
+
+/* Votre ligne : votre nom s'y recopie a mesure que vous le tapez en haut. */
+.tbl__row--you { background: rgba(232, 224, 208, 0.5); }
+
+.tbl__you {
+  font-size: 0.88rem;
+  padding-left: 0.3rem;
+  overflow-wrap: anywhere;
+}
+
+.tbl__you.is-empty { color: var(--sage); font-style: italic; }
+
+.tbl__del {
+  font-family: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: rgba(47, 62, 51, 0.45);
+  background: none;
+  border: none;
+  padding: 0.1rem 0.2rem;
+  cursor: pointer;
+}
+
+.tbl__del:hover { color: var(--cosmos); }
+
+.form__add {
+  font-family: inherit;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--pine);
+  background: none;
+  border: 1px dashed rgba(142, 156, 124, 0.8);
+  padding: 0.5rem 1rem;
+  margin-top: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.14s ease;
+}
+
+.form__add:hover { border-style: solid; border-color: var(--cosmos); }
+.form__add span { color: var(--cosmos); margin-right: 0.25rem; }
+
+/* --- Erreur, envoi, confirmation --- */
+
+.form__error {
+  margin: 0 0 0.9rem;
+  padding: 0.6rem 0.9rem;
+  background: rgba(208, 112, 138, 0.14);
+  border-left: 3px solid var(--cosmos);
+  font-size: 0.82rem;
+}
+
+.button--send {
+  width: 100%;
+  padding: 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+}
+
+.button--send:disabled { opacity: 0.6; cursor: default; }
+
+.done { padding: 1.6rem 0 0.5rem; text-align: center; }
+
+.done__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+  margin-bottom: 0.6rem;
+}
+
+.done__text { color: rgba(47, 62, 51, 0.86); margin-bottom: 0.4rem; }
+
+.done__note {
+  margin-top: 1.2rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+/* --- Telephone : le tableau reste un tableau, en plus serre --- */
+
+@media (max-width: 720px) {
+
+  .grid4 { grid-template-columns: 1fr 1fr; }
+  .choice { grid-template-columns: 1fr; }
+
+  .tbl__head { display: none; }
+
+  /* Trois rangees par personne, et non un empilement de huit champs :
+     nom / cases a cocher / allergies. Un bloc fait ainsi 120 px de haut
+     au lieu de 340, et garde l'allure d'une ligne de tableau. */
+  .tbl__row {
+    grid-template-columns: 1fr 1fr 54px 20px;
+    gap: 0.25rem 0.4rem;
+    padding: 0.55rem 0.6rem;
+    margin-bottom: 0.5rem;
+    background: var(--linen);
+    border-bottom: none;
+    align-items: end;
+  }
+
+  /* Rangee 1 : prenom, nom, age, et la croix */
+  .tbl__row > span:nth-child(1) { grid-row: 1; grid-column: 1; }
+  .tbl__row > span:nth-child(2) { grid-row: 1; grid-column: 2; }
+  .tbl__row > span:nth-child(4) { grid-row: 1; grid-column: 3; }
+  .tbl__row > span:nth-child(8) { grid-row: 1; grid-column: 4; }
+
+  /* Rangee 2 : les trois cases, cote a cote */
+  .tbl__row > span:nth-child(3) { grid-row: 2; grid-column: 1; }
+  .tbl__row > span:nth-child(5) { grid-row: 2; grid-column: 2; }
+  .tbl__row > span:nth-child(6) { grid-row: 2; grid-column: 3 / -1; }
+
+  /* Rangee 3 : les allergies, sur toute la largeur */
+  .tbl__row > span:nth-child(7) { grid-row: 3; grid-column: 1 / -1; }
+
+  /* Un libelle minuscule au-dessus des champs de saisie. */
+  .tbl__row > span[data-th]::before {
+    content: attr(data-th);
+    display: block;
+    font-size: 0.54rem;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage);
+  }
+
+  /* ... mais A COTE des cases a cocher, qui n'ont pas besoin d'une rangee
+     a elles : la case et son mot tiennent sur 22 px de haut. */
+  .tbl__row > span[data-th="Child"],
+  .tbl__row > span[data-th="Veg"],
+  .tbl__row > span[data-th="Vegan"] {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.3rem;
+    text-align: left;
+    padding-bottom: 0.15rem;
+  }
+
+  .tbl__row > span[data-th="Child"]::before,
+  .tbl__row > span[data-th="Veg"]::before,
+  .tbl__row > span[data-th="Vegan"]::before { margin: 0; }
+
+  .tbl__row .field__input { padding: 0.3rem 0.4rem; font-size: 0.82rem; }
+  .tbl__age { padding-inline: 0.2rem; }
+
+  .tbl__del { position: static; font-size: 1rem; padding: 0; }
+
+  /* Votre ligne : le nom s'affiche en texte, pas en champ. */
+  .tbl__row--you { grid-template-columns: 1fr 1fr 54px 20px; }
+  .tbl__you { padding-left: 0; font-size: 0.82rem; }
+  .tbl__dash { display: none; }
+  .tbl__row--you > span:nth-child(2) { grid-row: 1; grid-column: 2 / -1; }
+  .tbl__row--you > span:nth-child(3),
+  .tbl__row--you > span:nth-child(4) { display: none; }
+  .tbl__row--you > span:nth-child(5) { grid-row: 2; grid-column: 1; }
+  .tbl__row--you > span:nth-child(6) { grid-row: 2; grid-column: 2; }
+  .tbl__row--you > span:nth-child(7) { grid-row: 3; grid-column: 1 / -1; }
 
 }

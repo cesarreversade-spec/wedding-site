@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RSVP &mdash; Cesar &amp; Brooke</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=8">
+</head>
+<body class="page-rsvp">
+
+  <header class="nav" id="nav">
+    <nav class="nav__inner">
+      <a class="nav__link" href="index.html"><span aria-hidden="true">&larr;</span> Back to the wedding</a>
+    </nav>
+  </header>
+
+  <main class="rsvp">
+    <div class="rsvp__inner">
+
+      <p class="section__eyebrow">28 August 2027 &middot; La Ferme de Gy</p>
+      <h1 class="rsvp__title">RSVP</h1>
+
+      <div class="rule" aria-hidden="true">
+        <span></span><i></i><span></span>
+      </div>
+
+      <p class="rsvp__intro">
+        One form per household. Add everyone coming with you, children included.
+        Only your name is required.
+      </p>
+
+      <form class="form" id="rsvp-form" novalidate>
+
+        <!-- ============ 1. Qui repond ============ -->
+        <section class="form__set">
+          <h2 class="form__legend">Who you are</h2>
+          <div class="grid4">
+            <label class="field">
+              <span class="field__label">First name <i aria-hidden="true">*</i></span>
+              <input class="field__input" type="text" name="firstName" autocomplete="given-name" required>
+            </label>
+            <label class="field">
+              <span class="field__label">Last name <i aria-hidden="true">*</i></span>
+              <input class="field__input" type="text" name="lastName" autocomplete="family-name" required>
+            </label>
+            <label class="field">
+              <span class="field__label">Email</span>
+              <input class="field__input" type="email" name="email" autocomplete="email" inputmode="email">
+            </label>
+            <label class="field">
+              <span class="field__label">Phone</span>
+              <input class="field__input" type="tel" name="phone" autocomplete="tel" inputmode="tel">
+            </label>
+          </div>
+        </section>
+
+        <!-- ============ 2. La reponse ============ -->
+        <section class="form__set">
+          <h2 class="form__legend">Will you join us?</h2>
+          <div class="choice" role="radiogroup" aria-label="Will you join us?">
+            <button class="choice__btn choice__btn--yes" type="button" role="radio"
+                    aria-checked="false" data-answer="yes">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4.5 12.5 L9.5 17.5 L19.5 6.5" fill="none" stroke="currentColor"
+                      stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Accept
+            </button>
+            <button class="choice__btn choice__btn--no" type="button" role="radio"
+                    aria-checked="false" data-answer="no">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor"
+                      stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+              Decline
+            </button>
+          </div>
+          <input type="hidden" name="attending" value="">
+        </section>
+
+        <!-- ============ 3. Le tableau des convives ============ -->
+        <section class="form__set" id="if-yes" hidden>
+          <h2 class="form__legend">At the table</h2>
+          <p class="form__note">
+            Tick <em>Child</em> for the children &mdash; babysitters will be there.
+          </p>
+
+          <!-- Une grille, pas un <table> : les memes colonnes se replient en
+               blocs sur telephone, ce qu'un tableau HTML fait tres mal. -->
+          <div class="tbl" role="table" aria-label="Guests">
+
+            <div class="tbl__head" role="row" aria-hidden="true">
+              <span>First name</span>
+              <span>Last name</span>
+              <span class="tbl__c">Child</span>
+              <span class="tbl__c">Age</span>
+              <span class="tbl__c">Veg</span>
+              <span class="tbl__c">Vegan</span>
+              <span>Allergies</span>
+              <span></span>
+            </div>
+
+            <!-- Vous : meme ligne que les autres, mais sans case Child
+                 et sans bouton pour vous retirer. -->
+            <div class="tbl__row tbl__row--you" role="row">
+              <span class="tbl__you" id="you-first" data-empty="You" data-th="First name">You</span>
+              <span class="tbl__you" id="you-last"  data-empty="&mdash;" data-th="Last name"></span>
+              <span class="tbl__c tbl__dash" aria-hidden="true">&mdash;</span>
+              <span class="tbl__c tbl__dash" aria-hidden="true">&mdash;</span>
+              <span class="tbl__c" data-th="Veg">
+                <input type="checkbox" name="you_vegetarian" aria-label="Vegetarian, you">
+              </span>
+              <span class="tbl__c" data-th="Vegan">
+                <input type="checkbox" name="you_vegan" aria-label="Vegan, you">
+              </span>
+              <span data-th="Allergies">
+                <input class="field__input" type="text" name="you_allergies"
+                       aria-label="Allergies, you" placeholder="gluten, nuts&hellip;">
+              </span>
+              <span></span>
+            </div>
+
+            <div id="guests"></div>
+
+          </div>
+
+          <button class="form__add" type="button" id="add-person">
+            <span aria-hidden="true">+</span> Add a person
+          </button>
+        </section>
+
+        <p class="form__error" id="form-error" role="alert" hidden></p>
+
+        <button class="button button--send" type="submit" id="submit">Send our answer</button>
+
+      </form>
+
+      <div class="done" id="done" hidden>
+        <h2 class="done__title">Thank you</h2>
+        <p class="done__text" id="done-text"></p>
+        <a class="link" href="index.html">Back to the wedding <span aria-hidden="true">&rarr;</span></a>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="rsvp.js?v=8"></script>
+</body>
+</html>

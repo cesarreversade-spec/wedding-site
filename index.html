@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 
   <!-- Notre feuille de style -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -19,10 +19,9 @@
   <header class="nav" id="nav">
     <nav class="nav__inner">
       <a class="nav__link" href="#wedding">Wedding</a>
-      <a class="nav__link" href="#schedule">Schedule</a>
       <a class="nav__link" href="#quiz">Quiz</a>
-      <a class="nav__link" href="#travel">Travel</a>
-      <a class="nav__link" href="#qa">Q&amp;A</a>
+      <a class="nav__link" href="#explore">Explore</a>
+      <a class="nav__link" href="#info">Info</a>
     </nav>
   </header>
 
@@ -47,133 +46,23 @@
             <span></span><i></i><span></span>
           </div>
 
-          <p class="hero__date">28 August 2027</p>
+          <!-- Date et heure sur une seule ligne : deux lignes separees
+               repoussaient le bouton RSVP sous le bas de l'ecran. Pas d'heure
+               de fin non plus, qui n'apprend rien a qui lit l'ouverture. -->
+          <p class="hero__date">
+            <time datetime="2027-08-28">28 August 2027</time>
+            <span class="hero__dot" aria-hidden="true">&middot;</span>
+            <time datetime="15:00">from 3 pm</time>
+          </p>
           <p class="hero__place">La Ferme de Gy &mdash; Giez, Haute-Savoie</p>
 
-          <a class="button" href="#rsvp">RSVP</a>
+          <!-- La seule action attendue de l'invite sur toute la page.
+               Elle mene a rsvp.html, et non plus a une ancre qui n'existait pas. -->
+          <a class="button button--rsvp" href="rsvp.html">
+            RSVP <span class="button__arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <p class="hero__deadline">Kindly reply before 30 April 2027</p>
         </div>
-      </div>
-
-    </section>
-
-    <!-- ===== Section 2 : Schedule =====
-         Composition en trois temps numerotes, alignes sur une seule ligne.
-         Les trois vignettes partagent un format unique : c'est cette repetition
-         qui porte la section, pas la decoration. -->
-    <section class="section" id="schedule">
-
-      <div class="section__inner">
-
-        <p class="section__eyebrow">The day</p>
-        <h2 class="section__title">Schedule</h2>
-
-        <div class="rule" aria-hidden="true">
-          <span></span><i></i><span></span>
-        </div>
-
-        <!-- Rappel du jour et du lieu. Ils figurent deja dans l'ouverture, mais
-             un invite qui arrive par une ancre ou qui revient consulter l'horaire
-             ne les a pas forcement sous les yeux. Petites capitales espacees :
-             c'est un repere, pas un titre. -->
-        <p class="daystamp">
-          <time datetime="2027-08-28">Saturday 28 August 2027</time>
-          <span class="daystamp__dot" aria-hidden="true">&middot;</span>
-          La Ferme de Gy, Giez
-        </p>
-
-        <!-- L'horaire : deux heures reliees par un filet, qui figure la duree.
-             Format 12 h a l'ecran ; les attributs `datetime` restent en 24 h,
-             c'est la forme que lisent les machines et les lecteurs d'ecran. -->
-        <p class="timing">
-          <time class="timing__hour" datetime="15:00">3:00 PM</time>
-          <span class="timing__line" aria-hidden="true"></span>
-          <time class="timing__hour" datetime="02:00">2:00 AM</time>
-        </p>
-
-        <!-- Le domaine hier et aujourd'hui, en une seule bande continue.
-             Les deux moities sont jointives et de meme format : c'est un objet
-             unique, pas deux vignettes posees cote a cote. -->
-        <figure class="era">
-
-          <div class="era__frames">
-            <img class="era__img era__img--drawn"
-                 src="images/site/dessin-ferme-historique.webp"
-                 alt="Pencil drawing of La Ferme de Gy and its carved wooden facades"
-                 width="1337" height="802" loading="lazy">
-            <img class="era__img"
-                 src="images/venue/vue-aerienne-generale.webp"
-                 alt="La Ferme de Gy from above, its gardens set for a reception"
-                 width="900" height="600" loading="lazy">
-          </div>
-
-          <figcaption class="era__captions">
-            <span class="era__label">Then</span>
-            <span class="era__label">Today</span>
-          </figcaption>
-
-        </figure>
-
-        <div class="moments">
-
-          <article class="moment">
-            <!-- CACHE DE POSITION : a remplacer par la vraie image, sous ce meme
-                 nom de fichier, pour n'avoir aucune ligne de code a retoucher. -->
-            <figure class="moment__figure">
-              <img src="images/venue/buffet-traiteur.jpg"
-                   alt="A summer buffet laid out in the open air"
-                   width="800" height="600" loading="lazy">
-            </figure>
-            <p class="moment__num">01</p>
-            <h3 class="moment__title">The table</h3>
-            <!-- Bio, local, boissons naturelles et service a volonte viennent du DEVIS
-                 de Cesar, pas du site public du traiteur, qui ne les revendique pas.
-                 A reverifier avant la mise en ligne. -->
-            <p class="moment__text">
-              Id&eacute;e&rsquo;O Traiteur, our local caterer. Everything homemade,
-              organic and in season. Natural wines and drinks flowing all night,
-              all included. Come hungry.
-            </p>
-            <a class="link" href="https://www.ideeotraiteur.com/"
-               target="_blank" rel="noopener">
-              ideeotraiteur.com <span aria-hidden="true">&rarr;</span>
-            </a>
-          </article>
-
-          <article class="moment">
-            <figure class="moment__figure">
-              <img src="images/couple/brooke-perform.jpg"
-                   alt="Brooke against a sunset sky, hair caught in the wind"
-                   width="1600" height="1083" loading="lazy">
-            </figure>
-            <p class="moment__num">02</p>
-            <h3 class="moment__title">The stage</h3>
-            <p class="moment__text">
-              Brooke&rsquo;s family and friends are artists. We will have the chance
-              to witness them perform through the evening &mdash; music, and more.
-            </p>
-          </article>
-
-          <article class="moment">
-            <figure class="moment__figure">
-              <img src="images/venue/honeyrunners.jpg"
-                   alt="The Honeyrunners, the band flying in from Toronto"
-                   width="909" height="681" loading="lazy">
-            </figure>
-            <p class="moment__num">03</p>
-            <h3 class="moment__title">The band</h3>
-            <p class="moment__text">
-              The Honeyrunners are flying in from Toronto &mdash; first as guests,
-              then as the band, playing live through the evening.
-            </p>
-            <a class="link"
-               href="https://open.spotify.com/artist/6sJKBtpEQZmSCSTb7LAtBZ"
-               target="_blank" rel="noopener">
-              Listen on Spotify <span aria-hidden="true">&rarr;</span>
-            </a>
-          </article>
-
-        </div>
-
       </div>
 
     </section>
@@ -358,7 +247,8 @@
               <svg class="quiz__note" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
                 <path class="quiz__note-arrow" d="M1440 688 C1480 590 1474 424 1354 394" />
                 <path class="quiz__note-arrow" d="M1376 380 L1354 394 L1378 410" />
-              </svg>
+              <path class="route" d="M565.5 497.0 L572.8 493.6 L578.2 490.1 L582.8 487.0"/>
+          </svg>
 
               <!-- La bulle, en texte HTML comme celle de la question 2 : sa taille de
                    texte reste lisible sur telephone. Posee sur le sol, sous Brooke. -->
@@ -387,63 +277,294 @@
     </section>
 
     <!-- ===== Section 4 : Travel ===== -->
-    <section class="section" id="travel">
+    <section class="section" id="explore">
       <div class="section__inner">
 
-        <p class="section__eyebrow">Getting here</p>
-        <h2 class="section__title">Travel</h2>
+        <p class="section__eyebrow">Places we like</p>
+        <h2 class="section__title">Explore</h2>
 
         <div class="rule" aria-hidden="true">
           <span></span><i></i><span></span>
         </div>
 
-        <figure class="travel__banner">
-          <img src="images/venue/vue-generale.webp"
-               alt="La Ferme de Gy seen from the gardens, against the mountainside"
-               width="900" height="600" loading="lazy">
+        <!-- ===== La carte =====
+             Fond : dessin vectoriel construit sur les donnees OpenStreetMap reelles.
+             Par-dessus, un SVG au MEME viewBox que le fond : tout s'aligne tout seul,
+             quelle que soit la largeur de l'ecran. Les marqueurs, eux, sont des boutons
+             HTML poses en pourcentage, pour rester cliquables et accessibles au clavier. -->
+        <div class="atlas-wrap">
+        <figure class="atlas">
+          <img class="atlas__map" src="images/venue/carte-region.svg"
+               alt="Map of Lake Annecy, the surrounding villages and our favourite places"
+               width="1600" height="768">
+
+          <svg class="atlas__routes" viewBox="0 0 1600 768" aria-hidden="true" preserveAspectRatio="none">
+          <path class="route" d="M791.6 385.4 L809.2 388.4 L826.3 391.2 L844.1 394.0"/>
+          </svg>
+
+          <button class="pin pin--wedding" type="button" style="left:46.911%;top:85.906%"
+                  aria-label="La Ferme de Gy" data-pin="gy">
+            <svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="M4.8 -8.0 Q9.8 -5.2 9.0 6.2 L6.8 6.2 Q7.5 -3.0 4.8 -5.4 Z" fill="currentColor" opacity="0.45"/><circle cx="-4.4" cy="-5.6" r="2.3" fill="currentColor"/><path d="M-7.9 6.2 L-7.2 -1.6 Q-4.4 -3.5 -1.6 -1.6 L-0.9 6.2 Z" fill="currentColor"/><circle cx="4.4" cy="-5.6" r="2.3" fill="currentColor"/><path d="M0.8 6.2 Q1.7 -2.8 4.4 -3.0 Q7.1 -2.8 8.0 6.2 Z" fill="currentColor"/></svg>
+          </button>
+          <button class="pin pin--restaurant" type="button" style="left:46.468%;top:59.769%"
+                  aria-label="Les Balcons du Lac" data-pin="balcons">
+            <svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="M-4.4 -6.5 v5 M-4.4 -6.5 v13 M-6.6 -6.5 v4.4 M-2.2 -6.5 v4.4 M4.6 -6.5 c-2.4 0 -2.4 5.6 0 5.6 v7.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+          <button class="pin pin--beach" type="button" style="left:41.855%;top:46.912%"
+                  aria-label="The secret beach" data-pin="plage">
+            <svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="M0 6.5 V-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M-7.2 -2 a7.2 5.4 0 0 1 14.4 0 z" fill="currentColor"/><path d="M-7 5.6 q2.3 -2 4.6 0 t4.6 0 t4.6 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <button class="pin pin--hike" type="button" style="left:52.758%;top:51.307%"
+                  aria-label="La Tournette" data-pin="tournette">
+            <svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="M-7 5.5 L-1.2 -4.2 L2.2 1 L4.4 -2 L8 5.5 Z" fill="currentColor"/><circle cx="4.4" cy="-5.4" r="1.9" fill="currentColor"/></svg>
+          </button>
+          <button class="pin pin--view" type="button" style="left:25.170%;top:64.897%"
+                  aria-label="Le Semnoz" data-pin="semnoz">
+            <svg viewBox="-13 -13 26 26" aria-hidden="true"><circle cx="0" cy="3.5" r="2" fill="currentColor"/><path d="M0 1.5 L-8 -6.5 M0 1.5 L0 -8 M0 1.5 L8 -6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+
+          <button class="pin pin--hike" type="button" style="left:36.426%;top:63.411%"
+                  aria-label="Col de la Cochette" data-pin="cochette">
+            <svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="M-7 5.5 L-1.2 -4.2 L2.2 1 L4.4 -2 L8 5.5 Z" fill="currentColor"/><circle cx="4.4" cy="-5.4" r="1.9" fill="currentColor"/></svg>
+          </button>
+
+          <button class="pin pin--city" type="button" style="left:28.858%;top:18.523%"
+                  aria-label="Annecy" data-pin="annecy">
+            <svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="M-8 6 V-1.5 L-3 -5 L-3 6 Z M-3 6 V-3 L3 -3 L3 6 Z M3 6 V-6.5 L8 -6.5 L8 6 Z" fill="currentColor"/></svg>
+          </button>
+
+          <button class="pin pin--view" type="button" style="left:79.919%;top:30.772%"
+                  aria-label="Col des Aravis" data-pin="aravis">
+            <svg viewBox="-13 -13 26 26" aria-hidden="true"><circle cx="0" cy="3.5" r="2" fill="currentColor"/><path d="M0 1.5 L-8 -6.5 M0 1.5 L0 -8 M0 1.5 L8 -6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+
+          <button class="pin pin--city" type="button" style="left:40.172%;top:50.488%"
+                  aria-label="Ch&acirc;teau de Duingt" data-pin="chateau">
+            <svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="M-8.5 6.5 V-2.5 h2.2 V-5.2 h2.2 V-2.5 h2.2 V-5.2 h2.2 V-2.5 h2.2 V-5.2 h2.2 V-2.5 h2.2 V6.5 Z" fill="currentColor"/><path d="M-1.9 6.5 V1.2 a1.9 1.9 0 0 1 3.8 0 V6.5 Z" fill="var(--fam-city)"/></svg>
+          </button>
+
+          <div class="tip" id="tip-gy" style="left:46.911%;top:85.906%" hidden>
+            <h4 class="tip__title">La Ferme de Gy</h4>
+            <p class="tip__text">Where it all happens. Saturday 28 August 2027, from 3:00 PM.</p>
+            <a class="tip__link" href="https://www.google.com/maps/search/?api=1&query=45.750943,6.247674" target="_blank" rel="noopener">Open in Maps <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="tip" id="tip-balcons" style="left:46.468%;top:59.769%" hidden>
+            <h4 class="tip__title">Les Balcons du Lac</h4>
+            <p class="tip__text">At the top of the Col de la Forclaz. Best view over the lake, and a very good raclette.</p>
+            <a class="tip__link" href="https://www.google.com/maps/search/?api=1&query=Les+Balcons+du+Lac+Montmin" target="_blank" rel="noopener">Open in Maps <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="tip" id="tip-plage" style="left:41.855%;top:46.912%" hidden>
+            <h4 class="tip__title">The secret beach</h4>
+            <p class="tip__text">A tiny strip of shore in Talloires. Quiet, clear water, almost always empty.</p>
+            <a class="tip__link" href="https://www.google.com/maps/search/?api=1&query=45.836758,6.214409" target="_blank" rel="noopener">Open in Maps <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="tip" id="tip-tournette" style="left:52.758%;top:51.307%" hidden>
+            <h4 class="tip__title">La Tournette</h4>
+            <p class="tip__text">The big one, 2351 m, five to six hours return and steep at the end. Park at Pr&eacute;s Ronds &mdash; the track up to Chalet de l'Aulp is closed to cars in summer &mdash; then walk up from there.</p>
+            <a class="tip__link" href="https://www.google.com/maps/search/?api=1&query=Parking+des+Pr%C3%A9s+Ronds+Montmin" target="_blank" rel="noopener">Open in Maps <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="tip" id="tip-semnoz" style="left:25.170%;top:64.897%" hidden>
+            <h4 class="tip__title">Le Semnoz</h4>
+            <p class="tip__text">The balcony of the lake, 1702 m. The whole lake laid out below, Mont Blanc behind. Drive up to the ridge, or walk it &mdash; sunset is the moment.</p>
+            <a class="tip__link" href="https://www.google.com/maps/search/?api=1&query=45.797179,6.104621" target="_blank" rel="noopener">Open in Maps <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="tip" id="tip-cochette" style="left:36.426%;top:63.411%" hidden>
+            <h4 class="tip__title">Col de la Cochette</h4>
+            <p class="tip__text">A short, steady climb to the only gap in the Roc des B&oelig;ufs ridge &mdash; the lake from the quiet side. Park at Parking de la t&ecirc;te and follow the dotted line.</p>
+            <a class="tip__link" href="https://www.google.com/maps/search/?api=1&amp;query=45.7975753,6.1715705" target="_blank" rel="noopener">Open in Maps <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="tip" id="tip-annecy" style="left:28.858%;top:18.523%" hidden>
+            <h4 class="tip__title">Annecy</h4>
+            <p class="tip__text">The old town, its canals and the lake promenade. Thirty minutes from the farm, and worth a whole day of your trip.</p>
+            <a class="tip__link" href="https://www.google.com/maps/search/?api=1&amp;query=45.899235,6.128885" target="_blank" rel="noopener">Open in Maps <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="tip" id="tip-aravis" style="left:79.919%;top:30.772%" hidden>
+            <h4 class="tip__title">Col des Aravis</h4>
+            <p class="tip__text">1487 m, above the ski slopes of La Clusaz. Working farms, a handful of restaurants, and Mont Blanc straight ahead. Drive up and stop for lunch.</p>
+            <a class="tip__link" href="https://www.google.com/maps/search/?api=1&amp;query=45.872279,6.464869" target="_blank" rel="noopener">Open in Maps <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="tip" id="tip-chateau" style="left:40.172%;top:50.488%" hidden>
+            <h4 class="tip__title">Ch&acirc;teau de Duingt</h4>
+            <p class="tip__text">A medieval keep on its own little peninsula, right where the lake narrows. Private, so you cannot go in &mdash; but it is the postcard everyone comes for.</p>
+            <a class="tip__link" href="https://www.google.com/maps/search/?api=1&amp;query=45.828889,6.203333" target="_blank" rel="noopener">Open in Maps <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <figcaption class="atlas__credit">Map data &copy; OpenStreetMap contributors</figcaption>
         </figure>
 
-        <div class="travel__grid">
-
-          <div class="travel__col">
-            <h3 class="card__title">La Ferme de Gy</h3>
-
-            <!-- Vignette OpenStreetMap hebergee par nous : aucun traceur, 79 Ko.
-                 Le clic ouvre l'application Maps native sur telephone. -->
-            <a class="map"
-               href="https://www.google.com/maps/search/?api=1&amp;query=45.750943,6.247674"
-               target="_blank" rel="noopener">
-              <img src="images/venue/carte-giez.webp"
-                   alt="Map showing Giez, between Lake Annecy and Faverges"
-                   width="1200" height="750" loading="lazy">
-              <span class="map__cta">Open in Google Maps <span aria-hidden="true">&rarr;</span></span>
-            </a>
-            <p class="map__credit">&copy; OpenStreetMap contributors</p>
-          </div>
-
-          <div class="travel__col">
-            <h3 class="card__title">Parking</h3>
-            <p class="card__text">
-              200 private spaces at the farm. Free, no booking, no shuttle.
-            </p>
-
-            <ul class="facts">
-              <li><span class="facts__key">Annecy</span> 30 min</li>
-              <li><span class="facts__key">Geneva</span> 1 h</li>
-              <li><span class="facts__key">Stations</span> Albertville, Annecy</li>
-              <li><span class="facts__key">Airport</span> Geneva</li>
-            </ul>
-          </div>
-
+          <ul class="legend">
+            <li class="legend__item">
+              <span class="legend__dot legend__dot--wedding" aria-hidden="true">
+                <svg viewBox="-13 -13 26 26"><path d="M4.8 -8.0 Q9.8 -5.2 9.0 6.2 L6.8 6.2 Q7.5 -3.0 4.8 -5.4 Z" fill="currentColor" opacity="0.45"/><circle cx="-4.4" cy="-5.6" r="2.3" fill="currentColor"/><path d="M-7.9 6.2 L-7.2 -1.6 Q-4.4 -3.5 -1.6 -1.6 L-0.9 6.2 Z" fill="currentColor"/><circle cx="4.4" cy="-5.6" r="2.3" fill="currentColor"/><path d="M0.8 6.2 Q1.7 -2.8 4.4 -3.0 Q7.1 -2.8 8.0 6.2 Z" fill="currentColor"/></svg>
+              </span>The wedding
+            </li>
+            <li class="legend__item">
+              <span class="legend__dot legend__dot--restaurant" aria-hidden="true">
+                <svg viewBox="-13 -13 26 26"><path d="M-4.4 -6.5 v5 M-4.4 -6.5 v13 M-6.6 -6.5 v4.4 M-2.2 -6.5 v4.4 M4.6 -6.5 c-2.4 0 -2.4 5.6 0 5.6 v7.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>Restaurant
+            </li>
+            <li class="legend__item">
+              <span class="legend__dot legend__dot--beach" aria-hidden="true">
+                <svg viewBox="-13 -13 26 26"><path d="M0 6.5 V-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M-7.2 -2 a7.2 5.4 0 0 1 14.4 0 z" fill="currentColor"/><path d="M-7 5.6 q2.3 -2 4.6 0 t4.6 0 t4.6 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>Beach
+            </li>
+            <li class="legend__item">
+              <span class="legend__dot legend__dot--hike" aria-hidden="true">
+                <svg viewBox="-13 -13 26 26"><path d="M-7 5.5 L-1.2 -4.2 L2.2 1 L4.4 -2 L8 5.5 Z" fill="currentColor"/><circle cx="4.4" cy="-5.4" r="1.9" fill="currentColor"/></svg>
+              </span>Hike
+            </li>
+            <li class="legend__item">
+              <span class="legend__dot legend__dot--view" aria-hidden="true">
+                <svg viewBox="-13 -13 26 26"><circle cx="0" cy="3.5" r="2" fill="currentColor"/><path d="M0 1.5 L-8 -6.5 M0 1.5 L0 -8 M0 1.5 L8 -6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>Viewpoint
+            </li>
+            <li class="legend__item">
+              <span class="legend__dot legend__dot--city" aria-hidden="true">
+                <svg viewBox="-13 -13 26 26"><path d="M-8 6 V-1.5 L-3 -5 L-3 6 Z M-3 6 V-3 L3 -3 L3 6 Z M3 6 V-6.5 L8 -6.5 L8 6 Z" fill="currentColor"/></svg>
+              </span>Towns &amp; sights
+            </li>
+          </ul>
         </div>
 
       </div>
     </section>
 
-    <section class="placeholder placeholder--alt" id="qa"><h2>Q&amp;A</h2></section>
+    <!-- ===== Section Info =====
+         Une liste, pas une grille : chaque information tient sur une ligne,
+         vignette a gauche, texte et lien a droite. La forme est volontairement
+         repetitive pour qu'on puisse en ajouter sans rien redessiner.
+         Toutes les vignettes partagent le meme carre (regle 5.2). -->
+    <section class="section section--alt" id="info">
+
+      <div class="section__inner">
+
+        <p class="section__eyebrow">Good to know</p>
+        <h2 class="section__title">Info</h2>
+
+        <div class="rule" aria-hidden="true">
+          <span></span><i></i><span></span>
+        </div>
+
+        <ul class="infolist">
+
+          <li class="infoitem">
+            <figure class="infoitem__figure">
+              <img src="images/info/journey.webp"
+                   alt="La Ferme de Gy seen from the gardens, against the mountainside"
+                   width="900" height="600" loading="lazy">
+            </figure>
+            <div class="infoitem__body">
+              <h3 class="infoitem__title">The journey to La Ferme de Gy</h3>
+              <ul class="journey">
+                <li class="journey__item">
+                  <svg class="journey__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5h18M5 15.5V11l2-4.5h10L19 11v4.5M5 15.5v2.5M19 15.5v2.5M7.5 12.5h1M15.5 12.5h1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>30 min from Annecy &middot; 1 h from Geneva</span>
+                </li>
+                <li class="journey__item">
+                  <svg class="journey__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 9.5h12M9 20l-2 1.5M15 20l2 1.5M9.5 18h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9.5" cy="12.5" r="1" fill="currentColor"/><circle cx="14.5" cy="12.5" r="1" fill="currentColor"/></svg>
+                  <span>Nearest stations: Annecy, Albertville</span>
+                </li>
+                <li class="journey__item">
+                  <svg class="journey__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 0 1.6 1.2 1.6 2.8v3.4l6.9 4v2.1l-6.9-2.1v4.2l2.3 1.7v1.7L12 19l-3.9 1.3v-1.7l2.3-1.7v-4.2L3.5 14.8v-2.1l6.9-4V5.3c0-1.6.6-2.8 1.6-2.8z" fill="currentColor"/></svg>
+                  <span>Geneva airport, then an hour by road</span>
+                </li>
+                <li class="journey__item">
+                  <svg class="journey__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 19V5h4.2a4 4 0 0 1 0 8H8.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>200 free spaces on site, free and no booking</span>
+                </li>
+              </ul>
+              <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=45.750943,6.247674"
+                 target="_blank" rel="noopener">
+                Open La Ferme de Gy in Maps <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </li>
+
+          <li class="infoitem">
+            <!-- Dessin vectoriel fait maison. Pas de photo de mariage trouvee en
+                 ligne : elles appartiennent a leurs photographes (voir CLAUDE.md). -->
+            <figure class="infoitem__figure">
+              <img src="images/info/dress-code.svg"
+                   alt="One guest in a long evening gown, the other in shorts and flip-flops"
+                   width="400" height="400" loading="lazy">
+            </figure>
+            <div class="infoitem__body">
+              <h3 class="infoitem__title">What to wear</h3>
+              <p class="infoitem__text">
+                No dress code, nothing to hire, nothing to match. Come as you are
+                &mdash; it is how we like you best. Natural always looks better.
+              </p>
+            </div>
+          </li>
+
+          <li class="infoitem">
+            <figure class="infoitem__figure">
+              <img src="images/info/band.jpg"
+                   alt="The Honeyrunners, the band flying in from Toronto"
+                   width="909" height="681" loading="lazy">
+            </figure>
+            <div class="infoitem__body">
+              <h3 class="infoitem__title">The band</h3>
+              <p class="infoitem__text">
+                The Honeyrunners are flying in from Toronto &mdash; first as guests,
+                then as the band, playing live through the evening.
+              </p>
+              <a class="link"
+                 href="https://open.spotify.com/artist/6sJKBtpEQZmSCSTb7LAtBZ"
+                 target="_blank" rel="noopener">
+                Listen on Spotify <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </li>
+
+          <li class="infoitem">
+            <!-- Dessin vectoriel fait maison, pas une photo : couleurs exactes de la
+                 palette, 2 Ko, net a toutes les tailles d'ecran. Modifiable au texte. -->
+            <figure class="infoitem__figure">
+              <img src="images/info/little-ones.svg"
+                   alt="Three balloons drifting over a summer meadow"
+                   width="400" height="400" loading="lazy">
+            </figure>
+            <div class="infoitem__body">
+              <h3 class="infoitem__title">The little ones</h3>
+              <p class="infoitem__text">
+                Children and babies are very welcome. Just tell us how many are
+                coming, and their ages, when you RSVP. Babysitters will look after
+                children over three, and a quiet room stays open all evening for
+                films and a break from the party.
+              </p>
+            </div>
+          </li>
+
+          <li class="infoitem">
+            <!-- CACHE DE POSITION : a remplacer par la vraie photo, sous ce meme
+                 nom de fichier (images/info/table.jpg) : aucune ligne de code a retoucher. -->
+            <figure class="infoitem__figure">
+              <img src="images/info/table.jpg"
+                   alt="A summer buffet laid out in the open air"
+                   width="800" height="600" loading="lazy">
+            </figure>
+            <div class="infoitem__body">
+              <h3 class="infoitem__title">The table</h3>
+              <p class="infoitem__text">
+                A local, organic caterer looks after everything &mdash; welcome
+                drinks, dinner and the late-night table. Seasonal produce, and
+                all of it included. Come hungry.
+              </p>
+            </div>
+          </li>
+        </ul>
+
+      </div>
+
+    </section>
 
   </main>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
