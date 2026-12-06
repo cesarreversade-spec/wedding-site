@@ -358,7 +358,7 @@ wedding-site/
     info/       UNE IMAGE PAR LIGNE de la section Info.
                 journey.webp (vue du domaine), dress-code.svg (dessin maison) Le nom du fichier = la ligne.
                 band.jpg (ex honeyrunners.jpg)
-                table.jpg (ex buffet-traiteur.jpg — CACHE DE POSITION, voir section 10)
+                table.jpg (vraie photo deposee par Cesar, a alleger : 2,4 Mo)
                 little-ones.svg (dessin vectoriel fait maison)
                 Remplacer une image : deposer la sienne SOUS LE MEME NOM, rien a coder.
     story/      lift-to-water.mov
@@ -532,11 +532,11 @@ est prevu pour cela.
   `images/couple/brooke-perform.jpg` (bloc *The stage*), `images/site/dessin-ferme-historique.webp`
   et `images/venue/vue-aerienne-generale.webp` (bande *Then / Today*). Elles sont **conservees
   sur le disque**, non supprimees : a decider plus tard, elles peuvent resservir ailleurs.
-- **PRIORITAIRE — `images/info/table.jpg` (ex `images/venue/buffet-traiteur.jpg`) est un CACHE DE POSITION**, un rectangle
-  linen barre d'une croix sage portant le mot « PLACEHOLDER ». Fabrique le 2026-09-18 parce
-  qu'aucun outil de generation d'image n'etait disponible. **Ne surtout pas mettre en ligne en
-  l'etat.** Deposer la vraie image **sous ce meme nom de fichier** : aucune ligne de HTML ni de
-  CSS n'est alors a toucher. Format attendu : `4/3`, environ 800 x 600.
+- ~~Cache de position du traiteur~~ **REGLE.** Cesar a depose sa vraie photo sous
+  `images/info/table.jpg` (2,4 Mo). **Lecon a retenir : verifier le fichier avant de
+  repeter un avertissement de ce fichier.** Claude a affirme le 2026-12-06 que le cache
+  etait encore en ligne en se fiant a cette note, sans regarder l'image.
+  Reste a faire : la photo pese 2,4 Mo, a alleger comme les autres (1600 px, qualite 85).
 - Convertir les photos du couple en WebP. Le redimensionnement est fait, la conversion non :
   elle ferait gagner encore 25 a 35 %, mais change l'extension des fichiers et impose de
   modifier `index.html`. A traiter comme une etape a part, pas en meme temps que l'allegement.

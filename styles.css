@@ -1161,6 +1161,40 @@ img { display: block; }
     object-position: center 28%;
   }
 
+  /* LES MARQUEURS RETRECISSENT BEAUCOUP sur telephone. A 2,1 rem ils faisaient
+     34 px sur une carte haute de 165 px : ils couvraient le lac, se chevauchaient,
+     et ne designaient plus rien de precis.
+     Pour qu'ils restent touchables malgre tout, un carre transparent de 34 px
+     est pose par-dessus chacun : la cible du doigt garde sa taille, le dessin
+     non. C'est la zone tactile qu'on etend, pas la pastille. */
+  .pin {
+    width: 1.15rem;
+    height: 1.15rem;
+    border-width: 1px;
+    box-shadow: 0 1px 3px rgba(47, 62, 51, 0.22);
+  }
+
+  .pin--wedding {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-width: 1.5px;
+  }
+
+  .pin svg { width: 66%; height: 66%; }
+
+  .pin::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 34px;
+    height: 34px;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Les traces s'affinent dans la meme proportion. */
+  .route { stroke-width: 2; stroke-dasharray: 5 4; }
+
   /* La legende passe sous la carte : a cote, elle lui volerait la moitie
      de la largeur, et les marqueurs deviendraient trop serres pour le doigt. */
   .atlas-wrap {
@@ -1192,8 +1226,6 @@ img { display: block; }
 
   /* Sur telephone les marqueurs se touchent au doigt : on les garde grands,
      et la bulle s'elargit pour rester lisible. */
-  .pin { width: 1.8rem; height: 1.8rem; }
-  .pin--wedding { width: 2.3rem; height: 2.3rem; }
   .tip { width: min(15rem, 76vw); padding: 0.7rem 0.85rem 0.8rem; }
   .tip__title { font-size: 1.05rem; }
 
