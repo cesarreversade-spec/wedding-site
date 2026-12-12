@@ -184,6 +184,18 @@ function doPost(e) {
       }));
     });
 
+    // --- Les personnes d'un foyer qui REFUSE (ajoute le 2026-12-12) ---
+    // Le site envoie leurs noms a part, sans regimes : une ligne chacune,
+    // en « Attending: No ». Avant cette version, un refus n'ecrivait que
+    // le repondant.
+    (d.declinedGuests || []).forEach(function (g) {
+      lignes.push(enLigne(idx, largeur, {
+        'Sent at': quand, 'Household': foyer, 'Household key': cleFoyer,
+        'First name': g.firstName || '', 'Last name': g.lastName || '',
+        'Type': g.child ? 'Child' : 'Adult', 'Attending': 'No'
+      }));
+    });
+
     // Ecrit APRES la derniere ligne occupee : rien n'est jamais ecrase.
     feuille.getRange(feuille.getLastRow() + 1, 1, lignes.length, largeur)
            .setValues(lignes);

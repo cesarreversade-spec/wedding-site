@@ -5,8 +5,9 @@
    bouton et qu'on retire d'une croix. La case « Child » fait apparaitre
    l'age : pas de bouton separe pour les enfants, un adulte par defaut.
 
-   L'ENVOI N'EST PAS ENCORE BRANCHE. Tant que `ENDPOINT` est vide, le
-   formulaire fonctionne entierement mais n'envoie rien.
+   Toucher Accept ou Decline ENVOIE directement (2026-12-12).
+   Tant que `ENDPOINT` est vide, rien ne part : la reponse s'affiche
+   dans la console du navigateur (mode test).
    ============================================================ */
 
 // L'adresse du script Google qui recoit les reponses et les ecrit dans
@@ -15,11 +16,11 @@
 // jamais de lire le tableur).
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbx6APC5VfyhwZLKo0FqdaVjfGrTSJc_xj-kQlzgCA4hX1zGe-4IR_z9ZV5MW5I43DF21g/exec";
 
-const form   = document.getElementById("rsvp-form");
-const ifYes  = document.getElementById("if-yes");
-const guests = document.getElementById("guests");
-const hidden = form.querySelector('input[name="attending"]');
-const erreur = document.getElementById("form-error");
+const form      = document.getElementById("rsvp-form");
+const guests    = document.getElementById("guests");
+const erreur    = document.getElementById("form-error");   // pres des boutons
+const erreurNom = document.getElementById("name-error");   // sous les coordonnees
+const boutons   = [...form.querySelectorAll(".choice__btn")];
 
 /* ---------- Votre nom, repris en tete du tableau ---------- */
 
@@ -46,21 +47,6 @@ function majVous() {
   champNom.addEventListener(ev, majVous);
 });
 majVous();
-
-/* ---------- La reponse ---------- */
-
-form.querySelectorAll(".choice__btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const oui = btn.dataset.answer === "yes";
-    form.querySelectorAll(".choice__btn").forEach(b => {
-      b.setAttribute("aria-checked", String(b === btn));
-    });
-    hidden.value = btn.dataset.answer;
-    ifYes.hidden = !oui;        // inutile de demander les allergies d'un absent
-    majVous();
-    cacherErreur();
-  });
-});
 
 /* ---------- Une ligne de convive ---------- */
 
@@ -127,26 +113,41 @@ function lire() {
   }).filter(p => p.firstName || p.lastName);   // les lignes vides sont ignorees
 }
 
-function montrerErreur(message) {
-  erreur.textContent = message;
-  erreur.hidden = false;
-  erreur.scrollIntoView({ behavior: "smooth", block: "center" });
+function montrerErreur(cible, message) {
+  cible.textContent = message;
+  cible.hidden = false;
 }
-function cacherErreur() { erreur.hidden = true; }
+function cacherErreurs() { erreur.hidden = true; erreurNom.hidden = true; }
 
-form.addEventListener("submit", async e => {
-  e.preventDefault();
-  cacherErreur();
+/* LA TOUCHE « ENTREE » dans un champ ne doit rien envoyer : elle validerait
+   le formulaire sans que l'invite ait choisi Accept ou Decline. */
+form.addEventListener("submit", e => e.preventDefault());
 
+/* ---------- La reponse : un seul geste, qui envoie ----------
+   Depuis le 2026-12-12, toucher « Joyfully accept » ou « Regretfully
+   decline » ENVOIE directement. Plus de bouton « Send our answer ». */
+boutons.forEach(btn => btn.addEventListener("click", () => envoyer(btn)));
+
+// Le message « tell us your name » s'efface des qu'on commence a l'ecrire.
+[champPrenom, champNom].forEach(c => c.addEventListener("input", () => { erreurNom.hidden = true; }));
+
+async function envoyer(btn) {
+  cacherErreurs();
   const d = Object.fromEntries(new FormData(form).entries());
   const prenom = (d.firstName || "").trim();
   const nom    = (d.lastName  || "").trim();
 
-  if (!prenom || !nom) return montrerErreur("Please tell us your first and last name.");
-  if (!d.attending)    return montrerErreur("Please let us know if you can join us.");
+  // Le seul champ obligatoire : le nom. Le message s'affiche SOUS le champ,
+  // et la page y remonte, curseur dedans.
+  if (!prenom || !nom) {
+    montrerErreur(erreurNom, "Please tell us your first and last name.");
+    (prenom ? champNom : champPrenom).focus();
+    erreurNom.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
 
-  const vient = d.attending === "yes";
-  const tous  = vient ? lire() : [];
+  const vient = btn.dataset.answer === "yes";
+  const tous  = lire();
 
   const reponse = {
     firstName: prenom,
@@ -159,14 +160,24 @@ form.addEventListener("submit", async e => {
       vegan:      !!d.you_vegan,
       allergies:  (d.you_allergies || "").trim()
     } : null,
-    adults:   tous.filter(p => !p.child),
-    children: tous.filter(p =>  p.child),
+    adults:   vient ? tous.filter(p => !p.child) : [],
+    children: vient ? tous.filter(p =>  p.child) : [],
+    // EN CAS DE REFUS, les noms des personnes ajoutees partent dans un champ
+    // A PART, sans regimes ni allergies. Pourquoi a part : l'ancien script
+    // Google marquait « Attending: Yes » toute personne de adults/children.
+    // Ce champ, il l'ignore ; le nouveau l'ecrit en « Attending: No ».
+    declinedGuests: vient ? [] : tous.map(p => ({
+      firstName: p.firstName, lastName: p.lastName, child: !!p.child
+    })),
     sentAt:   new Date().toISOString()
   };
 
-  const bouton = document.getElementById("submit");
-  bouton.disabled = true;
-  bouton.textContent = "Sending…";
+  // Pendant l'envoi : les deux boutons bloques, celui touche dit « Sending… ».
+  const libelle = btn.querySelector(".choice__label");
+  const avant = libelle.textContent;
+  boutons.forEach(b => { b.disabled = true; });
+  btn.classList.add("is-sending");
+  libelle.textContent = "Sending\u2026";
 
   try {
     if (ENDPOINT) {
@@ -181,15 +192,16 @@ form.addEventListener("submit", async e => {
       });
     } else {
       console.log("RSVP (non envoye, ENDPOINT vide) :", reponse);
-      await new Promise(r => setTimeout(r, 400));   // ne sert plus : ENDPOINT est renseigne
+      await new Promise(r => setTimeout(r, 400));
     }
     confirmer(reponse);
   } catch (err) {
-    bouton.disabled = false;
-    bouton.textContent = "Send our answer";
-    montrerErreur("Something went wrong. Please try again, or send us a message.");
+    boutons.forEach(b => { b.disabled = false; });
+    btn.classList.remove("is-sending");
+    libelle.textContent = avant;
+    montrerErreur(erreur, "Something went wrong. Please try again, or send us a message.");
   }
-});
+}
 
 function confirmer(r) {
   const total = r.attending ? 1 + r.adults.length + r.children.length : 0;
@@ -198,6 +210,10 @@ function confirmer(r) {
     : "We are sorry you cannot make it. We will raise a glass to you anyway.";
 
   form.hidden = true;
+  // La consigne « One form per household… » ne sert plus une fois la
+  // reponse envoyee (Cesar, 2026-12-12) : on la retire avec le formulaire.
+  const consigne = document.querySelector(".rsvp__intro");
+  if (consigne) consigne.hidden = true;
   const done = document.getElementById("done");
   done.hidden = false;
   done.scrollIntoView({ behavior: "smooth", block: "center" });

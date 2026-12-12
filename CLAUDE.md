@@ -79,6 +79,8 @@ Google Fonts, gratuites :
 
 - **Cormorant Garamond** — graisses 300 et 400, plus les italiques. Titres, prenoms, chiffres.
 - **Jost** — graisses 300 et 400. Texte courant, navigation, formulaires.
+  **Graisse 600 ajoutee le 2026-12-12, reservee a la MISE EN EVIDENCE** : le lieu ouvert
+  dans la liste de la carte, les boutons Accept / Decline. Pas de 600 dans le texte courant.
 
 Pas de police script ou manuscrite. Les touches "ecrites a la main" se font avec
 **l'italique de Cormorant Garamond**.
@@ -94,10 +96,53 @@ Ordre des sections, valide :
    (le traiteur, le groupe) est passe dans **Info** ; l'horaire est passe dans le hero ;
    la bande *Then / Today* et le bloc *The stage* ont ete supprimes sans remplacement.
 3. **Quiz** (anciennement Our Story, renomme le 2026-10-03, ancre `#quiz`) — cinq questions interactives sur l'histoire du couple. **Le dessin au crayon n'y sert plus de fond** : voir 5.2.
+   Sur-titre « How well do you know us as a couple? » (equilibre sur deux lignes en mobile
+   par `text-wrap: balance`). **Pas d'intro** : le quiz demarre sous le filet (2026-12-12).
 4. **Explore** (ex Travel, renomme le 2026-12-06, ancre `#explore`, sur-titre « Places we like »)
    — une seule chose : la **carte illustree de la region** et sa legende. Le bandeau photo,
    la vignette de carte et le tableau des distances ont ete retires ; ces informations
    sont passees dans Info, ligne *The journey*.
+
+   **Marqueurs, au 2026-12-12 (12, en 7 familles)** — textes ecrits par Brooke :
+
+   | Famille (variable CSS) | Marqueurs |
+   |---|---|
+   | The wedding (`--fam-wedding`) | La Ferme de Gy |
+   | Restaurant (`--fam-restaurant`) | Le Balcon du Lac, Le Bon Wagon, Creperie Les Filles en A, Les Jardins du Taillefer |
+   | Beach (`--fam-beach`) | The secret beach (Talloires) |
+   | Hike (`--fam-hike`) | La Tournette, Col de la Cochette |
+   | Viewpoint (`--fam-view`) | Le Semnoz, Col des Aravis |
+   | Towns & sights (`--fam-city`) | Annecy |
+   | Cycling (`--fam-bike`, bleu ardoise `#64829E`, pictogramme creme) | Cycling the lake (voie verte a Sevrier) |
+
+   Regles de la carte :
+   - **Position INDICATIVE** (decision de Cesar, 2026-12-12, qui remplace la consigne de
+     Brooke « ne pas deplacer ») : on part des coordonnees GPS reelles (longitude lineaire
+     sur 5.939-6.597, latitude en Mercator sur 45.720-45.940), puis on **decale un marqueur
+     si necessaire pour qu'il ne chevauche pas un voisin**. Seul impose : le lien
+     *Open in Maps* doit mener au VRAI lieu. Decales a ce jour : presque tous, pour ne pas
+     se chevaucher ET ne pas cacher les noms de villages (Annecy, Sevrier, Saint-Jorioz,
+     Talloires, Duingt, Menthon-Saint-Bernard, Montmin, Semnoz, Saint-Eustache,
+     Entrevernes, Giez). Seul « Lathuile » reste a demi cache par le Taillefer.
+   - **Sur ordinateur, un marqueur reste a au moins 30 unites (sur 1600) d'un nom de
+     village** ; 38 pour la Ferme de Gy, plus grosse. Les boites des noms se mesurent
+     dans Chrome sur `carte-region.svg` (`getBBox`). Sur telephone, les noms font 3 px
+     de haut : illisibles de toute facon, seul l'ecart entre marqueurs y compte.
+   - **Ecart minimal entre deux centres : 20 px sur une carte de telephone (327 x 157 px).**
+     Les pastilles font 18 px : en dessous, elles se recouvrent et le doigt ouvre la mauvaise.
+     A verifier pour tout nouveau marqueur.
+   - Le marqueur *Cycling the lake* designe la piste entiere, pas un lieu : point choisi sur
+     la voie verte a Sevrier, cote Annecy.
+   - Les familles de la legende ne prennent **jamais le cosmos** (sauf le mariage, qui est
+     un lieu cliquable comme les autres mais garde sa couleur historique).
+   - Le marqueur ouvert passe au-dessus de ses voisins (`z-index` sur `aria-expanded`).
+   - **La legende est une LISTE CLIQUABLE des lieux**, sous la carte (a cote au-dela de
+     1360 px). Elle est **construite par `script.js`** a partir des marqueurs, triee par
+     famille : ajouter un lieu = ajouter un bouton `.pin` et sa bulle `.tip`, la liste suit
+     seule. Toucher un nom ouvre la bulle et ramene la carte a l'ecran.
+     **Texte normal, sans soulignement rose** (choix de Cesar, entorse assumee a 4.1).
+   - Une bulle qui depasserait du bord de l'ecran est recalee par `script.js` (variable
+     CSS `--tip-shift`) ; sa pointe reste sur le marqueur.
 5. **Info** (anciennement Q&A, renomme le 2026-12-06, ancre `#info` ; affiche INFO dans le menu, qui passe tout en majuscules) — **liste d'informations pratiques, une par ligne**, a completer au fur et a mesure.
    Forme : vignette **carree** a gauche, titre + texte + lien a droite, filet sage entre les lignes.
    **Pleine largeur de la colonne (1080 px)**, et non 640 px comme les autres sections.
@@ -119,7 +164,10 @@ Regles de navigation :
 
 - Barre fixe en haut, fond `--chalk` en permanence, bordure basse qui apparait au defilement
   (classe `is-scrolled`, geree dans `script.js`).
-- Lien actif surligne selon la section visible.
+- Lien actif surligne selon la section visible. **Construit le 2026-12-12** (il etait annonce
+  ici mais n'existait pas) : `script.js` pose `aria-current="location"` sur le lien de la
+  derniere section dont le haut a depasse le tiers de l'ecran ; en bas de page, Info.
+  Style : texte `--cosmos` + fin soulignement.
 - Menu burger sous 860 pixels.
 - **Le RSVP ne figure PAS dans la barre de navigation.** Un seul bouton, dans la section Wedding.
 - Pas de galerie photo separee : les photos sont reparties dans les sections.
@@ -245,12 +293,24 @@ Le formulaire etait trop long pour tenir en bas de la page d'accueil.
 
 - **Qui repond** : prenom et nom **obligatoires**, email et telephone **facultatifs**
   (choix de Cesar, 2026-12-06 : chaque champ obligatoire en plus est un abandon en plus).
-- **La reponse** : deux gros boutons, **Accept** (vert, coche) et **Decline** (rouge, croix).
-  Un refus arrete le formulaire : on ne demande pas les allergies d'un absent.
-- **Le tableau des convives** : une ligne par personne. Votre ligne en tete, sur fond linen,
+- **Ordre de la page depuis le 2026-12-12** : *Who you are* -> *Your party* (le tableau,
+  toujours visible) -> *Will you join us?* avec les deux boutons, en bas.
+- **Le tableau des convives (*Your party*)** : une ligne par personne. Votre ligne en tete,
   ou votre nom se recopie a mesure que vous le tapez plus haut. Puis un bouton unique
   **Add a person**. Chaque ligne : prenom, nom, case **Child** (qui ouvre la colonne Age),
   cases **Veg** et **Vegan**, champ **Allergies**, et une croix pour retirer la ligne.
+  Note : « Can't make it? Names are enough. »
+- **La reponse ENVOIE** : **Joyfully accept** (vert, coche) et **Regretfully decline**
+  (rouge, croix). Toucher l'un des deux envoie tout, sans confirmation. **Il n'y a plus de
+  bouton « Send our answer ».** Si le nom manque, rien ne part : message sous le nom, la
+  page y remonte. La touche Entree n'envoie rien.
+- **En cas de refus**, les regimes et allergies ne sont pas envoyes ; les noms des
+  personnes ajoutees partent dans un champ a part, `declinedGuests` (voir 6.3).
+- Une fois la reponse envoyee, la consigne « One form per household… » disparait avec le
+  formulaire : elle ne sert plus a rien (Cesar, 2026-12-12).
+- L'ecran de remerciement propose **Send another answer** : une erreur de bouton se
+  corrige en renvoyant un formulaire (choix de Cesar : pas de confirmation, il trie le
+  tableur et supprime les doublons).
 - **Pas de message libre**, pas d'adresse, pas de code d'invitation.
 
 ### 6.2 Ce qui a ete ECARTE, et pourquoi
@@ -283,6 +343,11 @@ Le site envoie les reponses a un **Google Apps Script** publie en application we
   ni le nom de l'onglet `Responses`.
 - Il ecrit **apres la derniere ligne occupee** et ne relit jamais : Cesar peut corriger,
   completer, trier et supprimer sans rien casser.
+- **`declinedGuests`** (2026-12-12) : en cas de refus, les personnes ajoutees au tableau
+  arrivent dans ce champ, et le script les ecrit en `Attending: No`. Pourquoi un champ a
+  part : l'ancien script ecrivait `Attending: Yes` pour tout `adults` / `children`. Tant que
+  le nouveau script n'est pas recolle dans Google, ces noms sont simplement ignores
+  (comportement d'avant), jamais inscrits en Yes.
 - La colonne **Phone est forcee en format texte** : sinon Google Sheets lit « 0620… »
   comme un nombre et jette le zero.
 
@@ -563,6 +628,13 @@ est prevu pour cela.
 - **Marqueurs de la carte reduits sur telephone** (2026-12-06) : 34 px -> 18 px
   (24 px pour le mariage), zone tactile de 34 px conservee via `.pin::after`.
 - **Controle mobile complet en 375 px** (2026-12-06) : hero, Quiz, Explore, Info, RSVP.
+- **Retours de Brooke integres** (2026-12-12) : sur-titre du Quiz, intro supprimee ;
+  carte : Duingt retire, Balcon du Lac renomme, 5 textes remplaces, 4 marqueurs ajoutes
+  dont une famille Cycling. Marqueurs serres decales, legende en liste cliquable,
+  bulles recalees dans l'ecran. Fichiers en `?v=11`.
+- **Capture automatique en 375 px depuis VS Code** (2026-12-12) : Playwright est installe
+  sur la machine de Cesar et pilote son Chrome. Claude Code peut donc verifier le rendu
+  mobile lui-meme, sans passer par la conversation navigateur.
 
 ### En cours
 - Choix de la photo d'ouverture et reglage du cadrage. `b-c7` en place ; `b-c4` recommandee
@@ -571,6 +643,9 @@ est prevu pour cela.
 - Contenu reel de Schedule : l'horaire detaille reste a fournir
 
 ### A faire
+- **Recoller `google-sheet-script.gs` dans l'editeur Apps Script et publier une nouvelle
+  version** (ajout de `declinedGuests`, 2026-12-12). Sans cela, en cas de refus, seul le
+  repondant arrive dans le tableur. Puis faire un essai reel et verifier le tableur (6.4).
 - **Passer le depot GitHub en prive** (Settings > Danger Zone > Change visibility). Conseille
   le 2026-12-06, pas encore fait. Tant qu'il est public, `CLAUDE.md` et son historique sont
   lisibles sur github.com. Effet : le lien GitHub Pages cesse de marcher (sans gravite, non partage).
@@ -695,6 +770,39 @@ est prevu pour cela.
 | 2026-12-06 | **Le push depuis la connexion Claude-ordinateur est BLOQUE par l'outil**, pas par un reglage GitHub | Teste avant ET apres le deplacement : `git clone` et `git fetch` passent, `git push` renvoie 403. Rien a changer sur GitHub. Voir section 8.4 pour les trois façons de mettre en ligne. |
 | 2026-12-06 | **Identite Git posee sur la machine de Cesar** et `.vscode/settings.json` cree (`postCommitCommand: sync`) | Le bouton Valider de VS Code tournait indefiniment sans message d'erreur : il manquait `user.name` et `user.email`. Avec le reglage de synchro, un clic sur Valider envoie desormais directement sur GitHub. |
 | 2026-12-06 | **Cesar bascule l'ecriture du code vers Claude Code dans VS Code** | Beaucoup plus rapide : pas d'aller-retour, et VS Code pousse directement. La conversation navigateur garde les arbitrages de style et la VERIFICATION DU RENDU, qu'elle seule peut faire (navigateur en 375 px). |
+| 2026-12-12 | **Sur-titre du Quiz : « How well do you know us as a couple? »**, intro « Five ordinary moments… » supprimee | Retours de Brooke. Le quiz demarre directement apres le titre. |
+| 2026-12-12 | **`text-wrap: balance` sur tous les sur-titres** | Le nouveau sur-titre passait sur deux lignes en 375 px avec « COUPLE? » seul en bas. Les lignes sont maintenant de longueur egale. Sans effet sur les sur-titres qui tiennent sur une ligne. |
+| 2026-12-12 | **Chateau de Duingt retire de la carte** | Brooke : on ne peut pas le visiter, c'est trompeur pour les invites. |
+| 2026-12-12 | **« Les Balcons du Lac » devient « Le Balcon du Lac »**, lien Maps sur l'adresse exacte (2299 route de Talloires) | Nom verifie par Brooke : ancien restaurant L'Edelweiss, col de la Forclaz. L'ancien lien cherchait un nom faux. |
+| 2026-12-12 | **Textes de 5 bulles remplaces par ceux de Brooke**, mot pour mot, puis 5 coquilles corrigees avec l'accord de Cesar | Brooke ecrit les textes de la carte. « follow the dotted line » retire de la Cochette : elle ne comprenait pas la reference. Le texte ne dit plus ou se garer, Cesar l'accepte : le lien Maps y mene. |
+| 2026-12-12 | **« Reserve in advance » en Jost 400** dans les bulles, pas en gras | Brooke l'avait marque `**`. Le gras (700) n'est pas charge : le navigateur l'aurait fabrique, et il serait laid. 400 est deja chargee. |
+| 2026-12-12 | **4 marqueurs ajoutes** : Le Bon Wagon, Les Filles en A, Les Jardins du Taillefer (restaurants), Cycling the lake | Retours de Brooke, coordonnees GPS fournies par elle. Positions calculees, jamais ajustees. |
+| 2026-12-12 | **Famille Cycling en bleu ardoise `#64829E`**, pictogramme creme | Il fallait une 7e couleur distincte des six autres, et pas le cosmos (reserve a ce qui se clique). Plus fonce que le gris-bleu des villes pour ne pas s'y confondre. A confirmer avec Brooke. |
+| 2026-12-12 | **Le marqueur ouvert passe au-dessus de ses voisins** | Le Bon Wagon recouvre en partie la plage : celui qu'on ouvre doit se voir entier. Ne regle PAS le probleme au doigt, voir section 10. |
+| 2026-12-12 | **Marqueurs decales pour ne plus se chevaucher**, position desormais INDICATIVE | Cesar : « l'emplacement est a titre indicatif, tant que le lien Google Maps amene au bon endroit on est bon ». Remplace la consigne de Brooke. En 375 px, toucher la plage ouvrait Le Bon Wagon et toucher la Cochette ouvrait le Taillefer (mesure au doigt simule). Ecart minimal fixe a 20 px entre centres. |
+| 2026-12-12 | **Legende transformee en liste cliquable des 12 lieux**, construite par `script.js` | Solution prevue par Brooke, validee par Cesar. Le moyen sur d'atteindre un lieu au doigt sur une carte de 157 px de haut. Generee depuis les marqueurs pour ne jamais diverger de la carte. |
+| 2026-12-12 | **Liste en texte normal, sans soulignement cosmos** | Demande de Cesar. **Entorse assumee a la regle 4.1** (le rose signale ce qui se clique) : douze noms soulignes chargeaient la liste. Le lieu ouvert passe en graisse 400. |
+| 2026-12-12 | **Bulles recalees dans l'ecran** | Defaut anterieur : en 375 px, la bulle du Col des Aravis etait coupee de 30 px, celle du Semnoz de 14 px. |
+| 2026-12-12 | **Couleur Cycling `#64829E` confirmee** par Cesar | |
+| 2026-12-12 | **« Reserve in advance! » identique dans les trois bulles**, « crêperie » et « crêpe » avec accent | Cesar : « tout pareil ». |
+| 2026-12-12 | **Trace pointille de la Tournette : cosmos -> sage** | Le trace est decoratif, il ne se clique pas : le rose y contredisait la regle 4.1. Valide par Cesar, verifie a l'ecran : reste visible sur le fond creme. |
+| 2026-12-12 | **Marqueurs decales pour degager les noms de villages** | Demande de Cesar : voir Talloires, Saint-Jorioz, Annecy, Giez et Saint-Eustache. Semnoz, Duingt et Entrevernes ajoutes par Claude : la correction ci-dessous les avait recouverts. Positions calculees, pas a l'oeil. |
+| 2026-12-12 | **BUG CORRIGE : tous les marqueurs etaient dessines trop bas** depuis leur creation | Ils sont places en % de la hauteur du cadre `.atlas`, qui contenait aussi la mention OpenStreetMap : le cadre etait plus haut que la carte. Ecart : 30 unites sur ordinateur (Gy a 690 au lieu de 660), davantage sur telephone. La mention est sortie du cadre (`position: absolute`). Le trace de la Tournette, etire par le meme biais, est aussi revenu a sa place. |
+| 2026-12-12 | **Zone tactile des marqueurs ronde**, plus carree | Les coins du carre de 34 px debordaient en diagonale sur le voisin : toucher la Cochette ouvrait Le Bon Wagon, alors que les centres etaient a 20 px. |
+| 2026-12-12 | ESSAI de la palette Gold on Black (ouverture noire, or sur les actions) | Demande de Cesar pour voir le rendu sur tout le site. Brooke n'a pas encore tranche. Ancienne palette conservee en commentaire dans styles.css. A confirmer ou annuler. |
+| 2026-12-12 | **Les 45 couleurs ecrites en dur (`rgba(47, 62, 51, ...)` etc.) remplacees par `color-mix(... var(--pine) ...)`** | Sans cela, changer les cinq variables ne changeait PAS tout le site : textes et filets restaient vert sapin / sauge. Rendu strictement identique avec l'ancienne palette. A garder quelle que soit la palette retenue : c'est ce qui rend le retour en arriere immediat. |
+| 2026-12-12 | **Textes secondaires en `--ink-soft` (62 % de `--pine`)**, plus en `--sage` : sur-titres, etiquettes du formulaire, en-tetes du tableau RSVP, « Watch closely… », mention OpenStreetMap | Pendant l'essai Gold on Black, le sage devenu or pale tombait a 1,9:1 de contraste : illisible. 62 % passe 4,5:1 sur chalk ET linen (60 % donnait 4,49 sur linen). Valide par Cesar. Le sage reste pour les filets et pictogrammes. NB : l'ancien sage en texte ne faisait deja que 2,6:1. |
+| 2026-12-12 | **Asterisque des champs obligatoires et point central des filets : cosmos -> sage** | Ni l'un ni l'autre ne se clique : le cosmos y contredisait la regle 4.1. Ecart anterieur a l'essai, revele par l'or. |
+| 2026-12-12 | **Bouton « Send our answer » : contour et police corriges** | C'est un `<button>` : il arrivait avec le contour en relief du navigateur et la police du systeme, pas Jost. `.button` efface desormais ces reglages par defaut. |
+| 2026-12-12 | **Lien actif de la navigation construit** | Annonce en section 5 depuis le debut, jamais code. Demande de Cesar. Le soulignement double la couleur : l'or (2,9:1 sur creme) se distingue moins du noir que l'ancien rose. |
+| 2026-12-12 | ESSAI Gold on Black etendu : **Explore et Info passent sur fond noir**, ecritures blanc et or ; le Quiz reste clair | Cesar : l'ouverture noire est « top », mais les autres sections changeaient trop peu. Classe `.section--night` qui inverse localement les variables (fond noir, texte creme, filets or sombre, actions or clair, textes secondaires or doux). Info en noir plus chaud (#1C1A17) pour garder l'alternance. Pour annuler : supprimer le bloc dans styles.css et la classe dans index.html. Toujours NON VALIDE par Brooke. |
+| 2026-12-12 | ESSAI Gold on Black etendu a **TOUT le site** (Quiz et page RSVP compris) ; seule la barre de navigation reste creme | Cesar : « pour avoir un peu plus de coherence, c'est peut-etre mieux de tout mettre en noir ». Les variables sont inversees sur `<body>` ; la classe `.section--night` de l'etape precedente est supprimee. Toujours NON VALIDE par Brooke. Pour annuler : supprimer le bloc « tout le site » dans styles.css. |
+| 2026-12-12 | **Elements clairs (carte, vignettes Info, cadres du Quiz, champs RSVP) en creme, avec un HALO FLOU** qui se fond dans le noir | Demande de Cesar : qu'un carre clair ne « choque » pas sur le noir, « flouter ou arrondir ». **Le flou a ete retenu, pas l'arrondi** : la regle 5.2.3 interdit les coins arrondis sur les images. Variable `--glow`. |
+| 2026-12-12 | **Lieu ouvert dans la liste de la carte : Jost 600, texte +25 %, pastille +25 %** | Cesar : le passage en 400 « ne se voit pas assez ». Il faut voir d'un coup a quoi correspond le marqueur touche. |
+| 2026-12-12 | **Accept / Decline : texte en Jost 600, contour 2 px en couleur pleine** ; couleurs inchangees | Cesar : sur le noir, le vert et le rouge se voyaient moins. Les teintes restent celles du 2026-12-06. |
+| 2026-12-12 | **Un seul noir (#141414) pour toutes les sections**, plus d'alternance | Le second noir plus chaud (#1C1A17), pose pour garder l'alternance chalk / linen, etait trop proche du premier : Cesar l'a pris pour une incoherence. Les sections se separent par leurs titres, filets et l'espace vide. |
+| 2026-12-12 | ESSAI : **barre de navigation en noir aussi**, liens creme ; lien de la section visible en **or et gras (Jost 600)** | Proposition de Cesar. Sur un site tout noir, la bande creme de la consigne d'essai etait le seul grand aplat clair. Seul le lien actif est en gras, pour qu'il se distingue par la couleur ET l'epaisseur. Chaque lien reserve la largeur de sa version grasse (`data-label` + `::after`) : sans cela, les liens se decalaient a chaque changement de section. |
+| 2026-12-12 | **RSVP : Accept / Decline ENVOIENT directement**, bouton « Send our answer » supprime ; tableau des convives remonte sous les coordonnees, toujours visible (*Your party*) ; boutons renommes *Joyfully accept* / *Regretfully decline* | Idee de Cesar : chaque clic en plus fait perdre des reponses. Une seule decision, a la fin. **Pas de confirmation, meme pour Decline** : Cesar juge le clic accidentel « un faux probleme », l'invite renvoie un formulaire et Cesar supprime le doublon. Le script Google recoit les memes donnees, plus `declinedGuests`. |
 
 ---
 

@@ -7,9 +7,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body class="page-rsvp">
 
@@ -57,37 +57,18 @@
               <input class="field__input" type="tel" name="phone" autocomplete="tel" inputmode="tel">
             </label>
           </div>
+          <p class="form__error" id="name-error" role="alert" hidden></p>
         </section>
 
-        <!-- ============ 2. La reponse ============ -->
-        <section class="form__set">
-          <h2 class="form__legend">Will you join us?</h2>
-          <div class="choice" role="radiogroup" aria-label="Will you join us?">
-            <button class="choice__btn choice__btn--yes" type="button" role="radio"
-                    aria-checked="false" data-answer="yes">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4.5 12.5 L9.5 17.5 L19.5 6.5" fill="none" stroke="currentColor"
-                      stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              Accept
-            </button>
-            <button class="choice__btn choice__btn--no" type="button" role="radio"
-                    aria-checked="false" data-answer="no">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor"
-                      stroke-width="2.6" stroke-linecap="round"/>
-              </svg>
-              Decline
-            </button>
-          </div>
-          <input type="hidden" name="attending" value="">
-        </section>
 
-        <!-- ============ 3. Le tableau des convives ============ -->
-        <section class="form__set" id="if-yes" hidden>
-          <h2 class="form__legend">At the table</h2>
+        <!-- ============ 2. Le tableau des convives ============
+             Toujours visible, juste sous les coordonnees (Cesar, 2026-12-12) :
+             on dit qui on est, puis avec qui on vient, puis on repond. -->
+        <section class="form__set" id="party">
+          <h2 class="form__legend">Your party</h2>
           <p class="form__note">
             Tick <em>Child</em> for the children &mdash; babysitters will be there.
+            Can&rsquo;t make it? Names are enough.
           </p>
 
           <!-- Une grille, pas un <table> : les memes colonnes se replient en
@@ -134,9 +115,33 @@
           </button>
         </section>
 
-        <p class="form__error" id="form-error" role="alert" hidden></p>
 
-        <button class="button button--send" type="submit" id="submit">Send our answer</button>
+        <!-- ============ 3. La reponse, qui ENVOIE ============
+             Plus de bouton « Send » : toucher Accept ou Decline envoie tout
+             d'un coup (Cesar, 2026-12-12 : un clic de moins, une seule
+             decision, a la fin). Pas de confirmation : une erreur se corrige
+             en renvoyant un formulaire, et Cesar trie le tableur. -->
+        <section class="form__set form__set--answer">
+          <h2 class="form__legend">Will you join us?</h2>
+          <p class="form__note">Your answer is sent as soon as you tap.</p>
+          <p class="form__error" id="form-error" role="alert" hidden></p>
+          <div class="choice">
+            <button class="choice__btn choice__btn--yes" type="button" data-answer="yes">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4.5 12.5 L9.5 17.5 L19.5 6.5" fill="none" stroke="currentColor"
+                      stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="choice__label">Joyfully accept</span>
+            </button>
+            <button class="choice__btn choice__btn--no" type="button" data-answer="no">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor"
+                      stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+              <span class="choice__label">Regretfully decline</span>
+            </button>
+          </div>
+        </section>
 
       </form>
 
@@ -144,11 +149,13 @@
         <h2 class="done__title">Thank you</h2>
         <p class="done__text" id="done-text"></p>
         <a class="link" href="index.html">Back to the wedding <span aria-hidden="true">&rarr;</span></a>
+        <!-- Une erreur de bouton se corrige en renvoyant un formulaire. -->
+        <p class="done__again"><a href="rsvp.html">Send another answer</a></p>
       </div>
 
     </div>
   </main>
 
-  <script src="rsvp.js?v=9"></script>
+  <script src="rsvp.js?v=23"></script>
 </body>
 </html>

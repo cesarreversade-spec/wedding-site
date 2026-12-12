@@ -23,6 +23,40 @@ updateNav();
 window.addEventListener('scroll', updateNav, { passive: true });
 
 
+/* ---------------------------------------------------------
+   LE LIEN ACTIF (2026-12-12) : le lien de la section visible
+   s'allume dans la barre. La section active est la DERNIERE
+   dont le haut a depasse le tiers superieur de l'ecran.
+   Tout en bas de page, c'est la derniere section, meme si elle
+   est trop courte pour atteindre cette ligne (Info).
+   Le lien recoit aria-current="location" : le CSS s'en sert
+   pour l'allumer, et un lecteur d'ecran annonce « page actuelle ».
+   --------------------------------------------------------- */
+const navLinks = [...document.querySelectorAll('.nav__link')]
+  .filter(a => a.hash && document.querySelector(a.hash));
+
+function updateActive() {
+  const ligne = window.innerHeight / 3;
+  let actif = navLinks[0];
+  for (const a of navLinks) {
+    if (document.querySelector(a.hash).getBoundingClientRect().top <= ligne) actif = a;
+  }
+  const enBas = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  if (enBas) actif = navLinks[navLinks.length - 1];
+
+  navLinks.forEach(a => {
+    if (a === actif) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
+  });
+}
+
+if (navLinks.length) {
+  updateActive();
+  window.addEventListener('scroll', updateActive, { passive: true });
+  window.addEventListener('resize', updateActive);
+}
+
+
 /* =========================================================
    Quiz : les questions en video.
    Fonctionnement : la video demarre seule quand elle est
@@ -158,33 +192,98 @@ function initQuiz(quiz) {
   if (!atlas) return;
 
   const pins = atlas.querySelectorAll('.pin');
+  const liste = document.querySelector('.legend');
+  const MARGE = 8; // ecart minimal, en pixels, entre une bulle et le bord de l'ecran
+
+  // Tous les boutons qui ouvrent une bulle : les marqueurs ET les noms de la liste.
+  // Ils partagent aria-expanded, pour qu'on voie d'un coup lequel est ouvert.
+  const declencheurs = () => document.querySelectorAll('[data-pin][aria-controls]');
 
   function fermerTout() {
     atlas.querySelectorAll('.tip').forEach(t => { t.hidden = true; });
-    pins.forEach(p => p.setAttribute('aria-expanded', 'false'));
+    declencheurs().forEach(b => b.setAttribute('aria-expanded', 'false'));
   }
 
-  pins.forEach(pin => {
-    pin.setAttribute('aria-expanded', 'false');
-    const bulle = atlas.querySelector('#tip-' + pin.dataset.pin);
-    if (!bulle) return;
-    pin.setAttribute('aria-controls', bulle.id);
+  // RECALE LA BULLE DANS L'ECRAN. Elle est centree sur son marqueur : pres
+  // du bord de la carte, elle depassait de l'ecran sur telephone (Col des
+  // Aravis : 30 px coupes a droite). On la decale juste ce qu'il faut ;
+  // sa pointe, elle, reste sur le marqueur (variable --tip-shift en CSS).
+  function recaler(bulle) {
+    bulle.style.setProperty('--tip-shift', '0px');
+    const r = bulle.getBoundingClientRect();
+    const largeur = document.documentElement.clientWidth;
+    let decalage = 0;
+    if (r.left < MARGE) decalage = MARGE - r.left;
+    else if (r.right > largeur - MARGE) decalage = (largeur - MARGE) - r.right;
+    bulle.style.setProperty('--tip-shift', decalage + 'px');
+  }
 
-    pin.addEventListener('click', e => {
-      e.stopPropagation();
-      const ouverte = pin.getAttribute('aria-expanded') === 'true';
-      fermerTout();
-      if (!ouverte) {
-        bulle.hidden = false;
-        pin.setAttribute('aria-expanded', 'true');
-      }
-    });
+  // Ouvre (ou referme) la bulle d'un lieu, d'ou que vienne le clic.
+  function basculer(nom) {
+    const bulle = atlas.querySelector('#tip-' + nom);
+    const dejaOuverte = !bulle.hidden;
+    fermerTout();
+    if (dejaOuverte) return;
+    bulle.hidden = false;
+    document.querySelectorAll('[data-pin="' + nom + '"]')
+      .forEach(b => b.setAttribute('aria-expanded', 'true'));
+    recaler(bulle);
+    // Si la bulle n'est pas entierement visible (carte hors de l'ecran quand on
+    // vient de la liste, ou bulle cachee sous la barre fixe quand le marqueur est
+    // tout en haut), la page defile juste ce qu'il faut. Visible : rien ne bouge.
+    const doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bulle.scrollIntoView({ block: 'nearest', behavior: doux ? 'smooth' : 'auto' });
+  }
+
+  // Ordre des familles dans la liste, et rien d'autre a regler ici.
+  const FAMILLES = ['wedding', 'restaurant', 'beach', 'hike', 'view', 'city', 'bike'];
+  const famille = pin => FAMILLES.find(f => pin.classList.contains('pin--' + f)) || '';
+
+  const ordonnes = [...pins]
+    .filter(pin => atlas.querySelector('#tip-' + pin.dataset.pin))
+    .sort((a, b) => FAMILLES.indexOf(famille(a)) - FAMILLES.indexOf(famille(b)));
+
+  ordonnes.forEach(pin => {
+    const nom = pin.dataset.pin;
+    pin.setAttribute('aria-expanded', 'false');
+    pin.setAttribute('aria-controls', 'tip-' + nom);
+    pin.addEventListener('click', e => { e.stopPropagation(); basculer(nom); });
+
+    // L'entree de la liste : la meme pastille que le marqueur, puis le nom.
+    if (!liste) return;
+    const li = document.createElement('li');
+    const bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.className = 'legend__item';
+    bouton.dataset.pin = nom;
+    bouton.setAttribute('aria-expanded', 'false');
+    bouton.setAttribute('aria-controls', 'tip-' + nom);
+
+    const pastille = document.createElement('span');
+    pastille.className = 'legend__dot legend__dot--' + famille(pin);
+    pastille.setAttribute('aria-hidden', 'true');
+    pastille.append(pin.querySelector('svg').cloneNode(true));
+
+    const texte = document.createElement('span');
+    texte.className = 'legend__name';
+    texte.textContent = pin.getAttribute('aria-label');
+
+    bouton.append(pastille, texte);
+    bouton.addEventListener('click', e => { e.stopPropagation(); basculer(nom); });
+    li.append(bouton);
+    liste.append(li);
   });
 
   // Un clic dans la bulle ne doit pas la refermer : on veut pouvoir
   // cliquer le lien vers Maps.
   atlas.querySelectorAll('.tip').forEach(t => {
     t.addEventListener('click', e => e.stopPropagation());
+  });
+
+  // L'ecran tourne ou la fenetre change de taille : la bulle ouverte se recale.
+  window.addEventListener('resize', () => {
+    const ouverte = atlas.querySelector('.tip:not([hidden])');
+    if (ouverte) recaler(ouverte);
   });
 
   document.addEventListener('click', fermerTout);

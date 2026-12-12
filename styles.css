@@ -2,12 +2,32 @@
    1. LA PALETTE ET LES REGLAGES GENERAUX
    ========================================================= */
 
+/* PALETTE D'ORIGINE (gelee en section 4.1 de CLAUDE.md), mise de cote le
+   2026-12-12 pour l'ESSAI « Gold on Black » ci-dessous.
+   POUR REVENIR EN ARRIERE : recopier ces cinq lignes a la place des cinq
+   valeurs de l'essai, et supprimer le bloc « hero » de l'essai (section 4).
+
+  --chalk:  #F7F2E6;   fond general, creme rechauffe
+  --linen:  #E8E0D0;   fond des sections alternees
+  --sage:   #8E9C7C;   filets, details discrets
+  --pine:   #2F3E33;   titres et texte courant
+  --cosmos: #D0708A;   uniquement ce qui se clique
+*/
+
 :root {
-  --chalk:  #F7F2E6;   /* fond general, creme rechauffe */
-  --linen:  #E8E0D0;   /* fond des sections alternees */
-  --sage:   #8E9C7C;   /* filets, details discrets */
-  --pine:   #2F3E33;   /* titres et texte courant */
-  --cosmos: #D0708A;   /* uniquement ce qui se clique */
+  /* Palette « Gold on Black » — ESSAI du 2026-12-12, NON VALIDE.
+     Brooke n'a pas encore tranche. */
+  --chalk:  #F8F4EC;   /* fond general */
+  --linen:  #EDE7DB;   /* sections alternees */
+  --sage:   #C6B486;   /* filets et separateurs — or attenue */
+  --pine:   #141414;   /* titres, texte courant, texte sur bouton or */
+  --cosmos: #B08D3F;   /* ce qui se clique, sur fond creme */
+
+  /* Texte secondaire (sur-titres, etiquettes, indices). ESSAI 2026-12-12 :
+     il etait en --sage, devenu or pale = 1,9:1 de contraste, illisible.
+     62 % de --pine passe le seuil de 4,5:1 sur chalk ET sur linen
+     (60 % donnait 4,49 sur linen). Valide par Cesar pendant l'essai. */
+  --ink-soft: color-mix(in srgb, var(--pine) 62%, transparent);
 
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Jost', system-ui, sans-serif;
@@ -57,7 +77,7 @@ img { display: block; }
   top: 0; left: 0; right: 0;
   height: var(--nav-height);
   z-index: 10;
-  background: rgba(247, 242, 230, 0.9);
+  background: color-mix(in srgb, var(--chalk) 90%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid transparent;
@@ -65,7 +85,7 @@ img { display: block; }
 }
 
 .nav.is-scrolled {
-  border-bottom-color: rgba(47, 62, 51, 0.1);
+  border-bottom-color: color-mix(in srgb, var(--pine) 10%, transparent);
 }
 
 .nav__inner {
@@ -87,6 +107,17 @@ img { display: block; }
 }
 
 .nav__link:hover { opacity: 1; }
+
+/* Le lien de la section visible (pose par script.js). En --cosmos : c'est
+   un lien, la regle 4.1 l'autorise. Le fin soulignement double la couleur,
+   car l'or (#B08D3F) se distingue moins du noir que l'ancien rose. */
+.nav__link[aria-current="location"] {
+  color: var(--cosmos);
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
 
 
 /* =========================================================
@@ -192,7 +223,7 @@ img { display: block; }
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--cosmos);
+  background: var(--sage);   /* decoratif : jamais cosmos (regle 4.1) */
 }
 
 /* Une seule ligne, un seul traitement : petites capitales espacees, avec un
@@ -212,9 +243,163 @@ img { display: block; }
 .hero__place {
   font-size: 0.88rem;
   letter-spacing: 0.06em;
-  color: rgba(47, 62, 51, 0.68);
+  color: color-mix(in srgb, var(--pine) 68%, transparent);
   margin-top: 0.35rem;
 }
+
+
+/* ---------------------------------------------------------
+   ESSAI « Gold on Black » (2026-12-12, NON VALIDE) :
+   le panneau de droite de l'ouverture passe sur fond noir.
+   Sous-palette LOCALE, valable sur ce panneau seulement.
+   Pour annuler l'essai : supprimer ce bloc en entier.
+   Deux ors, c'est voulu : #B08D3F (--cosmos) sur creme,
+   #CBA85C ici sur noir. Un or unique parait terne sur l'un
+   ou criard sur l'autre.
+   La barre de navigation reste creme : la bande claire au-
+   dessus du noir est l'effet recherche.
+   --------------------------------------------------------- */
+.hero__panel {
+  --hero-bg:          #141414;   /* fond du panneau */
+  --hero-ink:         #F8F4EC;   /* prenoms, date */
+  --hero-soft:        #C9B98F;   /* lieu, date limite, esperluette */
+  --hero-line:        #8A7338;   /* le filet sous les prenoms */
+  --hero-action:      #CBA85C;   /* bouton RSVP : or plus clair, car sur noir */
+  --hero-action-text: #141414;   /* texte du bouton */
+
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+}
+
+.hero__panel .hero__eyebrow,
+.hero__panel .hero__amp,
+.hero__panel .hero__dot,
+.hero__panel .hero__place,
+.hero__panel .hero__deadline { color: var(--hero-soft); }
+
+.hero__panel .hero__rule span { background: var(--hero-line); opacity: 1; }
+.hero__panel .hero__rule i    { background: var(--hero-line); }
+
+.hero__panel .button--rsvp {
+  background: var(--hero-action);
+  color: var(--hero-action-text);
+  box-shadow: 0 2px 14px color-mix(in srgb, var(--hero-action) 22%, transparent);
+}
+/* --- fin de l'essai (ouverture) --- */
+
+
+/* ---------------------------------------------------------
+   ESSAI « Gold on Black », suite (2026-12-12, NON VALIDE) :
+   TOUT LE SITE passe sur fond noir, ecritures blanc et or.
+   Demande de Cesar : « tout mettre en noir », les elements
+   clairs (carte, vignettes, cadres du quiz) en creme, avec un
+   halo flou pour qu'ils se fondent dans le noir.
+   Principe : les variables de la palette sont INVERSEES sur
+   <body>. Tout le site suit. Quelques ilots restent clairs
+   (barre de navigation) ou gardent un texte noir (sur or, sur
+   creme) : ils sont listes ci-dessous.
+   POUR ANNULER : supprimer ce bloc en entier.
+   --------------------------------------------------------- */
+body {
+  --chalk:    #141414;   /* le « fond » devient noir */
+  --linen:    #141414;   /* MEME noir que le fond : un second noir, a peine different,
+                            se lisait comme une erreur (Cesar, 2026-12-12). */
+  --pine:     #F8F4EC;   /* le « texte » devient creme */
+  --sage:     #8A7338;   /* filets : l'or sombre du filet de l'ouverture */
+  --cosmos:   #CBA85C;   /* actions : l'or clair, fait pour le noir */
+  /* Redefinie ici : declaree dans :root, elle garderait le noir de :root. */
+  --ink-soft: #C9B98F;   /* sur-titres, textes secondaires : l'or doux */
+
+  --on-light: #141414;   /* le texte pose sur l'or ou sur le creme */
+  --cream:    #F8F4EC;   /* les « carres » clairs */
+  /* Le halo : un liseré a peine visible, puis un flou creme qui s'efface
+     dans le noir. Il remplace l'arete franche d'un carre clair sur noir.
+     Pas de coins arrondis : regle 5.2.3 (bords nets sur les images). */
+  --glow: 0 0 0 1px color-mix(in srgb, var(--cream) 14%, transparent),
+          0 0 18px 2px color-mix(in srgb, var(--cream) 16%, transparent),
+          0 0 56px 14px color-mix(in srgb, var(--cream) 9%, transparent);
+}
+
+/* La barre de navigation passe AUSSI en noir (Cesar, 2026-12-12) : sur un
+   site tout noir, la bande creme prevue par la consigne de l'essai etait le
+   seul grand aplat clair et tirait l'oeil en permanence.
+   Liens en creme, graisse normale ; le lien de la section visible en OR et
+   en GRAS (Jost 600). Pour revenir a la bande creme, remettre :
+   .nav { --chalk: #F8F4EC; --pine: #141414; --cosmos: #B08D3F; } */
+body .nav__link[aria-current="location"] { font-weight: 600; }
+
+/* Le gras est plus large : sans precaution, chaque changement de section
+   decalerait les autres liens de quelques pixels. Chaque lien reserve donc
+   la largeur de sa version grasse, grace a une copie invisible de son nom
+   (attribut data-label dans index.html). */
+body .nav__link[data-label] {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+body .nav__link[data-label]::after {
+  content: attr(data-label);
+  font-weight: 600;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Texte noir sur tout ce qui est OR : le creme y serait illisible. */
+body .button,
+body .map__cta,
+body .quiz__play,
+body .quiz__answer { color: var(--on-light); }
+
+/* Les cadres du quiz : --pine les peignait en noir, ils deviennent creme
+   avec leur texte en noir, et recoivent le halo. */
+body .quiz__stage,
+body .quiz__card { color: var(--on-light); }
+body .quiz__frame,
+body .quiz__stage,
+body .quiz__card { box-shadow: var(--glow); }
+
+/* La carte et les vignettes d'Info : le halo adoucit le bord. */
+body .atlas__map,
+body .infoitem__figure { box-shadow: var(--glow); }
+body .atlas__map { border-color: transparent; }
+
+/* Les pictogrammes des marqueurs restent NOIRS : ils sont poses sur des
+   pastilles claires (ocre, bleu du lac...). */
+body .pin,
+body .legend__dot { color: var(--on-light); }
+body .pin { border-color: var(--cream); }
+body .pin[aria-expanded="true"] { border-color: var(--on-light); }
+body .legend__dot { border-color: transparent; }
+
+/* Les ombres sont calculees depuis --pine : devenu creme, il ferait un
+   halo clair sous les bulles. On les remet en noir. */
+body .tip { box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55); }
+
+/* Les champs du formulaire : rectangles creme, texte noir. */
+body .field__input {
+  background: var(--cream);
+  color: var(--on-light);
+}
+body .field__input::placeholder { color: color-mix(in srgb, var(--on-light) 40%, transparent); }
+body .field__input:disabled { background: color-mix(in srgb, var(--cream) 35%, transparent); }
+
+/* Accept / Decline : couleurs INCHANGEES (consigne). Une fois coche, le
+   texte reste creme comme avant, au lieu de devenir noir. */
+body .choice__btn[aria-checked="true"] { color: var(--cream); }
+
+/* Sur le noir, le vert et le rouge se voyaient moins (Cesar, 2026-12-12).
+   Couleurs INCHANGEES ; on epaissit le trait : texte en gras (Jost 600,
+   chargee aussi dans rsvp.html), contour de 2 px en couleur pleine. */
+body .choice__btn--yes,
+body .choice__btn--no {
+  font-weight: 600;
+  border-width: 2px;
+  border-color: var(--ton);
+}
+body .choice__btn svg path { stroke-width: 2.6; }
+/* --- fin de l'essai (tout le site) --- */
 
 
 /* =========================================================
@@ -232,12 +417,18 @@ img { display: block; }
   letter-spacing: 0.2em;
   text-transform: uppercase;
   border-radius: 2px;
+  /* Un <button> (Send our answer) arrive avec un contour en relief et la
+     police du systeme : on les efface pour qu'il ressemble au lien RSVP. */
+  border: 0;
+  font-family: inherit;
+  font-weight: inherit;
+  cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(47, 62, 51, 0.18);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--pine) 18%, transparent);
 }
 
 
@@ -264,10 +455,13 @@ img { display: block; }
 
 .section__eyebrow {
   text-align: center;
+  /* Sur deux lignes (telephone), lignes de longueur egale :
+     evite un mot seul en bas, comme « COUPLE? » dans le Quiz. */
+  text-wrap: balance;
   font-size: 0.72rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--sage);
+  color: var(--ink-soft);
 }
 
 .section__title {
@@ -299,7 +493,7 @@ img { display: block; }
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--cosmos);
+  background: var(--sage);   /* decoratif : jamais cosmos (regle 4.1) */
 }
 
 .card__title {
@@ -311,7 +505,7 @@ img { display: block; }
 }
 
 .card__text {
-  color: rgba(47, 62, 51, 0.86);
+  color: color-mix(in srgb, var(--pine) 86%, transparent);
   max-width: 46ch;             /* longueur de ligne confortable a la lecture */
 }
 
@@ -384,7 +578,7 @@ img { display: block; }
   margin-top: 0.55rem;
   font-size: 0.66rem;
   letter-spacing: 0.04em;
-  color: rgba(47, 62, 51, 0.5);
+  color: color-mix(in srgb, var(--pine) 50%, transparent);
 }
 
 .facts { margin-top: 1.6rem; }
@@ -395,12 +589,12 @@ img { display: block; }
   justify-content: space-between;
   gap: 1rem;
   padding: 0.75rem 0;
-  border-bottom: 1px solid rgba(142, 156, 124, 0.22);
+  border-bottom: 1px solid color-mix(in srgb, var(--sage) 22%, transparent);
   font-size: 0.92rem;
 }
 
 .facts__key {
-  color: var(--sage);
+  color: var(--ink-soft);
   font-size: 0.7rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -421,13 +615,6 @@ img { display: block; }
    Fond linen : les sections alternent chalk / linen pour rythmer le defilement. */
 
 .section--alt { background: var(--linen); }
-
-.story__intro {
-  max-width: 34ch;
-  margin: 0 auto clamp(2.2rem, 4vw, 3rem);
-  text-align: center;
-  color: rgba(47, 62, 51, 0.86);
-}
 
 /* La pile des questions. L'ecart est calcule pour que deux questions
    tiennent dans un ecran, sous la barre de navigation. */
@@ -478,7 +665,7 @@ img { display: block; }
   border: 0;
   border-radius: 50%;
   background: var(--cosmos);
-  box-shadow: 0 8px 22px rgba(47, 62, 51, 0.35);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--pine) 35%, transparent);
   cursor: pointer;
   transition: transform 0.3s ease, opacity 0.4s ease, visibility 0.4s;
 }
@@ -512,7 +699,7 @@ img { display: block; }
   z-index: 2;
   padding: 0.35rem 0.6rem 0.3rem;
   border-radius: 2px;
-  background: rgba(47, 62, 51, 0.72);
+  background: color-mix(in srgb, var(--pine) 72%, transparent);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   color: var(--chalk);
@@ -544,7 +731,7 @@ img { display: block; }
   font-family: var(--font-display);
   font-style: italic;
   font-size: 1.05rem;
-  color: var(--sage);
+  color: var(--ink-soft);
   transition: opacity 0.4s ease;
 }
 
@@ -714,7 +901,7 @@ img { display: block; }
   font-style: italic;
   font-size: clamp(0.82rem, 2.4vw, 1.1rem);
   line-height: 1.2;
-  box-shadow: 0 6px 18px rgba(47, 62, 51, 0.25);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--pine) 25%, transparent);
   opacity: 0;
   transform: scale(0.8);
   transform-origin: 0% 100%;      /* grandit depuis sa pointe */
@@ -750,7 +937,7 @@ img { display: block; }
   opacity: 0;
   transform: translateY(6px);
   transition: opacity 0.5s ease 1s, transform 0.5s ease 1s;
-  filter: drop-shadow(0 3px 6px rgba(47, 62, 51, 0.3));
+  filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--pine) 30%, transparent));
 }
 
 .quiz.is-revealed .quiz__note { opacity: 1; transform: none; }
@@ -828,12 +1015,12 @@ img { display: block; }
   gap: 1.6rem;
   align-items: start;
   padding: 1.9rem 0;
-  border-top: 1px solid rgba(142, 156, 124, 0.4);
+  border-top: 1px solid color-mix(in srgb, var(--sage) 40%, transparent);
 }
 
 /* Le dernier filet ferme la liste : sans lui, elle s'arrete dans le vide. */
 .infoitem:last-child {
-  border-bottom: 1px solid rgba(142, 156, 124, 0.4);
+  border-bottom: 1px solid color-mix(in srgb, var(--sage) 40%, transparent);
 }
 
 /* Toutes les vignettes partagent le meme carre. C'est cette repetition qui
@@ -848,8 +1035,8 @@ img { display: block; }
 /* Cadre en attente de photo. Un simple aplat creme, sans croix ni mention :
    il tient la colonne alignee sans attirer l'oeil ni ressembler a une erreur. */
 .infoitem__figure--empty {
-  background: rgba(247, 242, 230, 0.6);
-  border: 1px solid rgba(142, 156, 124, 0.3);
+  background: color-mix(in srgb, var(--chalk) 60%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sage) 30%, transparent);
 }
 
 .infoitem__figure img {
@@ -870,7 +1057,7 @@ img { display: block; }
 /* Pas de `max-width` ici, contrairement aux autres textes du site : c'est
    justement la largeur disponible qui garde ces lignes courtes en nombre. */
 .infoitem__text {
-  color: rgba(47, 62, 51, 0.86);
+  color: color-mix(in srgb, var(--pine) 86%, transparent);
 }
 
 
@@ -890,7 +1077,7 @@ img { display: block; }
   align-items: center;
   gap: 0.65rem;
   font-size: 0.84rem;
-  color: rgba(47, 62, 51, 0.86);
+  color: color-mix(in srgb, var(--pine) 86%, transparent);
 }
 
 .journey__icon {
@@ -927,7 +1114,7 @@ img { display: block; }
   padding: 0.9rem 0 0;
   margin: 0.9rem 0 0;
   line-height: 1.3;
-  border-top: 1px solid rgba(142, 156, 124, 0.45);
+  border-top: 1px solid color-mix(in srgb, var(--sage) 45%, transparent);
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem 1.5rem;
@@ -940,6 +1127,47 @@ img { display: block; }
   font-size: 0.78rem;
   letter-spacing: 0.03em;
   color: var(--pine);
+}
+
+/* Depuis le 2026-12-12, chaque entree est un BOUTON qui ouvre la bulle de
+   son lieu. On efface l'apparence par defaut du bouton. */
+button.legend__item {
+  width: 100%;
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Texte normal, SANS soulignement rose : choix de Cesar (2026-12-12), une
+   entorse assumee a la regle 4.1. Douze noms soulignes chargeaient la liste.
+   Le lieu ouvert passe seulement en graisse 400. */
+button.legend__item[aria-expanded="true"] .legend__name {
+  /* Le lieu ouvert doit sauter aux yeux (demande de Cesar, 2026-12-12) :
+     un VRAI gras (Jost 600, chargee pour cela dans index.html seulement)
+     et un texte 25 % plus grand. */
+  font-weight: 600;
+  font-size: 1.25em;
+}
+
+/* Sa pastille grossit dans la meme proportion. */
+.legend__dot { transition: transform 0.15s ease; }
+button.legend__item[aria-expanded="true"] .legend__dot {
+  transform: scale(1.25);
+}
+
+/* Un nom sur deux lignes : lignes egales, pas de « A » seul en bas
+   (Creperie Les Filles en A). */
+.legend__name { text-wrap: balance; }
+
+/* Le contour de focus clavier reste : sans lui, on ne sait pas ou l'on est. */
+button.legend__item:focus-visible {
+  outline: 2px solid var(--cosmos);
+  outline-offset: 2px;
 }
 
 /* Meme pastille que sur la carte, en plus petit et sans l'ombre. */
@@ -962,12 +1190,13 @@ img { display: block; }
 .legend__dot--hike       { background: var(--fam-hike); }
 .legend__dot--view       { background: var(--fam-view); color: var(--chalk); }
 .legend__dot--city       { background: var(--fam-city); }
+.legend__dot--bike       { background: var(--fam-bike); color: var(--chalk); }
 
 .atlas__map {
   width: 100%;
   height: auto;
   display: block;
-  border: 1px solid rgba(142, 156, 124, 0.45);
+  border: 1px solid color-mix(in srgb, var(--sage) 45%, transparent);
 }
 
 /* Les traces de randonnee. Meme viewBox que le fond, donc meme repere. */
@@ -981,12 +1210,13 @@ img { display: block; }
 
 .route {
   fill: none;
-  stroke: var(--cosmos);
+  /* Sage, plus cosmos (2026-12-12) : le trace est decoratif, il ne se
+     clique pas. Le rose reste reserve aux actions (regle 4.1). */
+  stroke: var(--sage);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 7 6;
-  opacity: 0.85;
 }
 
 /* Les marqueurs : de vrais boutons, donc accessibles au clavier et lisibles
@@ -1008,7 +1238,7 @@ img { display: block; }
   cursor: pointer;
   display: grid;
   place-items: center;
-  box-shadow: 0 1px 5px rgba(47, 62, 51, 0.18);
+  box-shadow: 0 1px 5px color-mix(in srgb, var(--pine) 18%, transparent);
   transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
 
@@ -1017,12 +1247,15 @@ img { display: block; }
 .pin:hover,
 .pin:focus-visible {
   transform: translate(-50%, -50%) scale(1.14);
-  box-shadow: 0 2px 9px rgba(47, 62, 51, 0.26);
+  box-shadow: 0 2px 9px color-mix(in srgb, var(--pine) 26%, transparent);
 }
 
 /* Ouverte, la pastille s'entoure de pine : on voit d'un coup d'oeil
-   laquelle des sept est ouverte, sans toucher a sa couleur de famille. */
+   laquelle est ouverte, sans toucher a sa couleur de famille.
+   Elle passe aussi AU-DESSUS de ses voisines : certains marqueurs se
+   chevauchent (Le Bon Wagon et la plage), celui qu'on ouvre doit se voir entier. */
 .pin[aria-expanded="true"] {
+  z-index: 4;
   border-color: var(--pine);
   border-width: 2px;
 }
@@ -1038,6 +1271,10 @@ img { display: block; }
   --fam-view:       #B0795E;   /* brun de roche : regarder.
                                   Le sable d'avant se noyait dans le creme du fond. */
   --fam-city:       #B9C6D6;   /* gris-bleu : la ville */
+  --fam-bike:       #64829E;   /* bleu ardoise : pedaler. Ajoute le 2026-12-12.
+                                  Plus fonce que le gris-bleu des villes pour ne pas
+                                  s'y confondre, d'ou le pictogramme en creme.
+                                  Jamais le cosmos : reserve a ce qui se clique. */
 }
 
 .pin--wedding    { --pin-colour: var(--fam-wedding); }
@@ -1046,6 +1283,7 @@ img { display: block; }
 .pin--hike       { --pin-colour: var(--fam-hike); }
 .pin--view       { --pin-colour: var(--fam-view); color: var(--chalk); }
 .pin--city       { --pin-colour: var(--fam-city); }
+.pin--bike       { --pin-colour: var(--fam-bike); color: var(--chalk); }
 
 /* Le mariage se distingue des autres : c'est le seul lieu obligatoire. */
 .pin--wedding {
@@ -1058,12 +1296,16 @@ img { display: block; }
 .tip {
   position: absolute;
   z-index: 5;
-  transform: translate(-50%, calc(-100% - 1.7rem));
+  /* --tip-shift : decalage lateral pose par script.js quand la bulle
+     depasserait du bord de l'ecran. 0 le reste du temps. */
+  transform: translate(calc(-50% + var(--tip-shift, 0px)), calc(-100% - 1.7rem));
   width: min(17rem, 68vw);
+  /* Ramenee a l'ecran depuis la liste : ne pas finir sous la barre fixe. */
+  scroll-margin: calc(var(--nav-height, 4rem) + 0.75rem) 0 0.75rem;
   padding: 0.85rem 1rem 0.95rem;
   background: var(--chalk);
-  border: 1px solid rgba(142, 156, 124, 0.6);
-  box-shadow: 0 4px 16px rgba(47, 62, 51, 0.16);
+  border: 1px solid color-mix(in srgb, var(--sage) 60%, transparent);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--pine) 16%, transparent);
   line-height: 1.45;
   text-align: left;
 }
@@ -1072,14 +1314,15 @@ img { display: block; }
 .tip::after {
   content: "";
   position: absolute;
-  left: 50%;
+  /* La pointe compense le decalage : elle reste sur le marqueur. */
+  left: calc(50% - var(--tip-shift, 0px));
   bottom: -7px;
   width: 12px;
   height: 12px;
   margin-left: -6px;
   background: var(--chalk);
-  border-right: 1px solid rgba(142, 156, 124, 0.6);
-  border-bottom: 1px solid rgba(142, 156, 124, 0.6);
+  border-right: 1px solid color-mix(in srgb, var(--sage) 60%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--sage) 60%, transparent);
   transform: rotate(45deg);
 }
 
@@ -1092,8 +1335,16 @@ img { display: block; }
 
 .tip__text {
   font-size: 0.83rem;
-  color: rgba(47, 62, 51, 0.86);
+  color: color-mix(in srgb, var(--pine) 86%, transparent);
   margin-bottom: 0.55rem;
+}
+
+/* « Reserve in advance! » : Jost 400 au lieu de 300, deja chargee.
+   Pas de vrai gras : la graisse 700 n'est pas chargee, le navigateur
+   la fabriquerait et elle serait laide. */
+.tip__text strong {
+  font-weight: 400;
+  color: var(--pine);
 }
 
 .tip__link {
@@ -1106,14 +1357,28 @@ img { display: block; }
   text-underline-offset: 4px;
 }
 
+/* LA MENTION EST SORTIE DU CADRE (position absolute), le 2026-12-12.
+   Les marqueurs sont places en % de la hauteur du cadre .atlas : tant que
+   la mention y comptait, ce cadre etait plus haut que la carte, et TOUS les
+   marqueurs tombaient trop bas (30 unites sur ordinateur, plus sur
+   telephone). Le cadre a maintenant exactement la hauteur de l'image ;
+   la marge basse de .atlas reserve la place de la mention. */
+.atlas {
+  margin-bottom: calc(0.64rem * 1.4 + 0.5rem);
+}
+
 .atlas__credit {
+  position: absolute;
+  top: 100%;
+  right: 0;
   line-height: 1.4;
   font-size: 0.64rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sage);
+  color: var(--ink-soft);
   margin-top: 0.5rem;
   text-align: right;
+  white-space: nowrap;
 }
 
 
@@ -1171,7 +1436,7 @@ img { display: block; }
     width: 1.15rem;
     height: 1.15rem;
     border-width: 1px;
-    box-shadow: 0 1px 3px rgba(47, 62, 51, 0.22);
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--pine) 22%, transparent);
   }
 
   .pin--wedding {
@@ -1189,6 +1454,9 @@ img { display: block; }
     top: 50%;
     width: 34px;
     height: 34px;
+    /* Ronde, pas carree : les coins d'un carre debordaient en diagonale sur
+       le marqueur voisin (toucher la Cochette ouvrait Le Bon Wagon). */
+    border-radius: 50%;
     transform: translate(-50%, -50%);
   }
 
@@ -1284,12 +1552,12 @@ img { display: block; }
     display: block;
     margin: 0;
     padding: 0;
-    border-top: 1px solid rgba(142, 156, 124, 0.45);
+    border-top: 1px solid color-mix(in srgb, var(--sage) 45%, transparent);
   }
 
-  .legend__item {
+  button.legend__item {
     padding: 0.62rem 0;
-    border-bottom: 1px solid rgba(142, 156, 124, 0.3);
+    border-bottom: 1px solid color-mix(in srgb, var(--sage) 30%, transparent);
   }
 
 }
@@ -1360,7 +1628,7 @@ img { display: block; }
   font-size: 0.82rem;
   letter-spacing: 0.2em;
   padding: 0.95rem 2.3rem;
-  box-shadow: 0 2px 10px rgba(208, 112, 138, 0.35);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--cosmos) 35%, transparent);
 }
 
 .button--rsvp .button__arrow {
@@ -1410,11 +1678,11 @@ img { display: block; }
 .rsvp__intro {
   margin: 1.1rem 0 1.8rem;
   font-size: 0.92rem;
-  color: rgba(47, 62, 51, 0.86);
+  color: color-mix(in srgb, var(--pine) 86%, transparent);
 }
 
 .form__set {
-  border-top: 1px solid rgba(142, 156, 124, 0.4);
+  border-top: 1px solid color-mix(in srgb, var(--sage) 40%, transparent);
   padding-top: 1rem;
   margin-bottom: 1.4rem;
 }
@@ -1428,7 +1696,7 @@ img { display: block; }
 
 .form__note {
   font-size: 0.76rem;
-  color: rgba(47, 62, 51, 0.7);
+  color: color-mix(in srgb, var(--pine) 70%, transparent);
   margin: -0.3rem 0 0.8rem;
 }
 
@@ -1445,11 +1713,12 @@ img { display: block; }
   font-size: 0.62rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--sage);
+  color: var(--ink-soft);
   margin-bottom: 0.2rem;
 }
 
-.field__label i { color: var(--cosmos); font-style: normal; }
+/* Sage, plus cosmos : l'asterisque ne se clique pas (regle 4.1). */
+.field__label i { color: var(--sage); font-style: normal; }
 
 /* De vrais rectangles blancs, et non un simple trait souligne : sur un fond
    creme, un champ qui n'a pas de contour ne se lit pas comme un champ, et
@@ -1460,18 +1729,18 @@ img { display: block; }
   font-size: 0.88rem;
   color: var(--pine);
   background: #FFFFFF;
-  border: 1px solid rgba(142, 156, 124, 0.55);
+  border: 1px solid color-mix(in srgb, var(--sage) 55%, transparent);
   border-radius: 2px;
   padding: 0.46rem 0.6rem;
   transition: border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
-.field__input::placeholder { color: rgba(47, 62, 51, 0.32); }
+.field__input::placeholder { color: color-mix(in srgb, var(--pine) 32%, transparent); }
 
 .field__input:focus {
   outline: none;
   border-color: var(--cosmos);
-  box-shadow: 0 0 0 2px rgba(208, 112, 138, 0.18);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cosmos) 18%, transparent);
 }
 
 .field__input:disabled {
@@ -1494,7 +1763,7 @@ img { display: block; }
   letter-spacing: 0.08em;
   color: var(--pine);
   background: transparent;
-  border: 1px solid rgba(142, 156, 124, 0.7);
+  border: 1px solid color-mix(in srgb, var(--sage) 70%, transparent);
   padding: 0.7rem 0.6rem;
   cursor: pointer;
   transition: background 0.14s ease, border-color 0.14s ease;
@@ -1541,14 +1810,14 @@ img { display: block; }
   font-size: 0.6rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sage);
+  color: var(--ink-soft);
   padding-bottom: 0.3rem;
-  border-bottom: 1px solid rgba(142, 156, 124, 0.4);
+  border-bottom: 1px solid color-mix(in srgb, var(--sage) 40%, transparent);
 }
 
 .tbl__row {
   padding: 0.34rem 0;
-  border-bottom: 1px solid rgba(142, 156, 124, 0.22);
+  border-bottom: 1px solid color-mix(in srgb, var(--sage) 22%, transparent);
 }
 
 .tbl__c { text-align: center; }
@@ -1562,10 +1831,10 @@ img { display: block; }
 
 .tbl__age { text-align: center; }
 
-.tbl__dash { color: rgba(142, 156, 124, 0.5); }
+.tbl__dash { color: color-mix(in srgb, var(--sage) 50%, transparent); }
 
 /* Votre ligne : votre nom s'y recopie a mesure que vous le tapez en haut. */
-.tbl__row--you { background: rgba(232, 224, 208, 0.5); }
+.tbl__row--you { background: color-mix(in srgb, var(--linen) 50%, transparent); }
 
 .tbl__you {
   font-size: 0.88rem;
@@ -1573,13 +1842,13 @@ img { display: block; }
   overflow-wrap: anywhere;
 }
 
-.tbl__you.is-empty { color: var(--sage); font-style: italic; }
+.tbl__you.is-empty { color: var(--ink-soft); font-style: italic; }
 
 .tbl__del {
   font-family: inherit;
   font-size: 1.1rem;
   line-height: 1;
-  color: rgba(47, 62, 51, 0.45);
+  color: color-mix(in srgb, var(--pine) 45%, transparent);
   background: none;
   border: none;
   padding: 0.1rem 0.2rem;
@@ -1594,7 +1863,7 @@ img { display: block; }
   letter-spacing: 0.08em;
   color: var(--pine);
   background: none;
-  border: 1px dashed rgba(142, 156, 124, 0.8);
+  border: 1px dashed color-mix(in srgb, var(--sage) 80%, transparent);
   padding: 0.5rem 1rem;
   margin-top: 0.8rem;
   cursor: pointer;
@@ -1609,19 +1878,26 @@ img { display: block; }
 .form__error {
   margin: 0 0 0.9rem;
   padding: 0.6rem 0.9rem;
-  background: rgba(208, 112, 138, 0.14);
+  background: color-mix(in srgb, var(--cosmos) 14%, transparent);
   border-left: 3px solid var(--cosmos);
   font-size: 0.82rem;
 }
 
-.button--send {
-  width: 100%;
-  padding: 0.9rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
+/* --- La reponse, en bas du formulaire : elle ENVOIE (2026-12-12) ---
+   Le bouton « Send our answer » a disparu : Accept et Decline sont le
+   geste final de la page, d'ou des boutons un peu plus hauts. */
+.form__set--answer .choice__btn {
+  padding: 1.05rem 0.8rem;
+  font-size: 0.84rem;
 }
 
-.button--send:disabled { opacity: 0.6; cursor: default; }
+/* Pendant l'envoi : les deux boutons sont bloques ; celui qu'on a touche
+   reste net et affiche « Sending… », l'autre s'efface. */
+.choice__btn:disabled { cursor: default; opacity: 0.35; }
+.choice__btn.is-sending { opacity: 1; }
+
+/* Le message d'erreur du nom, sous les coordonnees. */
+#name-error { margin-top: 0.8rem; }
 
 .done { padding: 1.6rem 0 0.5rem; text-align: center; }
 
@@ -1632,14 +1908,28 @@ img { display: block; }
   margin-bottom: 0.6rem;
 }
 
-.done__text { color: rgba(47, 62, 51, 0.86); margin-bottom: 0.4rem; }
+.done__text { color: color-mix(in srgb, var(--pine) 86%, transparent); margin-bottom: 0.4rem; }
+
+/* « Send another answer » : discret, pour qui s'est trompe de bouton. */
+.done__again {
+  margin-top: 1.4rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.done__again a {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--cosmos);
+  text-underline-offset: 4px;
+}
 
 .done__note {
   margin-top: 1.2rem;
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sage);
+  color: var(--ink-soft);
 }
 
 /* --- Telephone : le tableau reste un tableau, en plus serre --- */
@@ -1686,7 +1976,7 @@ img { display: block; }
     line-height: 1.2;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--sage);
+    color: var(--ink-soft);
   }
 
   /* ... mais A COTE des cases a cocher, qui n'ont pas besoin d'une rangee
