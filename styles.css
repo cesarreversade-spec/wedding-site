@@ -1932,85 +1932,44 @@ button.legend__item:focus-visible {
   color: var(--ink-soft);
 }
 
-/* --- Telephone : le tableau reste un tableau, en plus serre --- */
+/* --- Telephone : UNE LIGNE PAR PERSONNE (Cesar, 2026-12-13) ---
+   Remplace le repli en trois rangees du 2026-12-06 : avec le fond noir,
+   les blocs ne se distinguaient plus et on ne savait plus a qui
+   appartenaient les cases a cocher. Le tableau garde ses huit colonnes,
+   resserrees, et ses titres une seule fois en haut, comme sur ordinateur. */
 
 @media (max-width: 720px) {
 
   .grid4 { grid-template-columns: 1fr 1fr; }
   .choice { grid-template-columns: 1fr; }
 
-  .tbl__head { display: none; }
+  /* Prenom, nom, Child, Age, Veg, Vegan, allergies, croix.
+     Les cases ont juste leur largeur ; le texte se partage le reste. */
+  .tbl { --cols: 1.2fr 1.2fr 24px 30px 24px 24px 1fr 14px; }
 
-  /* Trois rangees par personne, et non un empilement de huit champs :
-     nom / cases a cocher / allergies. Un bloc fait ainsi 120 px de haut
-     au lieu de 340, et garde l'allure d'une ligne de tableau. */
-  .tbl__row {
-    grid-template-columns: 1fr 1fr 54px 20px;
-    gap: 0.25rem 0.4rem;
-    padding: 0.55rem 0.6rem;
-    margin-bottom: 0.5rem;
-    background: var(--linen);
-    border-bottom: none;
-    align-items: end;
-  }
+  .tbl__head,
+  .tbl__row { gap: 0.3rem; }
 
-  /* Rangee 1 : prenom, nom, age, et la croix */
-  .tbl__row > span:nth-child(1) { grid-row: 1; grid-column: 1; }
-  .tbl__row > span:nth-child(2) { grid-row: 1; grid-column: 2; }
-  .tbl__row > span:nth-child(4) { grid-row: 1; grid-column: 3; }
-  .tbl__row > span:nth-child(8) { grid-row: 1; grid-column: 4; }
+  /* Titres de colonnes plus petits, sur une seule ligne chacun. */
+  .tbl__head { font-size: 0.5rem; letter-spacing: 0.04em; align-items: end; }
+  /* Les titres des cases tiennent sur une ligne ; ceux des noms peuvent
+     passer sur deux (FIRST / NAME) sur les tres petits ecrans. */
+  .tbl__head .tbl__c { white-space: nowrap; }
+  /* Un titre plus large que sa case (VEGAN) deborde des deux cotes
+     a egalite, pour rester centre au-dessus de la case. */
+  .tbl__head .tbl__c { justify-self: center; }
 
-  /* Rangee 2 : les trois cases, cote a cote */
-  .tbl__row > span:nth-child(3) { grid-row: 2; grid-column: 1; }
-  .tbl__row > span:nth-child(5) { grid-row: 2; grid-column: 2; }
-  .tbl__row > span:nth-child(6) { grid-row: 2; grid-column: 3 / -1; }
+  .tbl__row { padding: 0.4rem 0; }
 
-  /* Rangee 3 : les allergies, sur toute la largeur */
-  .tbl__row > span:nth-child(7) { grid-row: 3; grid-column: 1 / -1; }
+  .tbl__row .field__input { padding: 0.32rem 0.3rem; font-size: 0.8rem; }
+  .tbl__age { padding-inline: 0.1rem; }
+  .tbl__row input[type="checkbox"] { width: 1.05rem; height: 1.05rem; margin: 0; }
 
-  /* Un libelle minuscule au-dessus des champs de saisie. */
-  .tbl__row > span[data-th]::before {
-    content: attr(data-th);
-    display: block;
-    font-size: 0.54rem;
-    line-height: 1.2;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
+  /* L'exemple « gluten, nuts… » ne tient pas dans la case : coupe en
+     « gluten, n », il faisait negligé. Le titre ALLERGIES suffit. */
+  .tbl__row .field__input::placeholder { color: transparent; }
 
-  /* ... mais A COTE des cases a cocher, qui n'ont pas besoin d'une rangee
-     a elles : la case et son mot tiennent sur 22 px de haut. */
-  .tbl__row > span[data-th="Child"],
-  .tbl__row > span[data-th="Veg"],
-  .tbl__row > span[data-th="Vegan"] {
-    display: flex;
-    flex-direction: row-reverse;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.3rem;
-    text-align: left;
-    padding-bottom: 0.15rem;
-  }
-
-  .tbl__row > span[data-th="Child"]::before,
-  .tbl__row > span[data-th="Veg"]::before,
-  .tbl__row > span[data-th="Vegan"]::before { margin: 0; }
-
-  .tbl__row .field__input { padding: 0.3rem 0.4rem; font-size: 0.82rem; }
-  .tbl__age { padding-inline: 0.2rem; }
-
-  .tbl__del { position: static; font-size: 1rem; padding: 0; }
-
-  /* Votre ligne : le nom s'affiche en texte, pas en champ. */
-  .tbl__row--you { grid-template-columns: 1fr 1fr 54px 20px; }
-  .tbl__you { padding-left: 0; font-size: 0.82rem; }
-  .tbl__dash { display: none; }
-  .tbl__row--you > span:nth-child(2) { grid-row: 1; grid-column: 2 / -1; }
-  .tbl__row--you > span:nth-child(3),
-  .tbl__row--you > span:nth-child(4) { display: none; }
-  .tbl__row--you > span:nth-child(5) { grid-row: 2; grid-column: 1; }
-  .tbl__row--you > span:nth-child(6) { grid-row: 2; grid-column: 2; }
-  .tbl__row--you > span:nth-child(7) { grid-row: 3; grid-column: 1 / -1; }
+  .tbl__you { padding-left: 0; font-size: 0.8rem; }
+  .tbl__del { padding: 0; font-size: 1rem; }
 
 }
