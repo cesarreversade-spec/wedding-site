@@ -66,7 +66,7 @@ Les cinq variables gardent leurs NOMS historiques :
 | `--sage`     | `#B89A52` | Filets, separateurs, pictogrammes : or. |
 | `--pine`     | `#141414` | Titres et texte courant ; texte pose sur les boutons or. |
 | `--cosmos`   | `#BE9433` | **Ce qui se clique** : aplats or des boutons (texte noir dessus), soulignement des liens, lien actif du menu. |
-| `--ink-soft` | `#86682A` | **L'or des ecritures** : sur-titres, etiquettes du formulaire, « & » et date limite du hero, « Watch closely… », mention OpenStreetMap. |
+| `--ink-soft` | `#86682A` | **L'or des ecritures** : sur-titres, etiquettes du formulaire, « & » et phrase de la date limite du hero (la date elle-meme en noir 600), « Watch closely… », mention OpenStreetMap. |
 
 **Pourquoi deux ors.** L'or des boutons `#BE9433` ne fait que **2,6:1** de contraste en texte sur
 le creme : illisible. L'or des ecritures `#86682A`, plus fonce, fait **4,75:1** (seuil 4,5).
@@ -79,10 +79,11 @@ en petites capitales ou en italique.
 Le texte des boutons or est en `#141414`, jamais en creme (illisible).
 
 Les **cadres des questions 2 a 4 du Quiz restent noirs** (`--pine`), texte creme : ce sont des
-caches a reveler, comme dans la version d'origine. Seuls elements noirs du site, a confirmer.
+caches a reveler, comme dans la version d'origine. Seuls elements noirs du site, **confirmes
+par Cesar le 2026-12-19**.
 
 Exceptions assumees : boutons **Accept (vert) / Decline (rouge)** du RSVP (2026-12-06), et
-**familles de marqueurs de la carte** (inchangees, a rediscuter : voir section 10).
+**familles de marqueurs de la carte** (couleurs **conservees** par Cesar le 2026-12-19).
 
 Palettes precedentes, en commentaire en tete de `styles.css` :
 - **Origine (2026-09)** : chalk `#F7F2E6`, linen `#E8E0D0`, sage `#8E9C7C`, pine `#2F3E33`,
@@ -101,7 +102,8 @@ Google Fonts, gratuites :
 - **Cormorant Garamond** — graisses 300 et 400, plus les italiques. Titres, prenoms, chiffres.
 - **Jost** — graisses 300 et 400. Texte courant, navigation, formulaires.
   **Graisse 600 ajoutee le 2026-12-12, reservee a la MISE EN EVIDENCE** : le lieu ouvert
-  dans la liste de la carte, les boutons Accept / Decline. Pas de 600 dans le texte courant.
+  dans la liste de la carte, les boutons Accept / Decline, le lien actif du menu, la date
+  limite du hero (« 30 April 2027 »). Pas de 600 dans le texte courant.
 
 Pas de police script ou manuscrite. Les touches "ecrites a la main" se font avec
 **l'italique de Cormorant Garamond**.
@@ -734,10 +736,6 @@ est prevu pour cela.
 - Contenu reel de Schedule : l'horaire detaille reste a fournir
 
 ### A faire
-- **Cadres noirs du Quiz (questions 2 a 4)** : seuls fonds noirs restants. A confirmer par Cesar.
-- **Familles de marqueurs de la carte** (rose, ocre, bleu du lac, vert d'alpage, brun, gris-bleu) :
-  elles jurent avec creme / encre / or. Solution prevue : pastilles creme a symbole noir,
-  distinguees par le seul pictogramme. **A discuter avec Cesar, rien decide.**
 - **Passer le depot GitHub en prive** (Settings > Danger Zone > Change visibility). Conseille
   le 2026-12-06, pas encore fait. Tant qu'il est public, `CLAUDE.md` et son historique sont
   lisibles sur github.com. Effet : le lien GitHub Pages cesse de marcher (sans gravite, non partage).
@@ -906,6 +904,10 @@ est prevu pour cela.
 | 2026-12-19 | **Nouvelle ouverture : le ciel de coeurs et de notes**, remplace les deux volets. Section 5.1 reecrite | Validee par Cesar sur `maquette-animation.html`, qui reste la reference. Le chargement differe de la maquette (figures immediates, verification en parallele) : 12,5 s -> 3,2 s en 4G lente avant les premieres figures. |
 | 2026-12-19 | **Ouverture : photos 164 -> 210 px, traversee 11 -> 13 s, photos ecartees a l'angle d'or** | Cesar : « plus grandes », « un petit peu plus lent, pas beaucoup », « mieux ecartees pour ne pas qu'elles se superposent ». Reporte aussi dans la maquette. |
 | 2026-12-19 | **Quiz : question *spicy* ajoutee (en 4), question *For once…* retiree** ; le quiz garde cinq questions | Demandes de Cesar (« pas drole »). *Spicy* placee avant la video de danse pour que les deux videos encadrent le quiz. Photo verticale allegee en place (1,8 Mo -> 330 Ko), cadree au milieu du visage. |
+| 2026-12-19 | **Formulation « Who likes to dance with the Chinese? » confirmee** | Cesar l'a preferee a « Who joined the dancers in China? », proposee comme plus neutre. Ne plus reposer la question. |
+| 2026-12-19 | **Cadres noirs des questions 2 a 4 du Quiz CONSERVES** | Confirme par Cesar : ce sont des caches a reveler. Seuls fonds noirs du site, assumes. |
+| 2026-12-19 | **Couleurs des familles de marqueurs de la carte CONSERVEES** | Cesar : « c'est bien comme ca ». La piste des pastilles creme a symbole noir est ecartee, ne pas la reproposer. |
+| 2026-12-19 | **Date limite du hero renforcee** : 10 -> 12 px, trait normal (400), « 30 April 2027 » en **noir Jost 600**, halo creme serre colle aux lettres en plus du halo commun. `?v=30` | Cesar : « on ne le voit plus bien avec l'animation ». Mesure : une photo passait derriere 12 a 13 images sur 16. A 10 px, or clair et trait fin, le halo large ne suffisait plus. La phrase reste en or, la date passe en noir : noir et or, et c'est la date qu'on doit retenir. |
 
 ---
 

@@ -356,12 +356,24 @@ img { display: block; }
 .hero__btn:hover { filter: brightness(1.06); }
 .hero__btn:focus-visible { outline: 2px solid var(--pine); outline-offset: 4px; }
 
+/* Date limite, renforcee le 2026-12-19 : a 10 px, or clair et trait fin,
+   elle disparaissait des qu'une photo passait derriere (12 images sur 16).
+   Plus grande, trait normal, la DATE en noir gras (c'est elle qu'on retient),
+   et un halo SERRE colle aux lettres, en plus du halo large commun. */
 .hero__deadline {
-  font-size: 0.64rem;
+  font-size: 0.76rem;
+  font-weight: 400;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--ink-soft);
-  margin: 1rem 0 0;
+  margin: 1.1rem 0 0;
+  text-shadow: 0 0 2px var(--chalk), 0 0 4px var(--chalk), 0 0 7px var(--chalk),
+               0 0 14px var(--chalk), 0 0 26px var(--chalk),
+               0 0 40px color-mix(in srgb, var(--chalk) 85%, transparent);
+}
+.hero__deadline strong {
+  font-weight: 600;                /* Jost 600 : mise en evidence (regle 4.2) */
+  color: var(--pine);
 }
 
 /* MOUVEMENT REDUIT : la scene se FIGE. Une avancee continue donne
