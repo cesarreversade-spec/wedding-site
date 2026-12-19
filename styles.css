@@ -2,32 +2,37 @@
    1. LA PALETTE ET LES REGLAGES GENERAUX
    ========================================================= */
 
-/* PALETTE D'ORIGINE (gelee en section 4.1 de CLAUDE.md), mise de cote le
-   2026-12-12 pour l'ESSAI « Gold on Black » ci-dessous.
-   POUR REVENIR EN ARRIERE : recopier ces cinq lignes a la place des cinq
-   valeurs de l'essai, et supprimer le bloc « hero » de l'essai (section 4).
+/* PALETTES PRECEDENTES, gardees pour memoire :
 
-  --chalk:  #F7F2E6;   fond general, creme rechauffe
-  --linen:  #E8E0D0;   fond des sections alternees
-  --sage:   #8E9C7C;   filets, details discrets
-  --pine:   #2F3E33;   titres et texte courant
-  --cosmos: #D0708A;   uniquement ce qui se clique
+   ORIGINE (2026-09) :
+  --chalk:  #F7F2E6;   --linen: #E8E0D0;   --sage: #8E9C7C;
+  --pine:   #2F3E33;   --cosmos: #D0708A (rose, uniquement ce qui se clique)
+
+   ESSAI « Gold on Black » (2026-12-12) : tout le site sur fond noir #141414,
+   texte creme #F8F4EC, filets #8A7338, actions #CBA85C, textes secondaires #C9B98F.
+
+   « Banded » (2026-12-19, quelques heures) : bandes creme (hero, Explore) et
+   noires (Quiz, Info, navigation). Ecartee par Cesar : il n'aime pas l'alternance.
 */
 
 :root {
-  /* Palette « Gold on Black » — ESSAI du 2026-12-12, NON VALIDE.
-     Brooke n'a pas encore tranche. */
-  --chalk:  #F8F4EC;   /* fond general */
-  --linen:  #EDE7DB;   /* sections alternees */
-  --sage:   #C6B486;   /* filets et separateurs — or attenue */
-  --pine:   #141414;   /* titres, texte courant, texte sur bouton or */
-  --cosmos: #B08D3F;   /* ce qui se clique, sur fond creme */
+  /* Palette « Noir et or sur creme », choix de Cesar du 2026-12-19.
+     TOUT le fond est creme, barre de navigation comprise : plus aucun fond
+     noir. Les ecritures sont en NOIR et en OR. */
+  --chalk:  #F8F4EC;   /* le fond, partout */
+  --linen:  #F8F4EC;   /* sections alternees : le MEME creme. Pas de second ton :
+                          deux fonds presque pareils se lisent comme une erreur
+                          (lecon des deux noirs, 2026-12-12). */
+  --sage:   #B89A52;   /* filets et separateurs : or */
+  --pine:   #141414;   /* titres, texte courant, texte pose sur l'or */
+  --cosmos: #BE9433;   /* ce qui se clique : aplat or, texte noir dessus */
 
-  /* Texte secondaire (sur-titres, etiquettes, indices). ESSAI 2026-12-12 :
-     il etait en --sage, devenu or pale = 1,9:1 de contraste, illisible.
-     62 % de --pine passe le seuil de 4,5:1 sur chalk ET sur linen
-     (60 % donnait 4,49 sur linen). Valide par Cesar pendant l'essai. */
-  --ink-soft: color-mix(in srgb, var(--pine) 62%, transparent);
+  /* L'OR DES ECRITURES (sur-titres, etiquettes, « & », date limite...).
+     Demande de Cesar : « l'ecriture en noir et en or ». L'or des boutons
+     (#BE9433) ne fait que 2,6:1 de contraste en texte sur le creme :
+     illisible. Celui-ci, plus fonce, fait 4,75:1 (seuil 4,5). Le nom
+     --ink-soft est garde : tous les textes secondaires le lisent deja. */
+  --ink-soft: #86682A;
 
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Jost', system-ui, sans-serif;
@@ -67,9 +72,8 @@ img { display: block; }
 
 /* =========================================================
    3. LA BARRE DE NAVIGATION
-   Desormais toujours creme, puisqu'elle passe au-dessus
-   du volet clair. Seule la fine ligne du bas apparait
-   quand on commence a defiler.
+   Creme, comme tout le site. Seule la fine ligne du bas
+   apparait quand on commence a defiler.
    ========================================================= */
 
 .nav {
@@ -109,8 +113,8 @@ img { display: block; }
 .nav__link:hover { opacity: 1; }
 
 /* Le lien de la section visible (pose par script.js). En --cosmos : c'est
-   un lien, la regle 4.1 l'autorise. Le fin soulignement double la couleur,
-   car l'or (#B08D3F) se distingue moins du noir que l'ancien rose. */
+   un lien, la regle 4.1 l'autorise. L'or (#BE9433) est clair sur le creme :
+   le gras et le fin soulignement doublent la couleur. */
 .nav__link[aria-current="location"] {
   color: var(--cosmos);
   opacity: 1;
@@ -121,223 +125,273 @@ img { display: block; }
 
 
 /* =========================================================
-   4. L'OUVERTURE EN DEUX VOLETS
-   Une grille de deux colonnes egales : la photo a gauche,
-   le texte a droite. Sur petit ecran, la grille bascule
-   en une seule colonne (voir section 7).
+   4. L'OUVERTURE — validee par Cesar le 2026-12-19
+   Transposee de maquette-animation.html (la REFERENCE : on y
+   experimente avant de toucher au site).
+
+   Principe : on avance sans fin dans le creme du site. Au loin,
+   une poussiere de coeurs et de notes en or et en noir ; en
+   approchant, certaines se revelent etre nos photos et nos videos.
+   Reglages retenus : vitesse 13 s (11 s dans la maquette d'origine), halo creme allume,
+   champ qui suit le pointeur et le doigt.
+
+   TOUT est anime en CSS, rien en JavaScript image par image :
+   pres de quatre-vingts objets recalcules soixante fois par
+   seconde feraient chauffer le telephone. Le processeur
+   graphique fait le travail. Ne PAS passer a une boucle JS.
    ========================================================= */
 
-.hero {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 100vh;
-  min-height: 100svh;
-}
-
-.hero__photo {
+/* LA SCENE. Pleine largeur, SANS BORDURE, fondue au creme en bas :
+   aucune couture entre l'ouverture et la section suivante. */
+.sky {
+  --speed: 13s;          /* duree d'une traversee complete (BASE dans script.js).
+                            11 s dans la maquette ; 13 s le 2026-12-19 : « un petit peu plus lent » */
   position: relative;
-  background: var(--linen);   /* couleur visible pendant le chargement */
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 460px;
+  overflow: hidden;
+  background: var(--chalk);
+  /* La perspective transforme un deplacement en profondeur en
+     mouvement d'approche. C'est elle qui fait tout. */
+  perspective: 640px;
+  perspective-origin: 50% 50%;
+  transition: perspective-origin 0.08s linear;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 88%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0, #000 88%, transparent 100%);
 }
 
-.hero__photo img {
+.sky__field {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Un objet : un CARRE de 210 px qui vient du fond vers le lecteur.
+   (164 px dans la maquette ; agrandi le 2026-12-19 a la demande de Cesar.
+   Les figures gardent leur taille : seules les photos grandissent.) */
+.sky__obj {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 210px;
+  height: 210px;
+  margin: -105px 0 0 -105px;
+  animation: sky-approach var(--speed) linear infinite;
+  will-change: transform;
+}
+@keyframes sky-approach {
+  from { transform: translate3d(var(--x), var(--y), -2900px); }
+  to   { transform: translate3d(var(--x), var(--y), 600px); }
+}
+
+/* Les figures (coeurs, notes). Sur fond clair, une lueur ne se voit
+   pas : il faut des formes PLEINES et nettes, dessinees en SVG. */
+.sky__mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  animation: sky-markfade var(--speed) linear infinite;
+}
+.sky__mark svg { display: block; width: 100%; height: 100%; }
+
+/* Figure qui cache une photo : elle s'efface quand la photo se revele,
+   assez tard pour qu'on ait vu ce qu'elle etait. */
+@keyframes sky-markfade {
+  0% { opacity: 0; } 14% { opacity: 0.9; }
+  50% { opacity: 0.9; } 64% { opacity: 0; } 100% { opacity: 0; }
+}
+/* Figure libre : elle passe grande et nette a cote du lecteur. C'est la
+   seule facon de voir que ce sont des coeurs et des notes. */
+.sky__obj--free .sky__mark { animation: sky-freefade var(--speed) linear infinite; }
+@keyframes sky-freefade {
+  0% { opacity: 0; } 12% { opacity: 0.75; }
+  86% { opacity: 0.75; } 100% { opacity: 0; }
+}
+
+/* La photo ou la video. Tout le principe est dans le filtre : loin, elle
+   est presque de la couleur du papier (delavee, eclaircie, a peine
+   contrastee) et ne prend sa force qu'en arrivant.
+   AUCUN CADRE, AUCUNE BORDURE : c'est la valeur qui la detache. Un filet
+   serait exactement la couture qu'on cherche a eviter. */
+.sky__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  animation: sky-mediafade var(--speed) linear infinite;
+}
+@keyframes sky-mediafade {
+  0%   { opacity: 0;    filter: saturate(0.12) brightness(1.5) contrast(0.42); }
+  40%  { opacity: 0.30; filter: saturate(0.14) brightness(1.46) contrast(0.46); }
+  62%  { opacity: 0.80; filter: saturate(0.55) brightness(1.16) contrast(0.78); }
+  76%  { opacity: 1;    filter: none; }
+  90%  { opacity: 1;    filter: none; }
+  100% { opacity: 0;    filter: none; }
+}
+.sky__media img,
+.sky__media video {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;          /* remplit le cadre sans se deformer */
-  object-position: center 35%; /* privilegie le haut : les visages */
+  object-fit: cover;
 }
 
-.hero__panel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--chalk);
-  padding: calc(var(--nav-height) + 1.4rem) 2rem 2.2rem;
-
-  /* Declare ce panneau comme "conteneur de reference" : les tailles en `cqi`
-     ci-dessous se calculent sur SA largeur, pas sur celle de la fenetre.
-     Indispensable ici, car sur grand ecran le panneau ne fait que la moitie
-     de l'ecran : une taille en `vw` donnait un texte trop grand pour son cadre. */
-  container-type: inline-size;
+/* PREMIER HALO : le voile creme. Il garde le centre calme et laisse
+   les photos vivre sur les bords. */
+.sky__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(ellipse 58% 42% at 50% 50%,
+    color-mix(in srgb, var(--chalk) 92%, transparent) 0%,
+    color-mix(in srgb, var(--chalk) 72%, transparent) 42%,
+    color-mix(in srgb, var(--chalk) 0%, transparent) 78%);
 }
 
-.hero__content {
-  max-width: 30rem;   /* etait 400px : trop etroit pour "Cesar & Brooke" en une ligne */
-  text-align: center;
+.sky__content {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(var(--nav-height) + 1rem) 1.5rem 1.5rem;
+  pointer-events: none;
+  will-change: transform;
+}
+.sky__content > * { pointer-events: auto; }
+
+/* SECOND HALO : creme AUTOUR DES LETTRES. Il se cumule avec le voile :
+   l'un sans l'autre, il reste des moments ou les prenoms deviennent
+   illisibles quand une photo nette passe juste derriere. Garder les deux. */
+.hero__eyebrow,
+.hero__names,
+.hero__date,
+.hero__place,
+.hero__deadline {
+  text-shadow: 0 0 14px var(--chalk), 0 0 26px var(--chalk),
+               0 0 40px color-mix(in srgb, var(--chalk) 85%, transparent);
 }
 
 .hero__eyebrow {
-  font-size: 0.86rem;         /* etait 0.72rem : trop discret au-dessus des prenoms */
-  letter-spacing: 0.3em;      /* legerement resserre : l'espacement d'origine etait calibre
-                                 pour un texte plus petit et devenait lache une fois agrandi */
+  font-size: 0.86rem;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: var(--sage);
+  color: var(--ink-soft);          /* l'or des ecritures */
+  margin: 0 0 0.9rem;
 }
 
+/* « Brooke & Cesar » tient sur UNE ligne (regle du 2026-09-17). */
 .hero__names {
   font-family: var(--font-display);
   font-weight: 300;
-  line-height: 1.08;
-  margin-top: 1rem;
-
-  /* Les deux prenoms tiennent sur une seule ligne, quelle que soit la largeur. */
+  font-size: clamp(2.2rem, 8vw, 4.2rem);
+  line-height: 1;
+  margin: 0;
   white-space: nowrap;
-
-  /* Premiere ligne : repli pour les navigateurs anciens qui ignorent `cqi`.
-     Seconde ligne : la vraie regle, calee sur la largeur du panneau.
-     12.5cqi laisse une marge de securite de chaque cote, y compris sur un
-     telephone etroit de 320 px. */
-  font-size: clamp(1.9rem, 5.2vw, 4.1rem);
-  font-size: clamp(1.9rem, 12cqi, 4.1rem);
 }
 
-/* L'esperluette. Le caractere est le bon (`&amp;` en HTML produit bien "&").
-   C'est l'ITALIQUE de Cormorant Garamond qui posait probleme : elle dessine une
-   esperluette calligraphique tres ornee, souvent prise pour un autre signe.
-   En romain, on retrouve un "&" classique et immediatement lisible. */
+/* L'esperluette en romain, pas en italique (2026-09-17) : l'italique de
+   Cormorant dessine un « & » calligraphique qu'on ne reconnait pas. */
 .hero__amp {
   font-style: normal;
-  color: var(--sage);
-  font-size: 0.82em;   /* l'esperluette romaine est plus large que les lettres :
-                          on la reduit un peu pour qu'elle ne domine pas les prenoms */
-  padding: 0 0.04em;
+  color: var(--ink-soft);
 }
 
 .hero__rule {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin: 1.1rem 0;      /* resserre : le bouton RSVP doit rester visible */
+  gap: 0.6rem;
+  width: 10rem;
+  margin: 1.2rem 0 1.1rem;
 }
-
-.hero__rule span {
-  width: 48px;
+.hero__rule::before,
+.hero__rule::after {
+  content: "";
+  flex: 1;
   height: 1px;
   background: var(--sage);
-  opacity: 0.55;
 }
-
-.hero__rule i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--sage);   /* decoratif : jamais cosmos (regle 4.1) */
-}
-
-/* Une seule ligne, un seul traitement : petites capitales espacees, avec un
-   point mediane en sage pour separer le jour de l'heure. */
-.hero__date {
-  font-size: 0.85rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-}
-
 .hero__dot {
-  color: var(--sage);
-  margin: 0 0.5em;
-  letter-spacing: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sage);
+}
+
+.hero__date {
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin: 0 0 0.4rem;
 }
 
 .hero__place {
-  font-size: 0.88rem;
-  letter-spacing: 0.06em;
-  color: color-mix(in srgb, var(--pine) 68%, transparent);
-  margin-top: 0.35rem;
+  font-size: 0.92rem;
+  margin: 0 0 1.8rem;
+  opacity: 0.86;
+}
+
+/* Le bouton RSVP : la seule action attendue de l'invite sur la page. */
+.hero__btn {
+  display: inline-block;
+  background: var(--cosmos);
+  color: var(--pine);
+  padding: 0.75rem 2.3rem;
+  text-decoration: none;
+  font-size: 0.76rem;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  transition: filter 0.2s ease;
+}
+.hero__btn:hover { filter: brightness(1.06); }
+.hero__btn:focus-visible { outline: 2px solid var(--pine); outline-offset: 4px; }
+
+.hero__deadline {
+  font-size: 0.64rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 1rem 0 0;
+}
+
+/* MOUVEMENT REDUIT : la scene se FIGE. Une avancee continue donne
+   reellement la nausee a certaines personnes. Non negociable. */
+@media (prefers-reduced-motion: reduce) {
+  .sky__obj { animation: none; transform: translate3d(var(--x), var(--y), -1100px); }
+  .sky__mark,
+  .sky__media { animation: none; }
+  .sky__mark { opacity: 0.75; }
+  .sky__media { opacity: 0; }
 }
 
 
-/* ---------------------------------------------------------
-   ESSAI « Gold on Black » (2026-12-12, NON VALIDE) :
-   le panneau de droite de l'ouverture passe sur fond noir.
-   Sous-palette LOCALE, valable sur ce panneau seulement.
-   Pour annuler l'essai : supprimer ce bloc en entier.
-   Deux ors, c'est voulu : #B08D3F (--cosmos) sur creme,
-   #CBA85C ici sur noir. Un or unique parait terne sur l'un
-   ou criard sur l'autre.
-   La barre de navigation reste creme : la bande claire au-
-   dessus du noir est l'effet recherche.
-   --------------------------------------------------------- */
-.hero__panel {
-  --hero-bg:          #141414;   /* fond du panneau */
-  --hero-ink:         #F8F4EC;   /* prenoms, date */
-  --hero-soft:        #C9B98F;   /* lieu, date limite, esperluette */
-  --hero-line:        #8A7338;   /* le filet sous les prenoms */
-  --hero-action:      #CBA85C;   /* bouton RSVP : or plus clair, car sur noir */
-  --hero-action-text: #141414;   /* texte du bouton */
+/* =========================================================
+   REGLAGES GARDES DES ESSAIS PRECEDENTS (independants des couleurs)
+   ========================================================= */
 
-  background: var(--hero-bg);
-  color: var(--hero-ink);
-}
-
-.hero__panel .hero__eyebrow,
-.hero__panel .hero__amp,
-.hero__panel .hero__dot,
-.hero__panel .hero__place,
-.hero__panel .hero__deadline { color: var(--hero-soft); }
-
-.hero__panel .hero__rule span { background: var(--hero-line); opacity: 1; }
-.hero__panel .hero__rule i    { background: var(--hero-line); }
-
-.hero__panel .button--rsvp {
-  background: var(--hero-action);
-  color: var(--hero-action-text);
-  box-shadow: 0 2px 14px color-mix(in srgb, var(--hero-action) 22%, transparent);
-}
-/* --- fin de l'essai (ouverture) --- */
-
-
-/* ---------------------------------------------------------
-   ESSAI « Gold on Black », suite (2026-12-12, NON VALIDE) :
-   TOUT LE SITE passe sur fond noir, ecritures blanc et or.
-   Demande de Cesar : « tout mettre en noir », les elements
-   clairs (carte, vignettes, cadres du quiz) en creme, avec un
-   halo flou pour qu'ils se fondent dans le noir.
-   Principe : les variables de la palette sont INVERSEES sur
-   <body>. Tout le site suit. Quelques ilots restent clairs
-   (barre de navigation) ou gardent un texte noir (sur or, sur
-   creme) : ils sont listes ci-dessous.
-   POUR ANNULER : supprimer ce bloc en entier.
-   --------------------------------------------------------- */
-body {
-  --chalk:    #141414;   /* le « fond » devient noir */
-  --linen:    #141414;   /* MEME noir que le fond : un second noir, a peine different,
-                            se lisait comme une erreur (Cesar, 2026-12-12). */
-  --pine:     #F8F4EC;   /* le « texte » devient creme */
-  --sage:     #8A7338;   /* filets : l'or sombre du filet de l'ouverture */
-  --cosmos:   #CBA85C;   /* actions : l'or clair, fait pour le noir */
-  /* Redefinie ici : declaree dans :root, elle garderait le noir de :root. */
-  --ink-soft: #C9B98F;   /* sur-titres, textes secondaires : l'or doux */
-
-  --on-light: #141414;   /* le texte pose sur l'or ou sur le creme */
-  --cream:    #F8F4EC;   /* les « carres » clairs */
-  /* Le halo : un liseré a peine visible, puis un flou creme qui s'efface
-     dans le noir. Il remplace l'arete franche d'un carre clair sur noir.
-     Pas de coins arrondis : regle 5.2.3 (bords nets sur les images). */
-  --glow: 0 0 0 1px color-mix(in srgb, var(--cream) 14%, transparent),
-          0 0 18px 2px color-mix(in srgb, var(--cream) 16%, transparent),
-          0 0 56px 14px color-mix(in srgb, var(--cream) 9%, transparent);
-}
-
-/* La barre de navigation passe AUSSI en noir (Cesar, 2026-12-12) : sur un
-   site tout noir, la bande creme prevue par la consigne de l'essai etait le
-   seul grand aplat clair et tirait l'oeil en permanence.
-   Liens en creme, graisse normale ; le lien de la section visible en OR et
-   en GRAS (Jost 600). Pour revenir a la bande creme, remettre :
-   .nav { --chalk: #F8F4EC; --pine: #141414; --cosmos: #B08D3F; } */
-body .nav__link[aria-current="location"] { font-weight: 600; }
+/* Le lien de la section visible est en GRAS (Jost 600). */
+.nav__link[aria-current="location"] { font-weight: 600; }
 
 /* Le gras est plus large : sans precaution, chaque changement de section
    decalerait les autres liens de quelques pixels. Chaque lien reserve donc
    la largeur de sa version grasse, grace a une copie invisible de son nom
    (attribut data-label dans index.html). */
-body .nav__link[data-label] {
+.nav__link[data-label] {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
 }
-body .nav__link[data-label]::after {
+.nav__link[data-label]::after {
   content: attr(data-label);
   font-weight: 600;
   height: 0;
@@ -346,60 +400,15 @@ body .nav__link[data-label]::after {
   pointer-events: none;
 }
 
-/* Texte noir sur tout ce qui est OR : le creme y serait illisible. */
-body .button,
-body .map__cta,
-body .quiz__play,
-body .quiz__answer { color: var(--on-light); }
-
-/* Les cadres du quiz : --pine les peignait en noir, ils deviennent creme
-   avec leur texte en noir, et recoivent le halo. */
-body .quiz__stage,
-body .quiz__card { color: var(--on-light); }
-body .quiz__frame,
-body .quiz__stage,
-body .quiz__card { box-shadow: var(--glow); }
-
-/* La carte et les vignettes d'Info : le halo adoucit le bord. */
-body .atlas__map,
-body .infoitem__figure { box-shadow: var(--glow); }
-body .atlas__map { border-color: transparent; }
-
-/* Les pictogrammes des marqueurs restent NOIRS : ils sont poses sur des
-   pastilles claires (ocre, bleu du lac...). */
-body .pin,
-body .legend__dot { color: var(--on-light); }
-body .pin { border-color: var(--cream); }
-body .pin[aria-expanded="true"] { border-color: var(--on-light); }
-body .legend__dot { border-color: transparent; }
-
-/* Les ombres sont calculees depuis --pine : devenu creme, il ferait un
-   halo clair sous les bulles. On les remet en noir. */
-body .tip { box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55); }
-
-/* Les champs du formulaire : rectangles creme, texte noir. */
-body .field__input {
-  background: var(--cream);
-  color: var(--on-light);
-}
-body .field__input::placeholder { color: color-mix(in srgb, var(--on-light) 40%, transparent); }
-body .field__input:disabled { background: color-mix(in srgb, var(--cream) 35%, transparent); }
-
-/* Accept / Decline : couleurs INCHANGEES (consigne). Une fois coche, le
-   texte reste creme comme avant, au lieu de devenir noir. */
-body .choice__btn[aria-checked="true"] { color: var(--cream); }
-
-/* Sur le noir, le vert et le rouge se voyaient moins (Cesar, 2026-12-12).
-   Couleurs INCHANGEES ; on epaissit le trait : texte en gras (Jost 600,
-   chargee aussi dans rsvp.html), contour de 2 px en couleur pleine. */
-body .choice__btn--yes,
-body .choice__btn--no {
+/* Accept / Decline : couleurs INCHANGEES (2026-12-06). Texte en gras et
+   contour de 2 px, demandes par Cesar le 2026-12-12 et gardes. */
+.choice__btn--yes,
+.choice__btn--no {
   font-weight: 600;
   border-width: 2px;
   border-color: var(--ton);
 }
-body .choice__btn svg path { stroke-width: 2.6; }
-/* --- fin de l'essai (tout le site) --- */
+.choice__btn svg path { stroke-width: 2.6; }
 
 
 /* =========================================================
@@ -733,6 +742,9 @@ body .choice__btn svg path { stroke-width: 2.6; }
   font-size: 1.05rem;
   color: var(--ink-soft);
   transition: opacity 0.4s ease;
+  /* Le texte est pose PAR-DESSUS la reponse A. Une fois efface, il restait
+     la et captait le doigt : toucher le haut de A ne faisait rien. */
+  pointer-events: none;
 }
 
 /* Les reponses sont la, mais invisibles, jusqu'a l'arret de la video :
@@ -922,6 +934,10 @@ body .choice__btn svg path { stroke-width: 2.6; }
 
 .quiz.is-revealed .quiz__card { opacity: 0; visibility: hidden; }
 .quiz.is-revealed .quiz__reveal { opacity: 1; transform: none; }
+
+/* Question 5 : photo VERTICALE dans le cadre 16/9. On garde la bande du
+   milieu (front perle de sueur, yeux, bouche), pas le haut de l'image. */
+.quiz__reveal--spicy { object-position: center 55%; }
 .quiz.is-revealed .quiz__bubble { opacity: 1; transform: none; }
 
 /* L'annotation dessinee de la question 4 (bulle + fleche, en SVG).
@@ -1406,25 +1422,11 @@ button.legend__item:focus-visible {
 
 /* =========================================================
    8. ADAPTATION MOBILE
-   En dessous de 860 pixels de large, les deux volets
-   s'empilent : la photo en haut, le texte en dessous.
-   Les grilles de contenu passent toutes en une colonne.
+   En dessous de 860 pixels de large, les grilles de contenu
+   passent toutes en une colonne.
    ========================================================= */
 
 @media (max-width: 860px) {
-
-  .hero {
-    grid-template-columns: 1fr;
-    grid-template-rows: 42svh auto;
-  }
-
-  .hero__panel {
-    padding: 2rem 1.5rem 2.4rem;
-  }
-
-  .hero__photo img {
-    object-position: center 28%;
-  }
 
   /* LES MARQUEURS RETRECISSENT BEAUCOUP sur telephone. A 2,1 rem ils faisaient
      34 px sur une carte haute de 165 px : ils couvraient le lac, se chevauchaient,
@@ -1497,8 +1499,6 @@ button.legend__item:focus-visible {
   .tip { width: min(15rem, 76vw); padding: 0.7rem 0.85rem 0.8rem; }
   .tip__title { font-size: 1.05rem; }
 
-  .hero__time { font-size: 1.05rem; }
-
   /* Vignette reduite : a 7 rem elle mangeait la moitie d'un ecran de telephone. */
   .infoitem {
     grid-template-columns: 5rem 1fr;
@@ -1507,8 +1507,6 @@ button.legend__item:focus-visible {
   }
 
   .infoitem__title { font-size: 1.25rem; }
-
-  .hero__rule span { width: 40px; }
 
 }
 
@@ -1617,35 +1615,7 @@ button.legend__item:focus-visible {
 }
 
 
-/* =========================================================
-   12. LE BOUTON RSVP DE L'ACCUEIL
-   ========================================================= */
-
-/* Il doit se voir de loin : c'est la seule action attendue de l'invite sur
-   toute la page. Plus grand que le bouton ordinaire, une fleche qui annonce
-   qu'on change de page, et une ligne de rappel dessous. */
-.button--rsvp {
-  font-size: 0.82rem;
-  letter-spacing: 0.2em;
-  padding: 0.95rem 2.3rem;
-  box-shadow: 0 2px 10px color-mix(in srgb, var(--cosmos) 35%, transparent);
-}
-
-.button--rsvp .button__arrow {
-  display: inline-block;
-  margin-left: 0.5rem;
-  transition: transform 0.2s ease;
-}
-
-.button--rsvp:hover .button__arrow { transform: translateX(4px); }
-
-.hero__deadline {
-  margin-top: 0.55rem;
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--sage);
-}
+/* (12. Le bouton RSVP de l'accueil : desormais .hero__btn, section 4.) */
 
 
 /* =========================================================

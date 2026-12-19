@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cesar &amp; Brooke — maquette de l'ouverture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   MAQUETTE DE L'OUVERTURE — avec les vraies photos.
+   Ouvrir ce fichier avec Live Server pour voir le rendu.
+   Ce n'est PAS le site : c'est la reference a transposer
+   dans index.html et styles.css.
+
+   Reglages retenus par Cesar le 2026-12-19 :
+   vitesse rapide, halo creme allume, champ qui suit le pointeur.
+   Ajuste le meme jour : photos 210 px, traversee 13 s, photos ecartees
+   a l'angle d'or.
+
+   Principe : on avance sans fin dans le creme du site. Au loin,
+   une poussiere de coeurs et de notes en or et en noir ; en
+   approchant, certaines se revelent etre les photos et les
+   videos.
+
+   TOUT est anime en CSS, rien en JavaScript image par image.
+   Le processeur graphique fait le travail, le telephone ne
+   chauffe pas et la batterie tient.
+   ========================================================= */
+
+:root {
+  --cream: #F8F4EC;
+  --ink:   #141414;
+  --gold:  #B08D3F;
+  --rule:  #B89A52;
+  --speed: 13s;          /* duree d'une traversee complete (11 s jusqu'au 2026-12-19) */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0; background: var(--cream); color: var(--ink);
+  font-family: "Jost", system-ui, sans-serif; font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------------------------------------------------
+   LA SCENE. Pleine largeur, sans bordure, fondue au creme en
+   haut et en bas : on ne doit pas pouvoir dire ou elle
+   commence ni ou elle finit.
+   --------------------------------------------------------- */
+.sky {
+  position: relative; width: 100%;
+  height: 100svh; min-height: 460px;
+  overflow: hidden; background: var(--cream);
+  /* La perspective transforme un deplacement en profondeur en
+     un mouvement d'approche. C'est elle qui fait tout. */
+  perspective: 640px;
+  perspective-origin: 50% 50%;
+  transition: perspective-origin 0.08s linear;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 88%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0, #000 88%, transparent 100%);
+}
+.field { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+
+.obj {
+  position: absolute; left: 50%; top: 50%;
+  width: 210px; height: 210px; margin: -105px 0 0 -105px;   /* CARRE (164 px jusqu'au 2026-12-19) */
+  animation: approach var(--speed) linear infinite;
+  will-change: transform;
+}
+@keyframes approach {
+  from { transform: translate3d(var(--x), var(--y), -2900px); }
+  to   { transform: translate3d(var(--x), var(--y), 600px); }
+}
+
+/* Les figures. Sur fond clair, une lueur ne se voit pas : il
+   faut des formes PLEINES et nettes, dessinees en SVG. */
+.obj__mark {
+  position: absolute; left: 50%; top: 50%;
+  width: 20px; height: 20px; margin: -10px 0 0 -10px;
+  animation: markfade var(--speed) linear infinite;
+}
+.obj__mark svg { display: block; width: 100%; height: 100%; }
+
+/* Figure qui cache une photo : elle s'efface quand la photo
+   se revele, mais assez tard pour qu'on ait vu ce qu'elle etait. */
+@keyframes markfade {
+  0% { opacity: 0; } 14% { opacity: 0.9; }
+  50% { opacity: 0.9; } 64% { opacity: 0; } 100% { opacity: 0; }
+}
+/* Figure libre : elle passe grande et nette a cote du lecteur.
+   C'est la seule facon de voir que ce sont des coeurs et des notes. */
+.obj--free .obj__mark { animation: freefade var(--speed) linear infinite; }
+@keyframes freefade {
+  0% { opacity: 0; } 12% { opacity: 0.75; }
+  86% { opacity: 0.75; } 100% { opacity: 0; }
+}
+
+/* La photo ou la video. Tout le principe est dans le filtre :
+   loin, elle est presque de la couleur du papier — delavee,
+   eclaircie, a peine contrastee. Elle ne gagne sa force qu'en
+   arrivant. AUCUNE BORDURE : c'est la valeur qui la detache,
+   pas un cadre. Un cadre serait exactement la couture qu'on
+   cherche a eviter. */
+.obj__media {
+  position: absolute; inset: 0; overflow: hidden; opacity: 0;
+  animation: mediafade var(--speed) linear infinite;
+}
+@keyframes mediafade {
+  0%   { opacity: 0;    filter: saturate(0.12) brightness(1.5) contrast(0.42); }
+  40%  { opacity: 0.30; filter: saturate(0.14) brightness(1.46) contrast(0.46); }
+  62%  { opacity: 0.80; filter: saturate(0.55) brightness(1.16) contrast(0.78); }
+  76%  { opacity: 1;    filter: none; }
+  90%  { opacity: 1;    filter: none; }
+  100% { opacity: 0;    filter: none; }
+}
+.obj__media img, .obj__media video {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+}
+
+/* Le halo creme : il garde le centre calme et laisse les
+   photos vivre sur les bords. */
+.sky__veil {
+  position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: radial-gradient(ellipse 58% 42% at 50% 50%,
+    rgba(248,244,236,0.92) 0%, rgba(248,244,236,0.72) 42%, rgba(248,244,236,0) 78%);
+}
+
+.sky__content {
+  position: absolute; inset: 0; z-index: 6;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center; padding: 1.5rem;
+  pointer-events: none; will-change: transform;
+}
+.sky__content > * { pointer-events: auto; }
+
+/* Halo creme AUTOUR DES LETTRES. Il se cumule avec le voile :
+   ensemble, le texte tient meme quand une photo nette passe
+   juste derriere. */
+.h__eyebrow, .h__names, .h__date, .h__place, .h__deadline {
+  text-shadow: 0 0 14px var(--cream), 0 0 26px var(--cream),
+               0 0 40px rgba(248,244,236,0.85);
+}
+.h__eyebrow {
+  font-size: 0.86rem; letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--gold); margin: 0 0 0.9rem;
+}
+.h__names {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 300; font-size: clamp(2.2rem, 8vw, 4.2rem);
+  line-height: 1; margin: 0; color: var(--ink); white-space: nowrap;
+}
+.h__names em { font-style: normal; color: var(--gold); }
+.h__rule { display: flex; align-items: center; gap: 0.6rem; margin: 1.2rem 0 1.1rem; width: 10rem; }
+.h__rule::before, .h__rule::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.h__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.h__date {
+  font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase;
+  margin: 0 0 0.4rem;
+}
+.h__place { font-size: 0.92rem; color: var(--ink); margin: 0 0 1.8rem; opacity: 0.86; }
+.h__btn {
+  display: inline-block; background: var(--gold); color: var(--ink);
+  padding: 0.75rem 2.3rem; text-decoration: none;
+  font-size: 0.76rem; letter-spacing: 0.19em; text-transform: uppercase;
+}
+.h__deadline {
+  font-size: 0.64rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--gold); margin: 1rem 0 0;
+}
+
+/* Une vraie section dessous, pour verifier qu'il n'y a aucune
+   couture entre la scene et la page. */
+.after { padding: 3rem 1.3rem 6rem; max-width: 760px; margin: 0 auto; text-align: center; }
+.after__kicker {
+  font-size: 0.62rem; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--gold); margin: 0 0 0.7rem;
+}
+.after__title { font-family: "Cormorant Garamond", serif; font-weight: 300; font-size: 2.4rem; margin: 0; }
+
+.note {
+  max-width: 760px; margin: 0 auto; padding: 0 1.3rem 3rem;
+  font-size: 0.86rem; line-height: 1.7; color: #5a564f;
+}
+.note code { font-family: ui-monospace, monospace; font-size: 0.82rem; }
+
+/* Mouvement reduit : la scene se fige. Une avancee continue
+   donne reellement la nausee a certaines personnes. */
+@media (prefers-reduced-motion: reduce) {
+  .obj { animation: none; transform: translate3d(var(--x), var(--y), -1100px); }
+  .obj__mark, .obj__media { animation: none; }
+  .obj__mark { opacity: 0.75; }
+  .obj__media { opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="sky" id="sky">
+  <div class="field" id="field"></div>
+  <div class="sky__veil"></div>
+  <div class="sky__content">
+    <p class="h__eyebrow">The wedding of</p>
+    <h1 class="h__names">Brooke <em>&amp;</em> Cesar</h1>
+    <div class="h__rule"><span class="h__dot"></span></div>
+    <p class="h__date">28 August 2027 &middot; from 3 pm</p>
+    <p class="h__place">La Ferme de Gy &mdash; Giez, Haute-Savoie</p>
+    <a class="h__btn" href="rsvp.html">RSVP &rarr;</a>
+    <p class="h__deadline">Kindly reply before 30 April 2027</p>
+  </div>
+</div>
+
+<div class="after">
+  <p class="after__kicker">How well do you know us as a couple?</p>
+  <h2 class="after__title">Quiz</h2>
+</div>
+
+<p class="note">
+  Maquette de reference. Les fichiers sont lus dans
+  <code>images/animation/</code> : <code>photo-NN.webp</code> et
+  <code>video-NN.mp4</code>, de 01 jusqu'au premier numero absent.
+  Ajouter une photo = deposer un fichier, rien a coder.
+</p>
+
+<script>
+/* =========================================================
+   LES FIGURES : coeurs et notes de musique, or et noir.
+   ========================================================= */
+function coeur(c) {
+  return '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="' + c +
+    '" d="M12 21.3 C12 21.3 2.3 14.6 2.3 8.5 C2.3 5.3 4.8 2.9 7.8 2.9 C9.7 2.9 11.3 3.9 12 5.4' +
+    ' C12.7 3.9 14.3 2.9 16.2 2.9 C19.2 2.9 21.7 5.3 21.7 8.5 C21.7 14.6 12 21.3 12 21.3 Z"/></svg>';
+}
+function croche(c) {
+  return '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g fill="' + c + '">' +
+    '<ellipse cx="8.2" cy="18.1" rx="4.1" ry="3.2" transform="rotate(-22 8.2 18.1)"/>' +
+    '<rect x="11.2" y="3.1" width="2" height="14.8"/>' +
+    '<path d="M13.2 3.1 C17.4 4.8 19.6 6.9 19.6 10.4 C19.6 7.7 16.7 5.9 13.2 5.0 Z"/></g></svg>';
+}
+function doubleCroche(c) {
+  return '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g fill="' + c + '">' +
+    '<ellipse cx="6.1" cy="18.6" rx="3.8" ry="3" transform="rotate(-22 6.1 18.6)"/>' +
+    '<ellipse cx="16.6" cy="16.8" rx="3.8" ry="3" transform="rotate(-22 16.6 16.8)"/>' +
+    '<rect x="8.9" y="4.2" width="1.9" height="14"/><rect x="19.4" y="2.4" width="1.9" height="14"/>' +
+    '<path d="M8.9 4.2 L21.3 2.4 L21.3 6.0 L8.9 7.8 Z"/></g></svg>';
+}
+
+var GOLD = "#B08D3F", INK = "#141414";
+/* Plus d'or que de noir : le noir ponctue, il ne domine pas,
+   sinon le ciel se salit. */
+var MIX = [
+  { f: coeur,        c: GOLD, w: 30 }, { f: coeur,        c: INK, w: 16 },
+  { f: croche,       c: GOLD, w: 16 }, { f: croche,       c: INK, w: 9  },
+  { f: doubleCroche, c: GOLD, w: 17 }, { f: doubleCroche, c: INK, w: 10 }
+];
+var TOTALW = MIX.reduce(function (s, m) { return s + m.w; }, 0);
+function figure() {
+  var r = Math.random() * TOTALW;
+  for (var i = 0; i < MIX.length; i++) { r -= MIX[i].w; if (r <= 0) return MIX[i].f(MIX[i].c); }
+  return MIX[0].f(MIX[0].c);
+}
+
+/* =========================================================
+   LES MEDIAS. On essaie photo-01, video-01, photo-02... et on
+   s'arrete au premier numero absent. Cesar ajoute ou retire
+   une image en deposant ou supprimant un fichier : aucune
+   liste a tenir a jour dans le code.
+   ========================================================= */
+var DOSSIER = "images/animation/";
+var MAX = 60;
+
+function existe(url) {
+  return new Promise(function (ok) {
+    var x = new XMLHttpRequest();
+    x.open("HEAD", url, true);
+    x.onload  = function () { ok(x.status >= 200 && x.status < 400); };
+    x.onerror = function () { ok(false); };
+    x.send();
+  });
+}
+
+async function listeMedias() {
+  var out = [];
+  for (var n = 1; n <= MAX; n++) {
+    var nn = (n < 10 ? "0" : "") + n;
+    var p = DOSSIER + "photo-" + nn + ".webp";
+    var v = DOSSIER + "video-" + nn + ".mp4";
+    if (await existe(p))      out.push({ type: "img",   src: p });
+    else if (await existe(v)) out.push({ type: "video", src: v, poster: DOSSIER + "video-" + nn + ".jpg" });
+    else break;                /* premier trou : on arrete */
+  }
+  return out;
+}
+
+var sky = document.getElementById("sky");
+var field = document.getElementById("field");
+var BASE = 13;
+var videos = [];
+var ANGLE_OR = Math.PI * (3 - Math.sqrt(5)), DEPART = Math.random() * Math.PI * 2;
+
+(async function construire() {
+  var medias = await listeMedias();
+  if (!medias.length) {
+    field.innerHTML = '<p style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)">' +
+      'Aucun fichier trouve dans ' + DOSSIER + '</p>';
+    return;
+  }
+  var LIBRES = 58;
+  var frag = document.createDocumentFragment();
+
+  for (var i = 0; i < medias.length + LIBRES; i++) {
+    var porte = i < medias.length;
+    var o = document.createElement("div");
+    o.className = "obj" + (porte ? "" : " obj--free");
+
+    /* On ecarte du centre. Les medias sont tenus PLUS LOIN que
+       les figures : une photo qui passe au milieu couvrirait
+       les prenoms. */
+    /* Photos : chacune a 137,5 degres de la precedente (angle d'or),
+       pour que deux voisines ne se superposent pas (2026-12-19). */
+    var ang = porte ? DEPART + i * ANGLE_OR + (Math.random() - 0.5) * 0.35
+                    : Math.random() * Math.PI * 2;
+    var rad = porte ? 250 + Math.random() * 230 : 70 + Math.random() * 450;
+    o.style.setProperty("--x", Math.round(Math.cos(ang) * rad) + "px");
+    o.style.setProperty("--y", Math.round(Math.sin(ang) * rad * 0.70) + "px");
+
+    /* L'ordre des numeros EST l'ordre d'apparition. */
+    var delay = porte ? -(i / medias.length) * BASE : -Math.random() * BASE;
+    o.style.animationDelay = delay + "s";
+
+    var mark = document.createElement("span");
+    mark.className = "obj__mark";
+    mark.style.animationDelay = delay + "s";
+    var k = porte ? 1 : (0.6 + Math.random() * 0.9);
+    mark.style.width = mark.style.height = (20 * k) + "px";
+    mark.style.margin = (-10 * k) + "px 0 0 " + (-10 * k) + "px";
+    mark.innerHTML = figure();
+    o.appendChild(mark);
+
+    if (porte) {
+      var m = medias[i];
+      var box = document.createElement("div");
+      box.className = "obj__media";
+      box.style.animationDelay = delay + "s";
+
+      if (m.type === "video") {
+        var vd = document.createElement("video");
+        vd.muted = true; vd.loop = true; vd.playsInline = true;
+        vd.setAttribute("muted", ""); vd.setAttribute("playsinline", "");
+        vd.preload = "none";          /* chargee seulement quand elle sert */
+        vd.poster = m.poster;
+        vd.src = m.src;
+        box.appendChild(vd);
+        videos.push(vd);
+      } else {
+        var im = document.createElement("img");
+        im.alt = "";
+        /* Chargement progressif : les premieres tout de suite,
+           les suivantes en arriere-plan. Une image pas encore
+           arrivee reste une figure doree, l'animation n'attend
+           personne. */
+        im.loading = i < 4 ? "eager" : "lazy";
+        im.decoding = "async";
+        im.src = m.src;
+        box.appendChild(im);
+      }
+      o.appendChild(box);
+    }
+    frag.appendChild(o);
+  }
+  field.appendChild(frag);
+  brancher();
+})();
+
+/* =========================================================
+   LES VIDEOS NE JOUENT QU'EN APPROCHANT.
+   Decoder plusieurs videos a la fois fait chauffer un
+   telephone et finit par saccader. Au loin, ce n'est qu'une
+   figure doree : il n'y a rien a jouer. Une ou deux tournent
+   a la fois, jamais plus.
+   ========================================================= */
+function surveillerVideos() {
+  setInterval(function () {
+    for (var i = 0; i < videos.length; i++) {
+      var v = videos[i];
+      var r = v.getBoundingClientRect();
+      var visible = r.width > 90 && r.bottom > 0 && r.top < innerHeight;
+      if (visible && v.paused) { v.play().catch(function () {}); }
+      else if (!visible && !v.paused) { v.pause(); }
+    }
+  }, 350);
+}
+
+function brancher() {
+  surveillerVideos();
+
+  /* -------------------------------------------------------
+     LE CHAMP SUIT LA SOURIS ET LE DOIGT.
+     Deux mouvements : le point de fuite se deplace a
+     contre-sens, ce qui fait deriver les objets DANS le sens
+     du geste, les proches plus vite que les lointains — la
+     parallaxe est calculee par le navigateur, pas objet par
+     objet ; et le champ entier glisse un peu, pour que le
+     geste se sente tout de suite. Le texte derive a
+     contre-sens : il se pose ainsi DEVANT la scene.
+     La boucle ne touche que DEUX elements par image, et elle
+     s'arrete des que le mouvement est rattrape.
+     ------------------------------------------------------- */
+  var content = document.querySelector(".sky__content");
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+
+  function viser(X, Y) {
+    if (reduced) return;
+    var r = sky.getBoundingClientRect();
+    tx = Math.max(-1, Math.min(1, ((X - r.left) / r.width  - 0.5) * 2));
+    ty = Math.max(-1, Math.min(1, ((Y - r.top)  / r.height - 0.5) * 2));
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
+  function tick() {
+    /* Amortissement : le champ rattrape le geste au lieu d'y
+       coller. Ce retard est ce qui donne une sensation de poids. */
+    cx += (tx - cx) * 0.075; cy += (ty - cy) * 0.075;
+    sky.style.perspectiveOrigin = (50 - cx * 15) + "% " + (50 - cy * 13) + "%";
+    field.style.transform   = "translate(" + (cx * 30) + "px," + (cy * 22) + "px)";
+    content.style.transform = "translate(" + (cx * -7) + "px," + (cy * -5) + "px)";
+    if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) requestAnimationFrame(tick);
+    else running = false;
+  }
+  sky.addEventListener("pointermove", function (e) { viser(e.clientX, e.clientY); });
+  sky.addEventListener("touchmove", function (e) {
+    if (e.touches[0]) viser(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  sky.addEventListener("pointerleave", function () { tx = 0; ty = 0; if (!running) { running = true; requestAnimationFrame(tick); } });
+
+  /* Le defilement pousse le voyage, a la facon d'igloo.inc.
+     Aucune permission requise, sur aucun appareil, et le
+     lecteur a l'impression de piloter. */
+  var anims = [];
+  field.querySelectorAll(".obj, .obj__mark, .obj__media").forEach(function (n) {
+    if (n.getAnimations) anims = anims.concat(n.getAnimations());
+  });
+  var boost = 1, idle;
+  addEventListener("scroll", function () {
+    boost = Math.min(3.4, boost + 0.5);
+    anims.forEach(function (a) { a.playbackRate = boost; });
+    clearTimeout(idle);
+    idle = setTimeout(function () {
+      boost = 1; anims.forEach(function (a) { a.playbackRate = 1; });
+    }, 420);
+  }, { passive: true });
+
+  /* On arrete tout quand l'ouverture sort de l'ecran : rien ne
+     doit tourner pour personne. */
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      anims.forEach(function (a) { e.isIntersecting ? a.play() : a.pause(); });
+      if (!e.isIntersecting) videos.forEach(function (v) { v.pause(); });
+    });
+  }, { threshold: 0 }).observe(sky);
+}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cesar &amp; Brooke &mdash; 28 August 2027</title>
+  <title>Brooke &amp; Cesar &mdash; 28 August 2027</title>
 
   <!-- Chargement des deux polices depuis Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;600&display=swap" rel="stylesheet">
 
   <!-- Notre feuille de style -->
-  <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="stylesheet" href="styles.css?v=29">
 </head>
 <body>
 
@@ -27,42 +27,37 @@
 
   <main>
 
-    <!-- ===== Section 1 : ouverture en deux volets ===== -->
-    <section class="hero" id="wedding">
+    <!-- ===== Section 1 : l'ouverture (validee par Cesar le 2026-12-19) =====
+         On avance sans fin dans le creme du site. Au loin, une poussiere de
+         coeurs et de notes en or et en noir ; en approchant, certaines se
+         revelent etre nos photos et nos videos.
+         REFERENCE : maquette-animation.html, a la racine. Si l'animation doit
+         evoluer, c'est LA qu'on experimente avant de toucher au site.
+         Les carres sont crees par script.js a partir des fichiers de
+         images/animation/ (photo-NN.webp, video-NN.mp4) : aucune liste ici. -->
+    <section class="hero sky" id="wedding">
 
-      <div class="hero__photo">
-        <img src="images/couple/b-c7.jpg"
-             alt="Cesar and Brooke on the steps, dressed for a summer evening"
-             fetchpriority="high">
-      </div>
+      <!-- Le champ : rempli par script.js. Decoratif, ignore des lecteurs d'ecran. -->
+      <div class="sky__field" aria-hidden="true"></div>
+      <!-- Le voile creme qui garde le centre calme derriere le texte. -->
+      <div class="sky__veil" aria-hidden="true"></div>
 
-      <div class="hero__panel">
-        <div class="hero__content">
-          <p class="hero__eyebrow">The wedding of</p>
+      <div class="sky__content">
+        <p class="hero__eyebrow">The wedding of</p>
 
-          <h1 class="hero__names">Cesar <span class="hero__amp">&amp;</span> Brooke</h1>
+        <h1 class="hero__names">Brooke <span class="hero__amp">&amp;</span> Cesar</h1>
 
-          <div class="hero__rule" aria-hidden="true">
-            <span></span><i></i><span></span>
-          </div>
+        <div class="hero__rule" aria-hidden="true"><span class="hero__dot"></span></div>
 
-          <!-- Date et heure sur une seule ligne : deux lignes separees
-               repoussaient le bouton RSVP sous le bas de l'ecran. Pas d'heure
-               de fin non plus, qui n'apprend rien a qui lit l'ouverture. -->
-          <p class="hero__date">
-            <time datetime="2027-08-28">28 August 2027</time>
-            <span class="hero__dot" aria-hidden="true">&middot;</span>
-            <time datetime="15:00">from 3 pm</time>
-          </p>
-          <p class="hero__place">La Ferme de Gy &mdash; Giez, Haute-Savoie</p>
+        <p class="hero__date">
+          <time datetime="2027-08-28">28 August 2027</time> &middot;
+          <time datetime="15:00">from 3 pm</time>
+        </p>
+        <p class="hero__place">La Ferme de Gy &mdash; Giez, Haute-Savoie</p>
 
-          <!-- La seule action attendue de l'invite sur toute la page.
-               Elle mene a rsvp.html, et non plus a une ancre qui n'existait pas. -->
-          <a class="button button--rsvp" href="rsvp.html">
-            RSVP <span class="button__arrow" aria-hidden="true">&rarr;</span>
-          </a>
-          <p class="hero__deadline">Kindly reply before 30 April 2027</p>
-        </div>
+        <!-- La seule action attendue de l'invite sur toute la page. -->
+        <a class="hero__btn" href="rsvp.html">RSVP <span aria-hidden="true">&rarr;</span></a>
+        <p class="hero__deadline">Kindly reply before 30 April 2027</p>
       </div>
 
     </section>
@@ -138,67 +133,28 @@
             </div>
           </article>
 
-          <!-- Question 2 : la citation. Variante `quiz--card` : pas de video, un
-               cadre sombre pleine largeur, au format paysage 16/9. Au clic sur une
-               reponse, la photo prend sa place dans le meme cadre (rien ne bouge
-               autour), puis une bulle reprend la phrase a cote de Brooke. -->
-          <article class="quiz quiz--card" id="quiz-2"
-                   data-answer="brooke"
-                   data-right="Right! Brooke, of course."
-                   data-wrong="Nope! That was Brooke.">
-
-            <div class="quiz__stage">
-              <p class="quiz__tag">Quiz 2 / 5</p>
-              <img class="quiz__reveal"
-                   src="images/story/foroncedoasisay.jpg"
-                   alt="Brooke at a hot pot table, steam rising from the pot"
-                   width="1200" height="900" loading="lazy">
-
-              <!-- La bulle : du texte HTML pose sur la photo, pas un montage
-                   incruste dans l'image. Elle reste nette sur tous les ecrans,
-                   et sa position se regle en CSS (`.quiz__bubble`). -->
-              <p class="quiz__bubble" aria-hidden="true">For once, can&rsquo;t you just do what I say!</p>
-
-              <div class="quiz__card">
-                <p class="quiz__label" id="quiz-2-q">Who said that?</p>
-                <blockquote class="quiz__quote">&ldquo;For once, can&rsquo;t you just do what I say!&rdquo;</blockquote>
-              </div>
-            </div>
-
-            <div class="quiz__choices quiz__choices--row" role="group" aria-labelledby="quiz-2-q">
-              <button class="quiz__answer" type="button" data-choice="brooke">
-                <span class="quiz__letter">A</span> Brooke
-              </button>
-              <button class="quiz__answer" type="button" data-choice="cesar">
-                <span class="quiz__letter">B</span> Cesar
-              </button>
-            </div>
-
-            <p class="quiz__verdict" aria-live="polite"></p>
-          </article>
-
-          <!-- Question 3 : l'animal prefere. Meme variante `quiz--card` que la
-               question 2. Quatre reponses : une ligne de quatre sur ordinateur,
+          <!-- Question 2 : l'animal prefere. Variante `quiz--card` : pas de video,
+               un cadre sombre 16/9 remplace au clic par la photo. Quatre reponses : une ligne de quatre sur ordinateur,
                deux lignes de deux sur telephone. La photo de reponse est un
                montage des quatre photos cow1 a cow4 (images/story/cows.jpg). -->
-          <article class="quiz quiz--card" id="quiz-3"
+          <article class="quiz quiz--card" id="quiz-2"
                    data-answer="cows"
                    data-right="Right! Cows, forever."
                    data-wrong="Nope! It&rsquo;s cows. Always cows.">
 
             <div class="quiz__stage">
-              <p class="quiz__tag">Quiz 3 / 5</p>
+              <p class="quiz__tag">Quiz 2 / 5</p>
               <img class="quiz__reveal"
                    src="images/story/cows.jpg"
                    alt="Four photos of Brooke posing happily with cows in alpine meadows"
                    width="1600" height="900" loading="lazy">
 
               <div class="quiz__card">
-                <p class="quiz__quote" id="quiz-3-q">What is Brooke&rsquo;s favorite animal?</p>
+                <p class="quiz__quote" id="quiz-2-q">What is Brooke&rsquo;s favorite animal?</p>
               </div>
             </div>
 
-            <div class="quiz__choices quiz__choices--four" role="group" aria-labelledby="quiz-3-q">
+            <div class="quiz__choices quiz__choices--four" role="group" aria-labelledby="quiz-2-q">
               <button class="quiz__answer" type="button" data-choice="horses">
                 <span class="quiz__letter">A</span> Horses
               </button>
@@ -216,20 +172,20 @@
             <p class="quiz__verdict" aria-live="polite"></p>
           </article>
 
-          <!-- Question 4 : les courses. Meme variante `quiz--card` que les
-               questions 2 et 3. Photo de reponse : montage de grocery1 a grocery3
+          <!-- Question 3 : les courses. Meme variante `quiz--card` que la
+               question 2. Photo de reponse : montage de grocery1 a grocery3
                en trois bandes (images/story/grocery.jpg). Par-dessus, une bulle et
                une fleche dessinees en SVG (dessin vectoriel) : la fleche montre le
                ventre de Brooke sur la troisieme photo. Le dessin a exactement le
                format de la photo (1600 x 900) : les coordonnees sont celles des
                pixels de l'image, et tout s'agrandit ou retrecit avec elle. -->
-          <article class="quiz quiz--card" id="quiz-4"
+          <article class="quiz quiz--card" id="quiz-3"
                    data-answer="brooke"
                    data-right="Right! Brooke, always."
                    data-wrong="Nope! Brooke does. Always.">
 
             <div class="quiz__stage">
-              <p class="quiz__tag">Quiz 4 / 5</p>
+              <p class="quiz__tag">Quiz 3 / 5</p>
               <img class="quiz__reveal"
                    src="images/story/grocery.jpg"
                    alt="Three photos of Brooke carrying groceries and boxes, the last one eight months pregnant"
@@ -243,7 +199,6 @@
               <svg class="quiz__note" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
                 <path class="quiz__note-arrow" d="M1440 688 C1480 590 1474 424 1354 394" />
                 <path class="quiz__note-arrow" d="M1376 380 L1354 394 L1378 410" />
-              <path class="route" d="M565.5 497.0 L572.8 493.6 L578.2 490.1 L582.8 487.0"/>
           </svg>
 
               <!-- La bulle, en texte HTML comme celle de la question 2 : sa taille de
@@ -251,7 +206,43 @@
               <p class="quiz__bubble quiz__bubble--belly" aria-hidden="true">8&nbsp;months<br>pregnant 😬</p>
 
               <div class="quiz__card">
-                <p class="quiz__quote" id="quiz-4-q">Who carries the groceries?</p>
+                <p class="quiz__quote" id="quiz-3-q">Who carries the groceries?</p>
+              </div>
+            </div>
+
+            <div class="quiz__choices quiz__choices--row" role="group" aria-labelledby="quiz-3-q">
+              <button class="quiz__answer" type="button" data-choice="brooke">
+                <span class="quiz__letter">A</span> Brooke
+              </button>
+              <button class="quiz__answer" type="button" data-choice="cesar">
+                <span class="quiz__letter">B</span> Cesar
+              </button>
+            </div>
+
+            <p class="quiz__verdict" aria-live="polite"></p>
+          </article>
+
+          <!-- Question 4 : la cuisine epicee. Meme variante `quiz--card` que les
+               questions 2 et 3. Photo verticale (images/story/spicy.jpg, allegee
+               en place : 3088 x 2316 / 1,8 Mo -> 1200 x 1600 / 330 Ko) : le cadre
+               16/9 en garde une bande autour du visage (voir .quiz__reveal--spicy).
+               La video de danse (5) ferme le quiz sur sa propre ligne.
+               (La question « For once, can't you just do what I say! » a ete
+               retiree le 2026-12-19 : Cesar ne la trouvait pas drole.) -->
+          <article class="quiz quiz--card" id="quiz-4"
+                   data-answer="brooke"
+                   data-right="Right! Not Cesar, lol."
+                   data-wrong="Nope! Not Cesar, lol.">
+
+            <div class="quiz__stage">
+              <p class="quiz__tag">Quiz 4 / 5</p>
+              <img class="quiz__reveal quiz__reveal--spicy"
+                   src="images/story/spicy.jpg"
+                   alt="Cesar, red-faced and dripping with sweat, in a Chinese restaurant"
+                   width="1200" height="1600" loading="lazy">
+
+              <div class="quiz__card">
+                <p class="quiz__quote" id="quiz-4-q">Who handles spicy food the best?</p>
               </div>
             </div>
 
@@ -265,6 +256,49 @@
             </div>
 
             <p class="quiz__verdict" aria-live="polite"></p>
+          </article>
+
+          <!-- Question 5 : la danse en Chine. Meme fonctionnement que la question 1
+               (video verticale a gauche, question a droite).
+               Video : images/story/china-dance.mp4, tiree de china-dance.mov,
+               coupee de 2 s a 13,6 s de l'original (11,6 s), sans son.
+               Pause a 5 s, soit 7 s de l'original ; la suite montre Brooke
+               quand la camera zoome. Coupee juste avant le retour au plan large. -->
+          <article class="quiz" id="quiz-5"
+                   data-pause="5" data-answer="a"
+                   data-right="Right! Brooke never misses a dance."
+                   data-wrong="Nope! There she is: Brooke.">
+
+            <figure class="quiz__frame">
+              <p class="quiz__tag">Quiz 5 / 5</p>
+              <video class="quiz__video"
+                     src="images/story/china-dance.mp4"
+                     poster="images/story/china-dance-poster.jpg"
+                     width="720" height="1280"
+                     muted playsinline preload="metadata"></video>
+              <button class="quiz__play is-gone" type="button" aria-label="Play the video">
+                <span aria-hidden="true"></span>
+              </button>
+            </figure>
+
+            <div class="quiz__body">
+              <p class="quiz__question" id="quiz-5-q">Who likes to dance with the Chinese?</p>
+
+              <div class="quiz__answers">
+                <p class="quiz__hint">Watch closely&hellip;</p>
+                <div class="quiz__choices" role="group" aria-labelledby="quiz-5-q">
+                  <button class="quiz__answer" type="button" data-choice="a">
+                    <span class="quiz__letter">A</span> Brooke
+                  </button>
+                  <button class="quiz__answer" type="button" data-choice="b">
+                    <span class="quiz__letter">B</span> Cesar
+                  </button>
+                </div>
+              </div>
+
+              <p class="quiz__verdict" aria-live="polite"></p>
+              <button class="quiz__replay" type="button" hidden>Watch again</button>
+            </div>
           </article>
 
         </div>
@@ -580,6 +614,6 @@
 
   </main>
 
-  <script src="script.js?v=24"></script>
+  <script src="script.js?v=29"></script>
 </body>
 </html>

@@ -51,27 +51,48 @@ Cesar n'est pas codeur, mais il est exigeant sur le resultat :
 
 ## 4. Direction artistique — GELEE, ne pas modifier sans accord explicite
 
-### 4.1 Palette
+### 4.1 Palette — « NOIR ET OR SUR CREME », choix de Cesar du 2026-12-19
 
-| Variable CSS | Code | Nom | Role exclusif |
-|---|---|---|---|
-| `--chalk`  | `#F7F2E6` | Chalk  | Fond general. Creme rechauffe, accorde a l'enduit ocre du domaine. |
-| `--linen`  | `#E8E0D0` | Linen  | Fond des sections alternees, pour rythmer le defilement. |
-| `--sage`   | `#8E9C7C` | Sage   | Filets, separateurs, details discrets. Jamais du texte courant. |
-| `--pine`   | `#2F3E33` | Pine   | Titres et texte courant. Egalement le texte pose sur les boutons roses. |
-| `--cosmos` | `#D0708A` | Cosmos | **Uniquement ce qui se clique.** Liens, boutons, etat actif. |
+**Tout le fond est creme**, barre de navigation et page RSVP comprises. **Plus aucun fond noir.**
+Les ecritures sont **en noir et en or**. (Cesar : « je n'aime pas qu'il y ait des sections noires
+et des sections blanc creme [...] l'ecriture en noir et en or ».)
 
-**Regle absolue : le rose ne sert a rien d'autre qu'a signaler une action.**
-S'il apparait sur un titre ou un filet decoratif, il perd sa fonction et le site devient illisible
-a la lecture rapide.
+Les cinq variables gardent leurs NOMS historiques :
 
-Le texte des boutons roses est en `--pine`, **jamais en blanc** : le cosmos est trop clair pour
-porter du blanc avec un contraste suffisant.
+| Variable CSS | Code | Role |
+|---|---|---|
+| `--chalk`    | `#F8F4EC` | Le fond, partout. |
+| `--linen`    | `#F8F4EC` | Sections alternees : **le meme creme**. Pas de second ton : deux fonds presque pareils se lisent comme une erreur (lecon des deux noirs, 2026-12-12). |
+| `--sage`     | `#B89A52` | Filets, separateurs, pictogrammes : or. |
+| `--pine`     | `#141414` | Titres et texte courant ; texte pose sur les boutons or. |
+| `--cosmos`   | `#BE9433` | **Ce qui se clique** : aplats or des boutons (texte noir dessus), soulignement des liens, lien actif du menu. |
+| `--ink-soft` | `#86682A` | **L'or des ecritures** : sur-titres, etiquettes du formulaire, « & » et date limite du hero, « Watch closely… », mention OpenStreetMap. |
 
-Alternative validee si Cesar veut changer l'accent : Zinnia `#DD7A70`. Une seule ligne a modifier.
+**Pourquoi deux ors.** L'or des boutons `#BE9433` ne fait que **2,6:1** de contraste en texte sur
+le creme : illisible. L'or des ecritures `#86682A`, plus fonce, fait **4,75:1** (seuil 4,5).
 
-Pistes ecartees, ne pas reproposer : dore / jaune des foins (querelle avec le rose), mauve
-sauvage (trop froid), palette pierre-bois-sapin seule (trop terne).
+**Entorse assumee a l'ancienne regle « la couleur d'accent = uniquement ce qui se clique »**,
+a la demande de Cesar. Ce qui distingue encore l'action : elle est en **aplat** or (boutons,
+reponses du Quiz) ou **soulignee** d'or (liens) ; l'or des ecritures est du texte nu, plus fonce,
+en petites capitales ou en italique.
+
+Le texte des boutons or est en `#141414`, jamais en creme (illisible).
+
+Les **cadres des questions 2 a 4 du Quiz restent noirs** (`--pine`), texte creme : ce sont des
+caches a reveler, comme dans la version d'origine. Seuls elements noirs du site, a confirmer.
+
+Exceptions assumees : boutons **Accept (vert) / Decline (rouge)** du RSVP (2026-12-06), et
+**familles de marqueurs de la carte** (inchangees, a rediscuter : voir section 10).
+
+Palettes precedentes, en commentaire en tete de `styles.css` :
+- **Origine (2026-09)** : chalk `#F7F2E6`, linen `#E8E0D0`, sage `#8E9C7C`, pine `#2F3E33`,
+  cosmos `#D0708A` (rose).
+- **« Gold on Black » (essai du 2026-12-12)** : tout le site sur fond noir.
+- **« Banded » (2026-12-19, quelques heures)** : bandes creme et bandes noires alternees.
+
+Pistes ecartees, ne pas reproposer : dore / jaune des foins avec le rose (querelle), mauve
+sauvage (trop froid), palette pierre-bois-sapin seule (trop terne), **tout en noir** (Gold on
+Black), **alternance de bandes creme et noires** (Banded : Cesar n'aime pas l'alternance).
 
 ### 4.2 Typographies
 
@@ -91,11 +112,18 @@ Pas de police script ou manuscrite. Les touches "ecrites a la main" se font avec
 
 Ordre des sections, valide :
 
-1. **Wedding** — accueil. Prenoms, date, **heure**, lieu. Court et fort.
+1. **Wedding** — accueil : le **ciel de coeurs et de notes** (voir 5.1). Prenoms (**« Brooke & Cesar »**,
+   dans cet ordre), date, **heure**, lieu, bouton RSVP. Court et fort.
 2. ~~**Schedule**~~ — **SUPPRIMEE le 2026-12-06.** Voir le journal. Son contenu utile
    (le traiteur, le groupe) est passe dans **Info** ; l'horaire est passe dans le hero ;
    la bande *Then / Today* et le bloc *The stage* ont ete supprimes sans remplacement.
-3. **Quiz** (anciennement Our Story, renomme le 2026-10-03, ancre `#quiz`) — cinq questions interactives sur l'histoire du couple. **Le dessin au crayon n'y sert plus de fond** : voir 5.2.
+3. **Quiz** (anciennement Our Story, renomme le 2026-10-03, ancre `#quiz`) — cinq questions interactives sur l'histoire du couple.
+   **Au 2026-12-19** : 1 *What will Cesar do next?* (video du ponton) ; 2 *Brooke's favorite animal*
+   (vaches) ; 3 *Who carries the groceries?* ; 4 *Who handles spicy food the best?* (`spicy.jpg`,
+   « Not Cesar, lol ») ; 5 *Who likes to dance with the Chinese?* (video `china-dance.mp4`, pause a
+   5 s, Brooke apparait au zoom). La question *For once, can't you just do what I say!* a ete
+   **retiree** (Cesar : « pas drole »). Les deux videos ouvrent et ferment le quiz, chacune sur sa
+   ligne ; les trois cartes entre elles (la derniere seule sur sa ligne sur ordinateur). **Le dessin au crayon n'y sert plus de fond** : voir 5.2.
    Sur-titre « How well do you know us as a couple? » (equilibre sur deux lignes en mobile
    par `text-wrap: balance`). **Pas d'intro** : le quiz demarre sous le filet (2026-12-12).
 4. **Explore** (ex Travel, renomme le 2026-12-06, ancre `#explore`, sur-titre « Places we like »)
@@ -162,30 +190,71 @@ Ordre des sections, valide :
 
 Regles de navigation :
 
-- Barre fixe en haut, fond `--chalk` en permanence, bordure basse qui apparait au defilement
-  (classe `is-scrolled`, geree dans `script.js`).
+- Barre fixe en haut, **fond creme** (`--chalk`) en permanence, liens noirs. Bordure basse qui
+  apparait au defilement (classe `is-scrolled`, geree dans `script.js`). Elle a ete noire
+  quelques heures le 2026-12-19 (palette Banded), puis remise en creme a la demande de Cesar.
 - Lien actif surligne selon la section visible. **Construit le 2026-12-12** (il etait annonce
   ici mais n'existait pas) : `script.js` pose `aria-current="location"` sur le lien de la
   derniere section dont le haut a depasse le tiers de l'ecran ; en bas de page, Info.
-  Style : texte `--cosmos` + fin soulignement.
-- Menu burger sous 860 pixels.
+  Style : or `--cosmos`, **Jost 600** et fin soulignement. Chaque lien reserve la largeur
+  de sa version grasse (`data-label`), pour que les autres ne se decalent pas.
+- ~~Menu burger sous 860 pixels.~~ **N'existe pas dans le code** (constate le 2026-12-19) :
+  sur telephone, les quatre liens tiennent sur la barre.
 - **Le RSVP ne figure PAS dans la barre de navigation.** Un seul bouton, dans la section Wedding.
 - Pas de galerie photo separee : les photos sont reparties dans les sections.
 - Pied de page : email de contact et numero pour le jour J.
 
-### 5.1 Ouverture (hero)
+### 5.1 Ouverture — le ciel de coeurs et de notes (validee le 2026-12-19)
 
-Mise en page **en deux volets** : photo a gauche, texte sur fond creme a droite.
-Sous 860 pixels, les deux volets s'empilent (`grid-template-rows: 52svh auto`).
+**REECRITE le 2026-12-19.** L'ouverture en deux volets (photo verticale a gauche, texte a droite)
+**n'existe plus**, ni son CSS (`.hero__photo`, `.hero__panel`, `.button--rsvp`).
 
-Raison du choix : la photo du couple disponible est verticale et en pied. En fond plein ecran
-elle serait recadree de facon desastreuse.
+**Principe.** On avance sans fin dans le creme du site. Au loin, une poussiere de coeurs et de
+notes de musique, en or et en noir ; en approchant, certaines figures **se revelent etre nos
+photos et nos videos**. Le texte (prenoms, date, lieu, RSVP) reste au centre, devant la scene.
 
-Un fond plein ecran redeviendra envisageable **uniquement** si le couple obtient une photo
-horizontale ou ils sont petits dans le paysage.
+**REFERENCE : `maquette-animation.html`, a la racine.** C'est la que l'on experimente si
+l'animation doit evoluer, AVANT de toucher au site. Elle n'est pas liee depuis le site.
 
-Reglage de cadrage expose : `object-position` dans `.hero__photo img`, actuellement
-`center 35%` sur grand ecran et `center 28%` sur mobile.
+**Les trois reglages retenus par Cesar** (maquette du 2026-12-19) :
+1. **Vitesse** : rapide a l'origine (11 s par traversee), **ralentie a 13 s** le meme jour
+   (« un petit peu plus lent »). `--speed` dans `styles.css` ET `BASE` dans `script.js`.
+2. **Halo creme allume** : voile radial au centre (`.sky__veil`) + halo autour des lettres
+   (`text-shadow`). **Les deux se cumulent, garder les deux** : l'un sans l'autre laisse des
+   moments ou les prenoms deviennent illisibles.
+3. **Le champ suit le pointeur et le doigt** (point de fuite et champ derivent, le texte derive
+   a contre-sens). Le defilement accelere le voyage.
+
+Ajustes le 2026-12-19 a la demande de Cesar : **photos plus grandes (164 -> 210 px)** et
+**mieux ecartees** : chaque photo part a 137,5 degres de la precedente (« angle d'or »), au
+lieu d'une direction au hasard qui laissait deux photos voisines se superposer.
+
+**Pourquoi ni cadre ni bordure.**
+- La scene n'a **aucune bordure** et se fond dans le creme en bas (`mask-image`) : Cesar ne
+  veut aucune distinction de bandeau entre l'ouverture et la section suivante.
+- Les medias **n'ont pas de cadre** : ils arrivent delaves, eclaircis, a peine contrastes
+  (presque la couleur du papier) et ne prennent leur force qu'a la fin. **C'est la valeur qui
+  les detache, pas une bordure.** Un filet annulerait tout le principe.
+
+**Regles techniques, non negociables :**
+- **Tout est anime en CSS**, rien en JavaScript image par image : 76 objets recalcules 60 fois
+  par seconde feraient chauffer le telephone. Le script ne fait que construire la scene et
+  suivre le geste (deux elements touches par image, la boucle s'arrete d'elle-meme).
+- **Les videos ne jouent qu'en approchant** (et une fois l'ouverture a l'ecran) : decoder
+  plusieurs videos a la fois fait saccader les telephones, iOS en particulier.
+- **Tout s'arrete quand l'ouverture sort de l'ecran** (animations ET videos).
+- **`prefers-reduced-motion` FIGE la scene** : une avancee continue donne reellement la nausee
+  a certaines personnes.
+- Une image cassee est retiree : la figure doree reste, jamais de case vide.
+
+**Difference voulue avec la maquette : le chargement.** La maquette verifiait les fichiers un par
+un : sur une 4G lente, **12,5 s** avant la moindre figure. Le site affiche les figures libres
+**tout de suite** et verifie les numeros **en parallele, par lots de 20** : figures avec le texte
+(3,2 s en 4G lente, 0,8 s en 4G correcte), premiere photo a 9,4 s / 2,1 s. Le poids des medias
+(1,4 Mo) n'etait pas en cause : reduire le nombre de carres n'aurait rien change.
+
+Les couleurs des figures (`#B08D3F` et `#141414`) sont celles de la maquette : des dessins, pas
+des actions. Le bouton RSVP, lui, prend `--cosmos` ; les petites ecritures `--ink-soft`.
 
 ### 5.2 Regles de composition — etablies le 2026-09-17
 
@@ -314,6 +383,7 @@ Le formulaire etait trop long pour tenir en bas de la page d'accueil.
   corrige en renvoyant un formulaire (choix de Cesar : pas de confirmation, il trie le
   tableur et supprime les doublons).
 - **Pas de message libre**, pas d'adresse, pas de code d'invitation.
+- **Couleurs (2026-12-19)** : fond creme comme tout le site, champs en rectangles blancs.
 
 ### 6.2 Ce qui a ete ECARTE, et pourquoi
 
@@ -418,10 +488,11 @@ wedding-site/
   index.html
   rsvp.html               <- la page du formulaire
   styles.css              <- partage par les deux pages
-  script.js               <- accueil : quiz, carte, barre de navigation
+  script.js               <- accueil : ouverture animee, quiz, carte, barre de navigation
   rsvp.js                 <- formulaire : ENDPOINT du Google Script en tete
   google-sheet-script.gs  <- source du script Apps Script. Modifier ICI, puis recoller
   CLAUDE.md
+  maquette-animation.html <- REFERENCE de l'ouverture : on experimente ici d'abord
   images/
     couple/     b-c1.jpg a b-c5.jpg, b-c7.jpg, brooke1.jpg, cesar1.jpg,
                 brooke-perform.jpg  (voir 8.4)
@@ -433,7 +504,16 @@ wedding-site/
                 table.jpg (vraie photo deposee par Cesar, a alleger : 2,4 Mo)
                 little-ones.svg (dessin vectoriel fait maison)
                 Remplacer une image : deposer la sienne SOUS LE MEME NOM, rien a coder.
-    story/      lift-to-water.mov
+    story/      lift-to-water.mp4 (+ -poster.jpg), china-dance.mp4 (+ -poster.jpg),
+                cows.jpg, grocery.jpg, spicy.jpg, foroncedoasisay.jpg (plus utilisee).
+                Les .mov d'origine restent sur le disque mais sont exclus de GitHub (.gitignore).
+    animation/  LES CARRES DE L'OUVERTURE (voir 5.1). photo-NN.webp, ou video-NN.mp4 avec
+                son image d'attente video-NN.jpg, numerotes 01, 02, 03... (18 au 2026-12-19,
+                videos en 05, 11, 16). AUCUNE LISTE dans le code : le script essaie chaque
+                numero et s'arrete au PREMIER NUMERO ABSENT. Ajouter = deposer le numero
+                suivant ; retirer = supprimer ET renumeroter (un trou coupe la suite).
+                L'ordre des numeros est l'ordre d'apparition.
+                sources/ : les originaux (209 Mo), exclus de GitHub par .gitignore.
     site/       dessin-ferme-historique.webp, logo.png
   docs/
     screenshots/
@@ -635,17 +715,29 @@ est prevu pour cela.
   carte : Duingt retire, Balcon du Lac renomme, 5 textes remplaces, 4 marqueurs ajoutes
   dont une famille Cycling. Marqueurs serres decales, legende en liste cliquable,
   bulles recalees dans l'ecran. Fichiers en `?v=11`.
+- **Nouvelle ouverture integree** (2026-12-19) : le ciel de coeurs et de notes (voir 5.1),
+  transpose de `maquette-animation.html`. Verifie en 375 et 1280 px : RSVP et date lisibles
+  quand une photo passe derriere, image cassee sans case vide, arret hors ecran, scene figee
+  en mouvement reduit. Fichiers en `?v=29`.
+- **Quiz : questions *spicy* et *danse en Chine* ajoutees, *For once…* retiree** (2026-12-19).
+  `ffmpeg` disponible sur la machine via le paquet Python `imageio-ffmpeg` (couper et
+  convertir les videos).
+- **Palette « noir et or sur creme » en place** (2026-12-19) : tout le fond creme, ecritures
+  noir et or, deux ors. `dress-code.svg` et `little-ones.svg` recolories en noir et or.
+  Verifie en 375 et 1280 px, fichiers en `?v=26`.
 - **Capture automatique en 375 px depuis VS Code** (2026-12-12) : Playwright est installe
   sur la machine de Cesar et pilote son Chrome. Claude Code peut donc verifier le rendu
   mobile lui-meme, sans passer par la conversation navigateur.
 
 ### En cours
-- Choix de la photo d'ouverture et reglage du cadrage. `b-c7` en place ; `b-c4` recommandee
-  (visages lisibles, lumiere de fin de journee, seule photo sans pouce leve)
 - Renommage des photos du domaine en minuscules sans accent
 - Contenu reel de Schedule : l'horaire detaille reste a fournir
 
 ### A faire
+- **Cadres noirs du Quiz (questions 2 a 4)** : seuls fonds noirs restants. A confirmer par Cesar.
+- **Familles de marqueurs de la carte** (rose, ocre, bleu du lac, vert d'alpage, brun, gris-bleu) :
+  elles jurent avec creme / encre / or. Solution prevue : pastilles creme a symbole noir,
+  distinguees par le seul pictogramme. **A discuter avec Cesar, rien decide.**
 - **Passer le depot GitHub en prive** (Settings > Danger Zone > Change visibility). Conseille
   le 2026-12-06, pas encore fait. Tant qu'il est public, `CLAUDE.md` et son historique sont
   lisibles sur github.com. Effet : le lien GitHub Pages cesse de marcher (sans gravite, non partage).
@@ -805,6 +897,15 @@ est prevu pour cela.
 | 2026-12-12 | **RSVP : Accept / Decline ENVOIENT directement**, bouton « Send our answer » supprime ; tableau des convives remonte sous les coordonnees, toujours visible (*Your party*) ; boutons renommes *Joyfully accept* / *Regretfully decline* | Idee de Cesar : chaque clic en plus fait perdre des reponses. Une seule decision, a la fin. **Pas de confirmation, meme pour Decline** : Cesar juge le clic accidentel « un faux probleme », l'invite renvoie un formulaire et Cesar supprime le doublon. Le script Google recoit les memes donnees, plus `declinedGuests`. |
 | 2026-12-12 | **Script Apps Script recolle et republie** par Cesar (version avec `declinedGuests`) | Les personnes d'un foyer qui refuse arrivent desormais dans le tableur en `Attending: No`. |
 | 2026-12-13 | **Tableau RSVP : une ligne par personne sur telephone**, titres de colonnes en haut comme sur ordinateur. Remplace les trois rangees du 2026-12-06. Texte d'exemple « gluten, nuts… » masque sur telephone. Fichiers en `?v=24` | Cesar : sur deux lignes, « ca porte a confusion ». Avec le fond noir de l'essai, le fond linen qui delimitait chaque bloc est devenu noir : on ne voyait plus a qui appartenaient les cases. Lisible des 375 px ; a 320 px un nom long se coupe, rare. |
+| 2026-12-19 | ~~**Palette « Banded » (option 11) adoptee**~~ **ABANDONNEE le jour meme**, remplace l'essai Gold on Black. Alternance de bandes creme (hero, Explore) et encre (Quiz, Info), barre de navigation noire. Deux ors : `#BE9433` sur creme, `#D4AF37` sur noir. Section 4.1 reecrite. `?v=25` | Choix de Cesar. Le tout-noir manquait de rythme ; l'alternance le rend. Un seul or est terne sur l'un ou criard sur l'autre. Hero, eyebrow, esperluette et date limite passent de l'or au gris d'encre : texte non cliquable. Cadres du Quiz en `#1F1F1F` + filet or sombre plutot que creme (grands rectangles clairs dans le noir). `little-ones.svg` cassait : un `--` dans un commentaire SVG est interdit, corrige. |
+| 2026-12-19 | **Palette « noir et or sur creme »** : tout le fond creme (navigation et RSVP compris), plus aucun fond noir ; ecritures en noir et en or. Or des boutons `#BE9433`, or des ecritures `#86682A`. Section 4.1 reecrite. `?v=26` | Cesar : il n'aime pas l'alternance de sections noires et creme ; « un peu comme la version d'avant, mais avec que le fond en blanc creme », et « on insiste, l'ecriture en noir et en or ». Deux ors parce que l'or des boutons ne fait que 2,6:1 en texte sur creme. **Entorse assumee** a la regle « l'accent = ce qui se clique » : l'action reste reconnaissable par l'aplat ou le soulignement. |
+| 2026-12-19 | **Les prenoms s'ecrivent « Brooke & Cesar »**, dans cet ordre : titre du hero, onglet du navigateur (deux pages), texte alternatif de la photo | Choix de Cesar : « c'est mieux dans ce sens ». Regle la question ouverte de la section 13. Verifie : tient sur une ligne en 320, 375 et 1280 px (regle du 2026-09-17). |
+| 2026-12-19 | **Quiz : question *Who likes to dance with the Chinese?*** (video `china-dance.mp4`, de 2 s a 13,6 s de l'original, pause a 7 s de l'original) | Demande de Cesar. Coupee juste apres le zoom sur Brooke, avant le retour au plan large et la marche dans la rue. 41 Mo en .mov -> 2,6 Mo en MP4 sans son. |
+| 2026-12-19 | **BUG CORRIGE : « Watch closely… » captait le doigt** au-dessus de la reponse A des questions video | Le texte, efface mais toujours la, recouvrait le haut du bouton A : un toucher a cet endroit ne faisait rien. `pointer-events: none`. Present depuis la question 1. |
+| 2026-12-19 | **Trace de la Cochette retire du dessin de la question des courses** | Glisse par erreur dans le SVG de la fleche le 2026-12-06. Brooke avait de toute facon retire « follow the dotted line ». |
+| 2026-12-19 | **Nouvelle ouverture : le ciel de coeurs et de notes**, remplace les deux volets. Section 5.1 reecrite | Validee par Cesar sur `maquette-animation.html`, qui reste la reference. Le chargement differe de la maquette (figures immediates, verification en parallele) : 12,5 s -> 3,2 s en 4G lente avant les premieres figures. |
+| 2026-12-19 | **Ouverture : photos 164 -> 210 px, traversee 11 -> 13 s, photos ecartees a l'angle d'or** | Cesar : « plus grandes », « un petit peu plus lent, pas beaucoup », « mieux ecartees pour ne pas qu'elles se superposent ». Reporte aussi dans la maquette. |
+| 2026-12-19 | **Quiz : question *spicy* ajoutee (en 4), question *For once…* retiree** ; le quiz garde cinq questions | Demandes de Cesar (« pas drole »). *Spicy* placee avant la video de danse pour que les deux videos encadrent le quiz. Photo verticale allegee en place (1,8 Mo -> 330 Ko), cadree au milieu du visage. |
 
 ---
 
@@ -818,8 +919,7 @@ est prevu pour cela.
 
 ## 13. Questions ouvertes
 
-- Ordre des prenoms : "Cesar & Brooke" ou "Brooke & Cesar" ? Le code utilise actuellement
-  Cesar & Brooke.
+- ~~Ordre des prenoms~~ **REGLE le 2026-12-19 : « Brooke & Cesar »** (voir le journal).
 - Une seance photo de fiancailles est-elle prevue ? Cela debloquerait l'ouverture plein ecran.
 - Nombre approximatif d'invitations a prevoir pour les codes RSVP.
 - Date limite de reponse au RSVP.

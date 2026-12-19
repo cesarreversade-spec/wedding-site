@@ -1,0 +1,8 @@
+
+# Originaux des photos et videos de l animation : lourds, inutiles en ligne.
+# Ils restent sur le disque de Cesar, jamais sur GitHub.
+images/animation/sources/
+
+# Videos originales du telephone (.mov) : 40 Mo et plus. Le site utilise
+# les versions MP4 allegees ; les originaux restent sur le disque, jamais sur GitHub.
+*.mov
